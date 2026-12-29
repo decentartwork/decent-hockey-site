@@ -154,7 +154,7 @@ const readCart = () => { try { return JSON.parse(localStorage.getItem('decent-ca
 const saveCart = (items) => { try { localStorage.setItem('decent-cart', JSON.stringify(items)); } catch (e) {} };
 
 const SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
-const PIC = 'assets/team/tee-front-71cd73.webp';
+const PIC = 'assets/team/tee-front-eb0feb.webp';
 
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { items: readCart(), menu: false, size: 2 }; }
