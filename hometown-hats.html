@@ -43,11 +43,13 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 @media (prefers-reduced-motion:reduce){.ticker div{animation:none}}
 @media (max-width:909px),(max-height:500px){.top{position:sticky!important;top:0}.ticker{position:relative}}
 .goal:has(.count) svg path:first-child{opacity:.28}
-.count{position:absolute;inset:9px 8px 11px;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font:700 15.5px/1 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.02em;text-shadow:0 0 2px #111111,0 0 2px #111111,1px 0 1px #111111,-1px 0 1px #111111}
+.count{position:absolute;inset:9.5px 8px 10.5px;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font:700 15.5px/1 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.02em;text-shadow:0 0 2px #111111,0 0 2px #111111,1px 0 1px #111111,-1px 0 1px #111111}
 @media (min-width:910px) and (min-height:501px){.count{font-size:19px;bottom:12.5px}}
-/* One white puck for every item, in a row beside the net. The row shows as many as fit (12 at most); the number keeps counting. */
-.pucks{position:absolute;right:100%;bottom:9px;margin-right:-3px;display:flex;flex-flow:row-reverse wrap;gap:12px 4px;width:max-content;max-width:calc(100vw - 172px);height:9px;overflow:hidden}
-.pucks span{width:18px;height:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 18'%3E%3Cpath d='M1 5V13C1 15.6 8.6 17.4 18 17.4S35 15.6 35 13V5Z' fill='%23fff'/%3E%3Cpath d='M1 5.4C1 8 8.6 9.4 18 9.4S35 8 35 5.4' fill='none' stroke='%23111' stroke-width='1.5'/%3E%3Cellipse cx='18' cy='4.7' rx='17' ry='4.1' fill='%23fff'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+/* One white puck for every item. The bottom row fills from the net toward the sticks, then a second row stacks on top. --side is the gap at both ends. */
+.top{container-type:inline-size}
+.pucks{--side:12px;position:absolute;right:100%;bottom:9px;margin-right:calc(var(--side) - 8px);display:grid;grid-template-columns:repeat(auto-fill,18px);grid-auto-rows:9px;gap:1px 4px;justify-content:space-between;direction:rtl;width:calc(100cqw - 99.6px - 2*var(--side));height:19px;overflow:hidden;transform:scaleY(-1);pointer-events:none}
+@media (min-width:910px) and (min-height:501px){.pucks{width:calc(100cqw - 118px - 2*var(--side))}}
+.pucks span{width:18px;height:9px;transform:scaleY(-1);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 18'%3E%3Cpath d='M1 5V13C1 15.6 8.6 17.4 18 17.4S35 15.6 35 13V5Z' fill='%23fff'/%3E%3Cpath d='M1 5.4C1 8 8.6 9.4 18 9.4S35 8 35 5.4' fill='none' stroke='%23111' stroke-width='1.5'/%3E%3Cellipse cx='18' cy='4.7' rx='17' ry='4.1' fill='%23fff'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
 </style>
 </head>
 <body>
@@ -142,7 +144,7 @@ class Component extends DCLogic {
     return {
       menuOpen: this.state.menu, menuToggle: () => set({ menu: !this.state.menu }), menuClose: () => set({ menu: false }),
       menuKey: (e) => { if (e.key === 'Escape') set({ menu: false }); },
-      cartHas: count > 0, pucks: Array(Math.min(count, 12)).fill(0), cartCount: count, cartLabel: count === 0 ? 'empty' : count === 1 ? '1 item' : count + ' items'
+      cartHas: count > 0, pucks: Array(Math.min(count, 120)).fill(0), cartCount: count, cartLabel: count === 0 ? 'empty' : count === 1 ? '1 item' : count + ' items'
     };
   }
 }
