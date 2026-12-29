@@ -32,7 +32,14 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 }
 .item{flex:1 0 auto;display:flex;flex-direction:column}
 .pic{flex:1 1 0;min-height:230px;background:#E8E8E8;display:flex;align-items:center;justify-content:center;container-type:size}
-.pic img{display:block;width:min(92cqw,100cqh,760px);height:auto}
+.pic{position:relative}
+.pic>img{display:block;width:min(92cqw,100cqh,760px);height:auto}
+.pic>img.full{width:100%;height:100%;object-fit:cover}
+.shots{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:6px}
+.shots button{width:56px;height:56px;padding:0;border:1px solid #C3D3DF;border-radius:0;background:#FFFFFF;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.shots button[aria-pressed="true"]{border-color:#45ADFF;box-shadow:0 0 0 1px #45ADFF}
+.shots img{display:block;width:100%;height:100%;object-fit:cover}
+@media (min-width:910px) and (min-height:501px){.shots{right:24px;bottom:24px}.shots button{width:72px;height:72px}}
 .info{padding:16px 20px 22px}
 .views{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
 .views button,.buy{border-radius:0;font-weight:500;-webkit-tap-highlight-color:transparent}
@@ -87,7 +94,7 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 <div style="display: flex; align-items: center; gap: 10.25px"><a class="goal" href="cart" aria-label="Cart, {{cartLabel}}" style="position: relative; display: block; margin: -8px -6.1px -8px -8px; padding: 8px; color: #FFFFFF"><svg aria-hidden="true" viewBox="1.5 5.5 24.5 18" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="display: block; overflow: visible; width: auto; height: 24.8px"><path vector-effect="non-scaling-stroke" stroke-width="0.6" d="M6 5.5V20.5M9.9 5.5V20.5M13.75 5.5V20.5M17.6 5.5V20.5M21.5 5.5V20.5M1.5 9.25H26M1.5 13H26M1.5 16.75H26"></path><path vector-effect="non-scaling-stroke" d="M1.5 23.5L6 20.5H21.5L26 23.5"></path><path vector-effect="non-scaling-stroke" stroke-width="1.3" d="M1.5 23.5V8.5A3 3 0 0 1 4.5 5.5H23A3 3 0 0 1 26 8.5V23.5"></path></svg><sc-if value="{{cartHas}}" hint-placeholder-val="{{ false }}"><span class="pucks" aria-hidden="true"><sc-for list="{{pucks}}" as="k" hint-placeholder-count="1"><span></span></sc-for></span><span class="count" aria-hidden="true">{{cartCount}}</span></sc-if></a></div>
 </header>
 <main class="item">
-<div class="pic"><img src="{{img}}" alt="{{alt}}" width="2268" height="2088"></div>
+<div class="pic"><img class="{{shape}}" src="{{img}}" alt="{{alt}}" width="2268" height="2088"><div class="shots" role="group" aria-label="Photos"><sc-for list="{{shots}}" as="v" hint-placeholder-count="2"><button type="button" aria-label="{{v.label}}" aria-pressed="{{v.on}}" onClick="{{v.pick}}"><img src="{{v.small}}" alt="" width="54" height="54"></button></sc-for></div></div>
 <div class="info">
 <a class="see back" href="team-store">Team Store</a>
 <h1>Decent Hockey tee</h1>
@@ -155,15 +162,20 @@ const saveCart = (items) => { try { localStorage.setItem('decent-cart', JSON.str
 
 const SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
 const PIC = 'assets/team/tee-front-eb0feb.webp';
+const SHOTS = [
+  { label: 'Front', img: PIC, small: PIC, shape: '', alt: 'Black Decent Hockey tee with Property of Decent Hockey on the chest' },
+  { label: 'Close up of the print', img: 'assets/team/tee-close-9e1eae.webp', small: 'assets/team/tee-close-small-d5860c.webp', shape: 'full', alt: 'Close up of the print: white letters and a blue pill with decent cut out of it, on black cotton' }
+];
 
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { items: readCart(), menu: false, size: 2 }; }
+  constructor(props) { super(props); this.state = { items: readCart(), menu: false, size: 2, shot: 0 }; }
   componentDidMount() {
     this.away = (e) => { if (this.state.menu && !e.composedPath().some((n) => n.classList && n.classList.contains('menu'))) this.setState({ menu: false }); };
     this.back = () => this.setState({ items: readCart() });
     document.addEventListener('pointerdown', this.away);
     window.addEventListener('pageshow', this.back);
     window.addEventListener('storage', this.back);
+    new Image().src = SHOTS[1].img;
   }
   componentWillUnmount() { document.removeEventListener('pointerdown', this.away); window.removeEventListener('pageshow', this.back); window.removeEventListener('storage', this.back); }
   renderVals() {
@@ -175,7 +187,8 @@ class Component extends DCLogic {
       menuOpen: this.state.menu, menuToggle: () => set({ menu: !this.state.menu }), menuClose: () => set({ menu: false }),
       menuKey: (e) => { if (e.key === 'Escape') set({ menu: false }); },
       cartHas: count > 0, pucks: Array(Math.min(count, 120)).fill(0), cartCount: count, cartLabel: count === 0 ? 'empty' : count === 1 ? '1 item' : count + ' items',
-      img: PIC, alt: 'Black Decent Hockey tee with Property of Decent Hockey on the chest',
+      img: SHOTS[this.state.shot].img, alt: SHOTS[this.state.shot].alt, shape: SHOTS[this.state.shot].shape,
+      shots: SHOTS.map((p, i) => ({ label: p.label, small: p.small, on: i === this.state.shot, pick: () => set({ shot: i }) })),
       views: SIZES.map((label, i) => ({ label, on: i === this.state.size, pick: () => set({ size: i }) })),
       add, buy: mine ? mine + ' in your net. Add another' : 'Add to net'
     };
