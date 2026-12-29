@@ -54,10 +54,9 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .store p,.make p{margin:14px 0 26px;font-size:17px;line-height:1.4}
 .cta{display:inline-flex;align-items:center;justify-content:center;min-width:200px;min-height:54px;padding:0 30px;box-sizing:border-box;background:#111111;color:#FFFFFF;font-size:16px;letter-spacing:.03em;text-decoration:none;transition:background-color .15s ease,color .15s ease}
 .cta:active{background:#45ADFF;color:#111111}
-.make{background:#DAEFFF;text-align:center;padding:0 20px clamp(56px,14vw,96px);overflow:hidden}
-.make img{display:block;width:min(560px,112%);height:auto;margin:0 -6% 0;position:relative;left:50%;transform:translateX(calc(-50% + 6%))}
+.make{background:#DAEFFF;text-align:center;padding:clamp(56px,14vw,104px) 20px}
 @media (hover:hover){.cta:hover{background:#45ADFF;color:#111111}.make .cta:hover{background:#FFFFFF}}
-@media (min-width:910px) and (min-height:501px){.hero{height:calc(100dvh - 152px);min-height:420px}.make{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:40px clamp(28px,6vw,96px);text-align:left}.make img{width:100%;max-width:680px;margin:0;left:0;transform:none}}
+@media (min-width:910px) and (min-height:501px){.hero{height:calc(100dvh - 152px);min-height:420px}}
 @media (prefers-reduced-motion:reduce){.down svg{animation:none}}
 .ticker{position:relative!important}
 </style>
@@ -88,7 +87,6 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 <a class="cta" href="team-store">Team Store</a>
 </section>
 <section class="make">
-<img src="assets/home/custom-9860f5.webp" alt="A purple Decent Hockey hat from the side" width="1200" height="931" loading="lazy">
 <div><h2>Make it yours</h2>
 <p>Pick the hat, the lettering and the colors.</p>
 <a class="cta" href="hat-designer">Customize</a></div>
