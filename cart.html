@@ -51,6 +51,7 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 <nav class="menu" aria-label="Main" style="margin: 0 auto 0 -8px" onKeyDown="{{menuKey}}">
 <button type="button" aria-label="Menu" aria-expanded="{{menuOpen}}" onClick="{{menuToggle}}" style="display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 9.75px; width: 42px; height: 44px; margin: 0 0 0 -12px; padding: 0; border: 0; border-radius: 0; background: transparent"><svg aria-hidden="true" viewBox="0 0 30 18" fill="none" stroke="#FFFFFF" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 30px; height: 18px"><path d="M.6 6H25.22L29.4 1.02"></path><path d="M.6 17H25.22L29.4 12.02"></path></svg></button>
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; top: 100%; left: 0; min-width: 220px; padding: 0 0 12px; background: #111111; font-family: Syne, 'Helvetica Neue', Arial, sans-serif; font-size: 16px; font-weight: 500; line-height: 1.1">
+<a href="team-shop" onClick="{{menuClose}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Team shop</a>
 <a href="hat-designer" onClick="{{menuClose}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Customize</a>
 </div></sc-if>
 </nav>
@@ -66,12 +67,12 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 <sc-if value="{{full}}" hint-placeholder-val="{{ false }}"><div style="width: 100%; max-width: 760px; margin: 0 auto">
 <h1 style="margin: 0 0 22px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(42px, 10vw, 60px); letter-spacing: -0.01em; line-height: 1">Your cart</h1>
 <sc-for list="{{hats}}" as="h" hint-placeholder-count="1"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; padding: 20px 0; border-top: 1px solid #111111">
-<svg aria-hidden="true" viewBox="-20 -70 1560 1160" style="display: block; flex: none; width: 84px; height: auto"><g stroke="#111111" stroke-width="34" stroke-linejoin="round">
+<sc-if value="{{h.img}}" hint-placeholder-val="{{ false }}"><img src="{{h.img}}" alt="" width="1080" height="994" style="display: block; flex: none; width: 104px; height: auto; background: #E8E8E8"></sc-if><sc-if value="{{h.plain}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" viewBox="-20 -70 1560 1160" style="display: block; flex: none; width: 84px; height: auto"><g stroke="#111111" stroke-width="34" stroke-linejoin="round">
 <path fill="{{h.crown}}" d="M1486 369L1458 307L1402 233L1326 164L1226 105L1170 83L1050 50L894 30L786 43L601 92L525 126L430 190L386 244L344 331L332 418L332 490L346 617L344 644L1116 964L1257 866L1339 847L1426 805L1463 787L1500 722L1507 471L1496 402Z"></path>
 <path fill="{{h.crown}}" d="M940 55L898 30L852 47L751 59L673 78L551 122L495 148L431 190L406 217L359 291L340 351L331 450L346 633L340 657L325 675L351 739L373 768L396 789L457 819L521 838L710 870L808 877L913 878L1147 860L1133 680L1131 453L1108 294L1076 223L1043 170L953 76Z"></path>
 <path fill="{{h.brim}}" d="M13 843L13 863L35 900L59 919L111 948L200 982L312 1013L442 1039L570 1056L684 1063L749 1062L856 1051L944 1032L1005 1013L1116 964L1264 863L1259 848L1135 864L983 876L827 879L699 870L580 852L477 827L400 793L372 768L348 736L324 676L157 737L90 767L40 800L22 821Z"></path>
 <ellipse fill="{{h.brim}}" cx="897" cy="20" rx="115" ry="62"></ellipse>
-</g></svg>
+</g></svg></sc-if>
 <p style="flex: 1 1 200px; margin: 0; font-size: 15px; line-height: 1.4">{{h.name}}</p>
 <div style="display: flex; align-items: center; gap: 14px">
 <div role="group" aria-label="How many" style="display: flex; align-items: center; border: 1px solid #111111">
@@ -163,7 +164,7 @@ class Component extends DCLogic {
       menuKey: (e) => { if (e.key === 'Escape') set({ menu: false }); },
       cartHas: count > 0, cartCount: count, cartLabel: count === 0 ? 'empty' : count === 1 ? '1 hat' : count + ' hats',
       empty: count === 0, full: count > 0,
-      hats: items.map((h, i) => ({ ...h, less: () => qty(i, -1), more: () => qty(i, 1), remove: () => keep(items.filter((_, k) => k !== i)) }))
+      hats: items.map((h, i) => ({ ...h, img: /official-/.test(h.img || '') ? h.img : '', plain: !/official-/.test(h.img || ''), less: () => qty(i, -1), more: () => qty(i, 1), remove: () => keep(items.filter((_, k) => k !== i)) }))
     };
   }
 }
