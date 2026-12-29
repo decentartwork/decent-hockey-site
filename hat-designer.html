@@ -34,6 +34,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 .s-word{-webkit-mask:url(assets/hat-72cb0293.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-72cb0293.webp) 0 0/100% 100% no-repeat}
 .s-sub{-webkit-mask:url(assets/hat-92a2027c.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-92a2027c.webp) 0 0/100% 100% no-repeat}
 .s-mark{-webkit-mask:url(assets/hat-3aab7452.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-3aab7452.webp) 0 0/100% 100% no-repeat}
+/* Safari can round the logo mask a pixel short and show the white behind it. Trim the empty edge so nothing is there to show. */
+.f-emb,.s-emb{-webkit-clip-path:inset(2px);clip-path:inset(2px)}
 .f-emb{-webkit-mask:url(assets/hat-882a9b33.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-882a9b33.webp) 0 0/100% 100% no-repeat}
 .f-word{-webkit-mask:url(assets/hat-9421dc21.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-9421dc21.webp) 0 0/100% 100% no-repeat}
 .f-sub{-webkit-mask:url(assets/hat-ba1606e2.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-ba1606e2.webp) 0 0/100% 100% no-repeat}
