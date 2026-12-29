@@ -43,14 +43,14 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 @media (prefers-reduced-motion:reduce){.ticker div{animation:none}}
 @media (max-width:909px),(max-height:500px){.top{position:sticky!important;top:0}.ticker{position:relative}}
 /* First screen: the hat on the ice, with the banner right under it. */
-.hero{position:relative;display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:calc(100vh - 108px);height:calc(100lvh - 108px);padding-bottom:var(--bar);min-height:300px;overflow:hidden;background:#E3E6E9;container-type:size}
+.hero{position:relative;display:flex;align-items:center;justify-content:center;height:calc(100vh - 108px);height:calc(100svh - 108px);min-height:300px;overflow:hidden;background:#E3E6E9;container-type:size}
 .hero .ice{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sink{position:relative;width:min(55cqw,70cqh);margin-top:calc(-3cqh - 10px);will-change:transform,opacity}
 .hero .cap{display:block;width:100%;height:auto}
 .hero .ice{will-change:transform}
 .ghost{position:absolute;inset:0;opacity:0;will-change:transform,opacity;pointer-events:none}
 .hero .ghost{position:absolute}
-.down{position:absolute;left:50%;bottom:calc(10px + var(--bar,0px));transform:translateX(-50%);display:grid;place-items:center;width:56px;height:48px;color:#111111}
+.down{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:grid;place-items:center;width:56px;height:48px;color:#111111}
 .down svg{width:26px;height:14px;animation:nod 2.4s ease-in-out infinite}
 @keyframes nod{50%{transform:translateY(5px)}}
 .store{scroll-margin-top:76px;padding:clamp(56px,14vw,104px) 20px;text-align:center}
@@ -61,11 +61,13 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .cta:active{background:#45ADFF;color:#111111}
 .make{background:#DAEFFF;text-align:center;padding:clamp(56px,14vw,104px) 20px}
 @media (hover:hover){.cta:hover{background:#45ADFF;color:#111111}.make .cta:hover{background:#FFFFFF}}
-@media (min-width:910px) and (min-height:501px){.hero{height:calc(100vh - 153px);height:calc(100lvh - 153px);min-height:420px}/* bigger hat on computers */.sink{width:min(110cqw,104cqh)}}
+@media (min-width:910px) and (min-height:501px){.hero{height:calc(100vh - 153px);height:calc(100svh - 153px);min-height:420px}/* bigger hat on computers */.sink{width:min(110cqw,104cqh)}}
 @media (prefers-reduced-motion:reduce){.down svg{animation:none}}
-/* The first screen is as tall as Safari ever gets, and the banner holds to the bottom of what is showing, so nothing peeks out under it. --bar is the room Safari's bar takes. */
-.ticker{position:sticky!important;bottom:0}
-.hero{--bar:calc(100lvh - 100svh)}
+/* Not pinned: Safari colors its toolbar after anything pinned to the bottom, and that bar should stay black. */
+.ticker{position:relative!important}
+/* Black right behind Safari's toolbar when the page opens. It is gone within the first 70px of scrolling. */
+.store{position:relative}
+.under{position:absolute;inset:0 0 auto;height:160px;background:#111111;pointer-events:none}
 .store{background:#FFFFFF}
 .goal:has(.count) svg path:first-child{opacity:.28}
 .count{position:absolute;inset:9.5px 8px 10.5px;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font:700 15.5px/1 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.02em;text-shadow:0 0 2px #111111,0 0 2px #111111,1px 0 1px #111111,-1px 0 1px #111111}
@@ -97,7 +99,7 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 <main style="flex: 1 0 auto">
 <div class="hero"><picture><source media="(min-aspect-ratio: 1/1)" srcset="assets/home/ice-wide-9152cc.webp"><img class="ice" src="assets/home/ice-phone-a9789e.webp" alt=""></picture><div class="sink"><img class="cap ghost" src="assets/home/hat-7920d0.webp" alt="" aria-hidden="true" width="1676" height="1588"><img class="cap ghost" src="assets/home/hat-7920d0.webp" alt="" aria-hidden="true" width="1676" height="1588"><img class="cap" src="assets/home/hat-7920d0.webp" alt="The Official Decent team hat: black, with white letters and a light blue star and stick" width="1676" height="1588" fetchpriority="high"></div><a class="down" href="#store" aria-label="Scroll to the Team Store"><svg aria-hidden="true" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5L13 12.5L24.5 1.5"></path></svg></a></div>
 <div class="ticker"><i>Intermission. Ordering opens soon.</i><div aria-hidden="true"><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b></div></div>
-<section class="store" id="store">
+<section class="store" id="store"><i class="under" aria-hidden="true"></i>
 <h1>Official Decent team hat</h1>
 <p>The original black, white and baby blue.</p>
 <a class="cta" href="team-store">Team Store</a>
@@ -191,6 +193,8 @@ app.componentDidMount();
   const root = document.documentElement, $ = (q) => document.querySelector(q);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const top = () => ($('.top') && getComputedStyle($('.top')).position === 'sticky' ? $('.top').offsetHeight : 0);
+  const under = $('.under'), lift = () => { const o = Math.max(0, 1 - scrollY / 70); under.style.opacity = o; under.style.visibility = o ? 'visible' : 'hidden'; };
+  addEventListener('scroll', lift, { passive: true }); addEventListener('pageshow', lift); lift();
   // Tapping the arrow glides to the next section. A touch or a wheel turn takes over at once.
   let glide = 0; const stop = () => { cancelAnimationFrame(glide); glide = 0; };
   for (const t of ['wheel', 'touchstart', 'keydown']) addEventListener(t, stop, { passive: true });
