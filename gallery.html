@@ -26,9 +26,15 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .mark svg{height:30.6px!important}
 .menu a{padding-left:20px!important}
 }
-.soon{display:none;white-space:nowrap}
-@media (max-width:359px){.soon{font-size:13px!important}}
-@media (max-width:909px),(max-height:500px){.soon{display:block}}
+/* The light blue banner along the bottom. It pauses under a pointer or finger, and stays still for people who turn motion off. */
+.ticker{--h:32px;flex:none;position:sticky;bottom:0;z-index:5;box-sizing:content-box;height:var(--h);padding-bottom:env(safe-area-inset-bottom);overflow:hidden;background:#77AAD9;color:#111111;font-size:13px;line-height:var(--h);white-space:nowrap}
+.ticker div{display:flex;width:max-content;animation:ticker 90s linear infinite}
+.ticker:hover div,.ticker:active div{animation-play-state:paused}
+.ticker b{font-weight:500;padding-right:41px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='43 48 101 99'%3E%3Cpath fill='%23111' d='M65 146C65 145 65 143 67 139C68 138 68 136 68 135C68 134 69 133 69 132C70 131 71 128 72 125C72 124 73 122 74 120C74 118 75 117 75 117C75 117 75 115 76 113C78 108 78 107 74 105C73 105 70 103 67 102C64 100 62 99 61 99C61 98 59 98 58 96C56 96 52 94 50 93C45 90 44 89 44 88C44 87 44 87 64 87C71 87 77 87 84 87C84 87 84 87 85 86C85 86 85 85 85 84C85 84 86 81 86 78C87 74 88 69 88 66C89 63 89 60 89 59C90 58 90 57 90 56C91 47 93 48 95 58C95 60 96 63 96 65C97 66 97 68 97 70C98 71 98 73 98 74C99 74 99 76 100 78C100 82 102 85 102 86C103 87 105 87 112 86C115 86 120 85 123 85C126 84 128 84 128 84C129 84 130 84 132 84C133 84 136 83 138 83C141 83 141 83 142 83C144 84 143 85 137 88C135 89 133 91 131 92C129 93 127 95 126 96C119 100 114 104 113 104C113 105 113 106 114 109C115 111 117 115 118 118C120 122 122 127 123 130C125 134 126 137 127 139C129 145 126 144 118 136C116 135 114 133 113 132C112 131 110 129 108 128C106 126 104 125 103 124C103 123 101 122 100 121C97 119 96 119 95 119C94 120 89 124 84 129C82 131 80 133 79 133C79 134 78 135 77 136C73 141 66 146 65 146Z'/%3E%3C/svg%3E") right 14px center/13px 13px no-repeat}
+.ticker i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@keyframes ticker{to{transform:translateX(-50%)}}
+@media (min-width:910px) and (min-height:501px){.ticker{--h:40px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none}}
 </style>
 </head>
 <body>
@@ -45,13 +51,14 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 <a href="gallery" aria-current="page" onClick="{{menuClose}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Gallery</a>
 </div></sc-if>
 </nav>
-<div style="display: flex; align-items: center; gap: 10.25px"><span class="soon" style="font-family: Syne, 'Helvetica Neue', Arial, sans-serif; font-size: 15px; line-height: 1">Ordering opens soon</span><a class="goal" href="cart" aria-label="Cart" style="position: relative; display: block; margin: -8px; padding: 8px; color: #FFFFFF"><svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 28px; height: 28px"><path stroke-width="0.6" d="M6 5.5V20.5M9.9 5.5V20.5M13.75 5.5V20.5M17.6 5.5V20.5M21.5 5.5V20.5M1.5 9.25H26M1.5 13H26M1.5 16.75H26"></path><path d="M1.5 23.5L6 20.5H21.5L26 23.5"></path><path stroke-width="1.3" d="M1.5 23.5V8.5A3 3 0 0 1 4.5 5.5H23A3 3 0 0 1 26 8.5V23.5"></path></svg></a></div>
+<div style="display: flex; align-items: center; gap: 10.25px"><a class="goal" href="cart" aria-label="Cart" style="position: relative; display: block; margin: -8px; padding: 8px; color: #FFFFFF"><svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 28px; height: 28px"><path stroke-width="0.6" d="M6 5.5V20.5M9.9 5.5V20.5M13.75 5.5V20.5M17.6 5.5V20.5M21.5 5.5V20.5M1.5 9.25H26M1.5 13H26M1.5 16.75H26"></path><path d="M1.5 23.5L6 20.5H21.5L26 23.5"></path><path stroke-width="1.3" d="M1.5 23.5V8.5A3 3 0 0 1 4.5 5.5H23A3 3 0 0 1 26 8.5V23.5"></path></svg></a></div>
 </header>
 <main style="flex: 1 0 auto; display: flex; flex-direction: column; box-sizing: border-box; padding: 40px 20px 56px">
 <div style="margin: auto; text-align: center">
 <h1 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(23px, 7.4vw, 48px); letter-spacing: -0.01em; line-height: 1.1; white-space: nowrap">Under construction. Fresh ice soon.</h1>
 </div>
 </main>
+<div class="ticker"><i>Ordering opens soon</i><div aria-hidden="true"><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b></div></div>
 </div>
 </template>
 <script>
