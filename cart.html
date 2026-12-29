@@ -9,12 +9,12 @@
 <meta property="og:description" content="Your Decent Hockey cart.">
 <meta property="og:image" content="https://decenthockey.com/share.jpg">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Instrument+Sans:wdth,wght@75..100,400..600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap">
 <style>
 body{margin:0;background:#E8E8E8}
 a{color:#212121}a:hover{color:#212121}
 header a:hover{color:#F7C325!important}
-button{font-family:inherit;font-stretch:inherit;color:inherit;cursor:pointer}
+button{font-family:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid #1F4FC4;outline-offset:3px}
 header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .menu a:hover,.menu a:focus-visible,.menu a:active{background:#F7C325!important;color:#212121!important;outline:0}
@@ -34,8 +34,8 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 <body>
 <div id="app"></div>
 <template id="page">
-<div style="min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #E8E8E8; color: #212121; font-family: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif; font-stretch: 92%; font-size: 18px">
-<header class="top" style="position: relative; z-index: 10; background: #212121; color: #FFFFFF; border-bottom: 16px solid #77AAD9; padding: 26px 26.75px 26px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; font-size: 22px; line-height: 1.1">
+<div style="min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #E8E8E8; color: #212121; font-family: 'Instrument Serif', Georgia, serif; font-size: 22.5px">
+<header class="top" style="position: relative; z-index: 10; background: #212121; color: #FFFFFF; border-bottom: 16px solid #77AAD9; padding: 26px 26.75px 26px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; font-size: 27.5px; line-height: 1.1">
 <nav class="menu" aria-label="Main" onKeyDown="{{menuKey}}">
 <button type="button" aria-label="Menu" aria-expanded="{{menuOpen}}" onClick="{{menuToggle}}" style="display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 9.75px; width: 42px; height: 44px; margin: 0 0 0 -12px; padding: 0; border: 0; border-radius: 0; background: transparent"><span style="display: block; width: 30px; height: 1.25px; background: #FFFFFF"></span><span style="display: block; width: 30px; height: 1.25px; background: #FFFFFF"></span></button>
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; top: 100%; left: 0; min-width: 220px; padding: 0 0 12px; background: #212121; font-family: 'Instrument Serif', Georgia, serif; font-size: 27px; font-weight: 400; line-height: 1.1">
@@ -51,8 +51,8 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 <sc-if value="{{empty}}" hint-placeholder-val="{{ true }}"><div style="position: relative; z-index: 0; margin: auto; text-align: center">
 <div style="--n: min(330px, 63vw); position: relative; left: calc(var(--n) * 0.1391); width: var(--n); margin: 0 auto; padding-bottom: calc(var(--n) * 0.1960 + 34px)"><img src="assets/crease.webp" alt="" style="position: absolute; z-index: -1; left: -59.32%; top: calc(var(--n) * 0.5056); width: 208.98%; max-width: none; height: auto"><img src="assets/net.webp" alt="" width="860" height="592" style="display: block; width: 100%; height: auto"></div>
 <h1 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(40px, 12.5vw, 76px); letter-spacing: -0.01em; line-height: 1">Your net’s empty</h1>
-<p style="margin: 14px 0 0; font-size: 19px; line-height: 1.35">No hats in your cart yet.</p>
-<a class="go" href="hat-designer" style="display: inline-flex; align-items: center; min-height: 50px; margin-top: 22px; padding: 0 28px; box-sizing: border-box; background: #212121; color: #FFFFFF; font-size: 17px; font-weight: 500; letter-spacing: 0.04em; text-decoration: none">Start designing</a>
+<p style="margin: 14px 0 0; font-size: 23.5px; line-height: 1.35">No hats in your cart yet.</p>
+<a class="go" href="hat-designer" style="display: inline-flex; align-items: center; min-height: 50px; margin-top: 22px; padding: 0 28px; box-sizing: border-box; background: #212121; color: #FFFFFF; font-size: 21px; font-weight: 400; letter-spacing: 0.04em; text-decoration: none">Start designing</a>
 </div></sc-if>
 <sc-if value="{{full}}" hint-placeholder-val="{{ false }}"><div style="width: 100%; max-width: 760px; margin: 0 auto">
 <h1 style="margin: 0 0 22px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(42px, 10vw, 60px); letter-spacing: -0.01em; line-height: 1">Your cart</h1>
@@ -63,14 +63,14 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 <path fill="{{h.brim}}" d="M13 843L13 863L35 900L59 919L111 948L200 982L312 1013L442 1039L570 1056L684 1063L749 1062L856 1051L944 1032L1005 1013L1116 964L1264 863L1259 848L1135 864L983 876L827 879L699 870L580 852L477 827L400 793L372 768L348 736L324 676L157 737L90 767L40 800L22 821Z"></path>
 <ellipse fill="{{h.brim}}" cx="897" cy="20" rx="115" ry="62"></ellipse>
 </g></svg>
-<p style="flex: 1 1 200px; margin: 0; font-size: 17px; line-height: 1.4">{{h.name}}</p>
+<p style="flex: 1 1 200px; margin: 0; font-size: 21px; line-height: 1.4">{{h.name}}</p>
 <div style="display: flex; align-items: center; gap: 14px">
 <div role="group" aria-label="How many" style="display: flex; align-items: center; border: 1px solid #212121">
-<button type="button" aria-label="One fewer" onClick="{{h.less}}" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; font-size: 22px">−</button>
-<span aria-live="polite" style="min-width: 28px; text-align: center; font-weight: 500">{{h.qty}}</span>
-<button type="button" aria-label="One more" onClick="{{h.more}}" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; font-size: 22px">+</button>
+<button type="button" aria-label="One fewer" onClick="{{h.less}}" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; font-size: 27.5px">−</button>
+<span aria-live="polite" style="min-width: 28px; text-align: center; font-weight: 400">{{h.qty}}</span>
+<button type="button" aria-label="One more" onClick="{{h.more}}" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; font-size: 27.5px">+</button>
 </div>
-<button type="button" onClick="{{h.remove}}" style="min-height: 44px; padding: 0 4px; border: 0; background: transparent; font-size: 16px; text-decoration: underline; text-underline-offset: 4px">Remove</button>
+<button type="button" onClick="{{h.remove}}" style="min-height: 44px; padding: 0 4px; border: 0; background: transparent; font-size: 20px; text-decoration: underline; text-underline-offset: 4px">Remove</button>
 </div>
 </div></sc-for>
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; border-top: 1px solid #212121">
