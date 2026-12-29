@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111111">
 <title>Team Store | Decent Hockey</title>
-<meta name="description" content="The Official team hat. The original in black, with white letters and a blue star and stick.">
-<meta property="og:title" content="The Official team hat">
-<meta property="og:description" content="The Official team hat. The original in black, with white letters and a blue star and stick.">
+<meta name="description" content="The Official Decent team hat. The original in black, with white letters and a blue star and stick.">
+<meta property="og:title" content="The Official Decent team hat">
+<meta property="og:description" content="The Official Decent team hat. The original in black, with white letters and a blue star and stick.">
 <meta property="og:image" content="https://decenthockey.com/share.jpg">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Syne:wght@500&amp;display=swap">
@@ -82,7 +82,7 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 <div class="pic"><img src="{{img}}" alt="{{alt}}" width="1080" height="994"></div>
 <div class="info">
 <div class="views" role="group" aria-label="See the hat from"><sc-for list="{{views}}" as="v" hint-placeholder-count="3"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.label}}</button></sc-for></div>
-<h1>Official team hat</h1>
+<h1>Official Decent team hat</h1>
 <p>The original. Black, with white letters and a blue star and stick.</p>
 <button type="button" class="buy" onClick="{{add}}">{{buy}}</button>
 <sc-if value="{{cartHas}}" hint-placeholder-val="{{ false }}"><a class="see" href="cart">See your cart</a></sc-if>
@@ -145,7 +145,7 @@ const readCart = () => { try { return JSON.parse(localStorage.getItem('decent-ca
 const saveCart = (items) => { try { localStorage.setItem('decent-cart', JSON.stringify(items)); } catch (e) {} };
 
 const VIEWS = [['Front', 'assets/team/official-front-9315a7.webp'], ['Side', 'assets/team/official-side-97d121.webp'], ['Back', 'assets/team/official-back-c1d035.webp']];
-const HAT = { name: 'Official team hat', crown: '#111111', brim: '#111111', img: VIEWS[0][1] };
+const HAT = { name: 'Official Decent team hat', crown: '#111111', brim: '#111111', img: VIEWS[0][1] };
 
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { items: readCart(), menu: false, view: 0 }; }
