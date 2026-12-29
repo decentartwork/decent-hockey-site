@@ -31,13 +31,18 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .menu a{padding-left:20px!important}
 }
 .item{flex:1 0 auto;display:flex;flex-direction:column}
-.pic{flex:1 1 0;min-height:230px;background:#E8E8E8;display:flex;align-items:center;justify-content:center;container-type:size}
-.pic img{display:block;width:min(92cqw,100cqh,760px);height:auto}
+/* Product photos: the same size on every product page, with their thumbnails in a row underneath. */
+.show{display:flex;flex-direction:column}
+.pic{position:relative;aspect-ratio:5/4;background:#E8E8E8;display:flex;align-items:center;justify-content:center;container-type:size;overflow:hidden}
+.pic img{display:block;width:min(92cqw,104cqh);height:auto}
+.pic img.full{width:100%;height:100%;object-fit:cover}
+.pic img.up{object-position:50% 0}
+.shots{display:flex;gap:6px;padding:10px 20px 0}
+.shots button{flex:0 1 56px;aspect-ratio:1/1;min-width:0;padding:0;border:1px solid #C3D3DF;border-radius:0;background:#E8E8E8;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.shots button[aria-pressed="true"]{border-color:#45ADFF;box-shadow:0 0 0 1px #45ADFF}
+.shots img{display:block;width:100%;height:100%;object-fit:cover}
 .info{padding:16px 20px 22px}
-.views{display:flex;gap:6px;margin-bottom:18px}
-.views button,.buy{border-radius:0;font-weight:500;-webkit-tap-highlight-color:transparent}
-.views button{min-height:44px;padding:0 15px;border:1px solid #C3D3DF;background:#FFFFFF;font-size:14px}
-.views button[aria-pressed="true"]{border-color:#45ADFF;background:#DAEFFF}
+.buy{border-radius:0;font-weight:500;-webkit-tap-highlight-color:transparent}
 .info h1{margin:0;font:400 clamp(38px,10.4vw,60px)/1.02 'Instrument Serif',Georgia,serif;letter-spacing:-.01em}
 .info p{margin:9px 0 18px;font-size:16px;line-height:1.4}
 .buy{width:100%;min-height:54px;padding:0 24px;border:0;background:#111111;color:#FFFFFF;font-size:16px;letter-spacing:.02em;transition:background-color .15s ease,color .15s ease}
@@ -45,8 +50,8 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 @media (hover:hover){.buy:hover{background:#45ADFF;color:#111111}}
 .see{display:flex;align-items:center;min-height:44px;margin-top:6px;width:max-content;color:#111111;text-underline-offset:4px;font-size:15px}
 .back{margin:-6px 0 4px}
-@media (min-width:910px) and (min-height:501px){.item{flex-direction:row}.pic{flex:1.35 1 0;min-height:560px}.info{flex:1 1 0;align-self:center;padding:40px clamp(32px,5vw,84px);box-sizing:border-box}.buy{max-width:360px}}
-@media (max-height:500px) and (min-width:560px){.item{flex-direction:row}.info{flex:1 1 0;align-self:center}}
+@media (min-width:910px) and (min-height:501px){.item{flex-direction:row}.show{flex:0 0 55%}.pic{flex:1 1 0;aspect-ratio:auto;min-height:480px}.shots{gap:8px;padding:12px 28px 16px}.shots button{flex-basis:72px}.info{flex:1 1 0;min-width:0;align-self:center;padding:40px clamp(32px,5vw,84px);box-sizing:border-box}.buy{max-width:360px}}
+@media (max-height:500px) and (min-width:560px){.item{flex-direction:row}.show{flex:0 0 50%}.info{flex:1 1 0;align-self:center}}
 /* The yellow banner along the bottom. It pauses under a pointer or finger, and stays still for people who turn motion off. */
 .ticker{--h:32px;flex:none;position:sticky;bottom:0;z-index:5;box-sizing:content-box;height:var(--h);padding-bottom:env(safe-area-inset-bottom);overflow:hidden;background:#FFC500;color:#111111;font-size:13px;line-height:var(--h);white-space:nowrap}
 .ticker div{display:flex;width:max-content;animation:ticker 77s linear infinite}
@@ -87,10 +92,12 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 <div style="display: flex; align-items: center; gap: 10.25px"><a class="goal" href="cart" aria-label="Cart, {{cartLabel}}" style="position: relative; display: block; margin: -8px -6.1px -8px -8px; padding: 8px; color: #FFFFFF"><svg aria-hidden="true" viewBox="1.5 5.5 24.5 18" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="display: block; overflow: visible; width: auto; height: 24.8px"><path vector-effect="non-scaling-stroke" stroke-width="0.6" d="M6 5.5V20.5M9.9 5.5V20.5M13.75 5.5V20.5M17.6 5.5V20.5M21.5 5.5V20.5M1.5 9.25H26M1.5 13H26M1.5 16.75H26"></path><path vector-effect="non-scaling-stroke" d="M1.5 23.5L6 20.5H21.5L26 23.5"></path><path vector-effect="non-scaling-stroke" stroke-width="1.3" d="M1.5 23.5V8.5A3 3 0 0 1 4.5 5.5H23A3 3 0 0 1 26 8.5V23.5"></path></svg><sc-if value="{{cartHas}}" hint-placeholder-val="{{ false }}"><span class="pucks" aria-hidden="true"><sc-for list="{{pucks}}" as="k" hint-placeholder-count="1"><span></span></sc-for></span><span class="count" aria-hidden="true">{{cartCount}}</span></sc-if></a></div>
 </header>
 <main class="item">
-<div class="pic"><img src="{{img}}" alt="{{alt}}" width="1080" height="994"></div>
+<div class="show">
+<div class="pic"><img class="{{shape}}" src="{{img}}" alt="{{alt}}" width="1080" height="994"></div>
+<div class="shots" role="group" aria-label="Photos"><sc-for list="{{shots}}" as="v" hint-placeholder-count="3"><button type="button" aria-label="{{v.label}}" aria-pressed="{{v.on}}" onClick="{{v.pick}}"><img src="{{v.small}}" alt="" width="56" height="56"></button></sc-for></div>
+</div>
 <div class="info">
 <a class="see back" href="team-store">Team Store</a>
-<div class="views" role="group" aria-label="See the hat from"><sc-for list="{{views}}" as="v" hint-placeholder-count="3"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.label}}</button></sc-for></div>
 <h1>Official Decent team hat</h1>
 <p>The original black, white and baby blue.</p>
 <button type="button" class="buy" onClick="{{add}}">{{buy}}</button>
@@ -153,17 +160,25 @@ function draw() {
 const readCart = () => { try { return JSON.parse(localStorage.getItem('decent-cart')) || []; } catch (e) { return []; } };
 const saveCart = (items) => { try { localStorage.setItem('decent-cart', JSON.stringify(items)); } catch (e) {} };
 
-const VIEWS = [['Front', 'assets/team/official-front-9315a7.webp'], ['Side', 'assets/team/official-side-97d121.webp'], ['Back', 'assets/team/official-back-c1d035.webp']];
-const HAT = { name: 'Official Decent team hat', crown: '#111111', brim: '#111111', img: VIEWS[0][1] };
+const SHOTS = [
+  { label: 'Front', img: 'assets/team/official-front-9315a7.webp', small: 'assets/team/hat-small-front-b0e310.webp', shape: '', alt: 'Official Decent team hat, front view' },
+  { label: 'Side', img: 'assets/team/official-side-97d121.webp', small: 'assets/team/hat-small-side-be777f.webp', shape: '', alt: 'Official Decent team hat, side view' },
+  { label: 'Back', img: 'assets/team/official-back-c1d035.webp', small: 'assets/team/hat-small-back-db9638.webp', shape: '', alt: 'Official Decent team hat, back view' },
+  { label: 'Close up of the logo', img: 'assets/team/hat-close-logo-1c9d27.webp', small: 'assets/team/hat-close-logo-small-8240ca.webp', shape: 'full', alt: 'Close up of the raised embroidered logo, white with a blue star and stick' },
+  { label: 'Close up of the brim', img: 'assets/team/hat-close-brim-b1abc6.webp', small: 'assets/team/hat-close-brim-small-c2fd7e.webp', shape: 'full', alt: 'Close up of the stitching on the brim' },
+  { label: 'Close up of the top', img: 'assets/team/hat-close-top-69e9b5.webp', small: 'assets/team/hat-close-top-small-a057f1.webp', shape: 'full up', alt: 'Close up of the button and seams on top' }
+];
+const HAT = { name: 'Official Decent team hat', crown: '#111111', brim: '#111111', img: SHOTS[0].img };
 
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { items: readCart(), menu: false, view: 0 }; }
+  constructor(props) { super(props); this.state = { items: readCart(), menu: false, shot: 0 }; }
   componentDidMount() {
     this.away = (e) => { if (this.state.menu && !e.composedPath().some((n) => n.classList && n.classList.contains('menu'))) this.setState({ menu: false }); };
     this.back = () => this.setState({ items: readCart() });
     document.addEventListener('pointerdown', this.away);
     window.addEventListener('pageshow', this.back);
     window.addEventListener('storage', this.back);
+    SHOTS.forEach((p) => { new Image().src = p.img; });
   }
   componentWillUnmount() { document.removeEventListener('pointerdown', this.away); window.removeEventListener('pageshow', this.back); window.removeEventListener('storage', this.back); }
   renderVals() {
@@ -174,8 +189,8 @@ class Component extends DCLogic {
       menuOpen: this.state.menu, menuToggle: () => set({ menu: !this.state.menu }), menuClose: () => set({ menu: false }),
       menuKey: (e) => { if (e.key === 'Escape') set({ menu: false }); },
       cartHas: count > 0, pucks: Array(Math.min(count, 120)).fill(0), cartCount: count, cartLabel: count === 0 ? 'empty' : count === 1 ? '1 item' : count + ' items',
-      img: VIEWS[this.state.view][1], alt: HAT.name + ', ' + VIEWS[this.state.view][0].toLowerCase() + ' view',
-      views: VIEWS.map(([label], i) => ({ label, on: i === this.state.view, pick: () => set({ view: i }) })),
+      img: SHOTS[this.state.shot].img, alt: SHOTS[this.state.shot].alt, shape: SHOTS[this.state.shot].shape,
+      shots: SHOTS.map((p, i) => ({ label: p.label, small: p.small, on: i === this.state.shot, pick: () => set({ shot: i }) })),
       add, buy: mine ? mine + ' in your net. Add another' : 'Add to net'
     };
   }
