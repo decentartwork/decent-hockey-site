@@ -42,6 +42,29 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .buy:active{background:#45ADFF;color:#111111}
 @media (hover:hover){.buy:hover{background:#45ADFF;color:#111111}}
 .see{display:flex;align-items:center;min-height:44px;margin-top:6px;width:max-content;color:#111111;text-underline-offset:4px;font-size:15px}
+.shop h2{margin:0;text-align:center;font:400 clamp(42px,11.4vw,72px)/1 'Instrument Serif',Georgia,serif;letter-spacing:-.01em}
+.shop{width:100%;max-width:1240px;margin:0 auto;box-sizing:border-box;padding:34px 14px 44px}
+.shop>p{margin:12px auto 0;max-width:34em;text-align:center;font-size:16px;line-height:1.4}
+.find{display:block;max-width:420px;margin:22px auto 0}
+.find input{width:100%;height:48px;box-sizing:border-box;padding:0 14px;border:1px solid #111111;border-radius:0;background:#FFFFFF;color:#111111;font:500 16px Syne,'Helvetica Neue',Arial,sans-serif;-webkit-appearance:none;appearance:none}
+.find input::placeholder{color:#555555}
+.find input:focus-visible{outline:3px solid #45ADFF;outline-offset:0}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:36px 24px;margin-top:32px}
+.team h3{margin:0 0 9px;font:400 31px/1.05 'Instrument Serif',Georgia,serif;letter-spacing:-.01em}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.hat{display:flex;flex-direction:column}
+.hat img{display:block;width:100%;height:auto;background:#E8E8E8}
+.hat h4{margin:10px 0 0;font-size:15px;font-weight:500;line-height:1.25}
+.hat p{margin:3px 0 11px;font-size:13px;line-height:1.35}
+.hat button{margin-top:auto;min-height:44px;padding:0 8px;border:1px solid #111111;border-radius:0;background:#111111;color:#FFFFFF;font-size:14px;font-weight:500;-webkit-tap-highlight-color:transparent}
+.hat button:disabled{background:#FFFFFF;border-color:#C3D3DF;color:#555555;cursor:default}
+.hat button[data-in="1"]{background:#DAEFFF;border-color:#45ADFF;color:#111111}
+@media (hover:hover){.hat button:enabled:hover{background:#45ADFF;border-color:#45ADFF;color:#111111}}
+.shop .fine{margin-top:44px;font-size:13px}
+/* The official hat takes the first screen and leaves the next title peeking in. */
+.item{flex:none!important;height:calc(100vh - 150px);height:calc(100dvh - 150px);min-height:500px;border-bottom:1px solid #111111}
+@media (min-width:910px) and (min-height:501px){.item{height:calc(100dvh - 252px);min-height:520px}.pic{min-height:0!important}}
+@media (max-height:500px) and (min-width:560px){.item{height:auto;min-height:320px}}
 .count{position:absolute;right:0;top:0;min-width:18px;height:18px;box-sizing:border-box;padding:0 4px;background:#45ADFF;color:#111111;font-size:12px;line-height:18px;text-align:center}
 @media (min-width:910px) and (min-height:501px){.item{flex-direction:row}.pic{flex:1.35 1 0;min-height:560px}.info{flex:1 1 0;align-self:center;padding:40px clamp(32px,5vw,84px);box-sizing:border-box}.buy{max-width:360px}}
 @media (max-height:500px) and (min-width:560px){.item{flex-direction:row}.info{flex:1 1 0;align-self:center}}
@@ -74,7 +97,8 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 </nav>
 <div style="display: flex; align-items: center; gap: 10.25px"><a class="goal" href="cart" aria-label="Cart, {{cartLabel}}" style="position: relative; display: block; margin: -8px; padding: 8px; color: #FFFFFF"><svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 28px; height: 28px"><path stroke-width="0.6" d="M6 5.5V20.5M9.9 5.5V20.5M13.75 5.5V20.5M17.6 5.5V20.5M21.5 5.5V20.5M1.5 9.25H26M1.5 13H26M1.5 16.75H26"></path><path d="M1.5 23.5L6 20.5H21.5L26 23.5"></path><path stroke-width="1.3" d="M1.5 23.5V8.5A3 3 0 0 1 4.5 5.5H23A3 3 0 0 1 26 8.5V23.5"></path></svg><sc-if value="{{cartHas}}" hint-placeholder-val="{{ false }}"><span class="count" aria-hidden="true">{{cartCount}}</span></sc-if></a></div>
 </header>
-<main class="item">
+<main>
+<div class="item">
 <div class="pic"><img src="{{img}}" alt="{{alt}}" width="1080" height="994"></div>
 <div class="info">
 <div class="views" role="group" aria-label="See the hat from"><sc-for list="{{views}}" as="v" hint-placeholder-count="3"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.label}}</button></sc-for></div>
@@ -83,6 +107,23 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 <button type="button" class="buy" onClick="{{add}}">{{buy}}</button>
 <sc-if value="{{cartHas}}" hint-placeholder-val="{{ false }}"><a class="see" href="cart">See your cart</a></sc-if>
 </div>
+</div>
+<section class="shop" id="hometown" aria-labelledby="hometown-title">
+<h2 id="hometown-title">Hometown hats</h2>
+<p>Two hats for every city. One black, one in the colors you grew up with.</p>
+<label class="find"><input type="search" id="find" aria-label="Find your city" placeholder="Find your city" autocomplete="off" value="{{q}}" onChange="{{find}}"></label>
+<div class="teams">
+<sc-for list="{{teams}}" as="t" hint-placeholder-count="32"><section class="team" style="display: {{t.show}}" aria-label="{{t.city}}">
+<h3>{{t.city}}</h3>
+<div class="pair"><sc-for list="{{t.hats}}" as="h" hint-placeholder-count="2"><div class="hat"><img src="{{h.img}}" alt="{{h.alt}}" width="640" height="589" loading="lazy">
+<h4>{{h.name}}</h4>
+<p>{{h.note}}</p>
+<sc-if value="{{soldOut}}" hint-placeholder-val="{{ true }}"><button type="button" disabled="">Sold out</button></sc-if><sc-if value="{{selling}}" hint-placeholder-val="{{ false }}"><button type="button" data-in="{{h.mine}}" aria-label="{{h.say}}" onClick="{{h.add}}">{{h.label}}</button></sc-if></div></sc-for></div>
+</section></sc-for>
+</div>
+<sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><p>No city by that name yet. Try another, or <a href="hat-designer" style="color: #111111">design your own</a>.</p></sc-if>
+<p class="fine">Made for fans of the game. Decent Hockey isn’t affiliated with any league or team.</p>
+</section>
 </main>
 <div class="ticker"><i>Ordering opens soon</i><div aria-hidden="true"><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b></div></div>
 </div>
@@ -140,11 +181,80 @@ function draw() {
 const readCart = () => { try { return JSON.parse(localStorage.getItem('decent-cart')) || []; } catch (e) { return []; } };
 const saveCart = (items) => { try { localStorage.setItem('decent-cart', JSON.stringify(items)); } catch (e) {} };
 
+// Hometown hats. Change to false to turn every Sold out into Add to cart.
+const SOLD_OUT = true;
+// [city, [photo, name, details, crown color, brim color] for each hat]
+const TEAMS = [["Anaheim",[["assets/team/anaheim-black-9f92c2.webp","Black","white letters, orange star and stick","#111111","#111111"],
+["assets/team/anaheim-8e5110.webp","Orange and black","white letters, black star and stick","#F47A38","#111111"]]],
+["Boston",[["assets/team/boston-black-95252a.webp","Black","white letters, gold star and stick","#111111","#111111"],
+["assets/team/boston-8f276d.webp","Gold and black","black letters, white star and stick","#FFB81C","#111111"]]],
+["Buffalo",[["assets/team/buffalo-black-95252a.webp","Black","white letters, gold star and stick","#111111","#111111"],
+["assets/team/buffalo-059635.webp","Royal blue","white letters, gold star and stick","#003087","#003087"]]],
+["Calgary",[["assets/team/calgary-black-5eedf8.webp","Black","white letters, yellow star and stick","#111111","#111111"],
+["assets/team/calgary-7dd052.webp","Red","white letters, yellow star and stick","#D2001C","#D2001C"]]],
+["Carolina",[["assets/team/carolina-black-979f78.webp","Black","white letters, red star and stick","#111111","#111111"],
+["assets/team/carolina-fc26aa.webp","Red and black","white letters, silver star and stick","#CE1126","#111111"]]],
+["Chicago",[["assets/team/chicago-black-9ad7de.webp","Black","white letters, red star and stick","#111111","#111111"],
+["assets/team/chicago-b616ec.webp","Red and black","white letters, yellow star and stick","#CF0A2C","#111111"]]],
+["Colorado",[["assets/team/colorado-black-de6a89.webp","Black","white letters, steel blue star and stick","#111111","#111111"],
+["assets/team/colorado-e3540f.webp","Burgundy and steel blue","white letters, silver star and stick","#6F263D","#236192"]]],
+["Columbus",[["assets/team/columbus-black-979f78.webp","Black","white letters, red star and stick","#111111","#111111"],
+["assets/team/columbus-1a720b.webp","Navy and red","white letters, red star and stick","#002654","#CE1126"]]],
+["Dallas",[["assets/team/dallas-black-7ccad2.webp","Black","white letters, green star and stick","#111111","#111111"],
+["assets/team/dallas-6e86de.webp","Green","all white logo","#006847","#006847"]]],
+["Detroit",[["assets/team/detroit-black-979f78.webp","Black","white letters, red star and stick","#111111","#111111"],
+["assets/team/detroit-f8a754.webp","Red","all white logo","#CE1126","#CE1126"]]],
+["Edmonton",[["assets/team/edmonton-black-ad30aa.webp","Black","white letters, orange star and stick","#111111","#111111"],
+["assets/team/edmonton-4cd388.webp","Royal blue and orange","white letters, orange star and stick","#00205B","#FF4C00"]]],
+["Florida",[["assets/team/florida-black-6d06b0.webp","Black","white letters, red star and stick","#111111","#111111"],
+["assets/team/florida-dc28e3.webp","Navy and red","white letters, gold star and stick","#041E42","#C8102E"]]],
+["Long Island",[["assets/team/long-island-black-f15f4c.webp","Black","white letters, orange star and stick","#111111","#111111"],
+["assets/team/long-island-7dbad4.webp","Blue and orange","white letters, orange star and stick","#00539B","#F47D30"]]],
+["Los Angeles",[["assets/team/los-angeles-black-dc4a9f.webp","Black","white letters, silver star and stick","#111111","#111111"],
+["assets/team/los-angeles-04569a.webp","Silver and black","black letters, white star and stick","#A2AAAD","#111111"]]],
+["Minnesota",[["assets/team/minnesota-black-fa5aad.webp","Black","white letters, green star and stick","#111111","#111111"],
+["assets/team/minnesota-a00515.webp","Forest green","wheat letters, red star and stick","#154734","#154734"]]],
+["Montreal",[["assets/team/montreal-black-24c6d1.webp","Black","white letters, red star and stick","#111111","#111111"],
+["assets/team/montreal-832f57.webp","Red and blue","white letters, blue star and stick","#AF1E2D","#192168"]]],
+["Nashville",[["assets/team/nashville-black-95252a.webp","Black","white letters, gold star and stick","#111111","#111111"],
+["assets/team/nashville-b2eeb1.webp","Gold and navy","navy letters, white star and stick","#FFB81C","#041E42"]]],
+["New Jersey",[["assets/team/new-jersey-black-979f78.webp","Black","white letters, red star and stick","#111111","#111111"],
+["assets/team/new-jersey-749117.webp","Red","white letters, black star and stick","#CE1126","#CE1126"]]],
+["New York",[["assets/team/new-york-black-3dfe66.webp","Black","white letters, blue star and stick","#111111","#111111"],
+["assets/team/new-york-621538.webp","Blue","white letters, red star and stick","#0038A8","#0038A8"]]],
+["Ottawa",[["assets/team/ottawa-black-b459a2.webp","Black","white letters, gold star and stick","#111111","#111111"],
+["assets/team/ottawa-82a0a9.webp","Red and black","white letters, gold star and stick","#DA1A32","#111111"]]],
+["Philadelphia",[["assets/team/philadelphia-black-17718b.webp","Black","white letters, orange star and stick","#111111","#111111"],
+["assets/team/philadelphia-f00ef2.webp","Orange","white letters, black star and stick","#F74902","#F74902"]]],
+["Pittsburgh",[["assets/team/pittsburgh-black-96151e.webp","Black","white letters, gold star and stick","#111111","#111111"],
+["assets/team/pittsburgh-347156.webp","Gold","all black logo","#FCB514","#FCB514"]]],
+["San Jose",[["assets/team/san-jose-black-bda253.webp","Black","white letters, teal star and stick","#111111","#111111"],
+["assets/team/san-jose-3a544e.webp","Teal and black","white letters, orange star and stick","#006D75","#111111"]]],
+["Seattle",[["assets/team/seattle-black-37dbc5.webp","Black","white letters, ice blue star and stick","#111111","#111111"],
+["assets/team/seattle-db62dd.webp","Ice blue and navy","navy letters, red star and stick","#99D9D9","#001628"]]],
+["St. Louis",[["assets/team/st-louis-black-96151e.webp","Black","white letters, gold star and stick","#111111","#111111"],
+["assets/team/st-louis-ca4699.webp","Blue and gold","white letters, gold star and stick","#002F87","#FCB514"]]],
+["Tampa Bay",[["assets/team/tampa-bay-black-1551ec.webp","Black","white letters, blue star and stick","#111111","#111111"],
+["assets/team/tampa-bay-7f9cb8.webp","Blue and black","all white logo","#002868","#111111"]]],
+["Toronto",[["assets/team/toronto-black-5d2216.webp","Black","white letters, blue star and stick","#111111","#111111"],
+["assets/team/toronto-004604.webp","Blue","all white logo","#00205B","#00205B"]]],
+["Utah",[["assets/team/utah-black-9b7157.webp","Black","white letters, mountain blue star and stick","#111111","#111111"],
+["assets/team/utah-35decc.webp","Mountain blue and black","black letters, white star and stick","#6CACE4","#111111"]]],
+["Vancouver",[["assets/team/vancouver-black-04288f.webp","Black","white letters, green star and stick","#111111","#111111"],
+["assets/team/vancouver-fb8a30.webp","Blue and green","white letters, green star and stick","#00205B","#00843D"]]],
+["Vegas",[["assets/team/vegas-black-4a8ddc.webp","Black","white letters, gold star and stick","#111111","#111111"],
+["assets/team/vegas-0abb00.webp","Gold and steel gray","black letters, red star and stick","#B4975A","#333F42"]]],
+["Washington",[["assets/team/washington-black-6d06b0.webp","Black","white letters, red star and stick","#111111","#111111"],
+["assets/team/washington-60c15e.webp","Red and navy","all white logo","#C8102E","#041E42"]]],
+["Winnipeg",[["assets/team/winnipeg-black-c882e0.webp","Black","white letters, blue star and stick","#111111","#111111"],
+["assets/team/winnipeg-a6ab42.webp","Navy and blue","white letters, silver star and stick","#041E42","#004C97"]]]];
+const ALSO = {"Long Island": "new york ny", "New York": "nyc ny manhattan", "Florida": "miami fl sunrise", "Tampa Bay": "fl florida", "Utah": "salt lake city", "Vegas": "las vegas", "Carolina": "raleigh north", "Colorado": "denver", "Minnesota": "saint paul st paul minneapolis", "New Jersey": "newark nj", "Los Angeles": "la l.a.", "Montreal": "montréal", "St. Louis": "saint louis st louis"};
+
 const VIEWS = [['Front', 'assets/team/official-front-9315a7.webp'], ['Side', 'assets/team/official-side-97d121.webp'], ['Back', 'assets/team/official-back-c1d035.webp']];
 const HAT = { name: 'Official Decent team hat', crown: '#111111', brim: '#111111', img: VIEWS[0][1] };
 
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { items: readCart(), menu: false, view: 0 }; }
+  constructor(props) { super(props); this.state = { items: readCart(), menu: false, view: 0, q: '' }; }
   componentDidMount() {
     this.away = (e) => { if (this.state.menu && !e.composedPath().some((n) => n.classList && n.classList.contains('menu'))) this.setState({ menu: false }); };
     this.back = () => this.setState({ items: readCart() });
@@ -155,12 +265,19 @@ class Component extends DCLogic {
   componentWillUnmount() { document.removeEventListener('pointerdown', this.away); window.removeEventListener('pageshow', this.back); window.removeEventListener('storage', this.back); }
   renderVals() {
     const items = this.state.items, set = (o) => this.setState(o), count = items.reduce((n, h) => n + h.qty, 0);
+    const q = this.state.q.trim().toLowerCase();
+    const has = (name) => (items.find((h) => h.name === name) || {}).qty || 0;
+    const addCity = (h) => { const now = readCart(), was = now.find((x) => x.name === h.name); if (was) was.qty += 1; else now.push(h); saveCart(now); set({ items: now }); };
+    const teams = TEAMS.map(([city, hats], n) => ({ city, show: !q || city.toLowerCase().includes(q) || (ALSO[city] || '').includes(q) ? 'block' : 'none',
+      hats: hats.map(([img, name, note, crown, brim]) => { const full = city + ' hat, ' + name.toLowerCase() + ', with ' + (note.startsWith('all') ? 'an ' : '') + note + '.', k = has(full);
+        return { img, name, note: note[0].toUpperCase() + note.slice(1), alt: 'Decent Hockey hat for ' + city + ': ' + name.toLowerCase() + ', ' + note, load: n < 2 ? 'eager' : 'lazy', mine: k ? 1 : 0, label: k ? k + ' in cart. Add another' : 'Add to cart', say: (k ? 'Add another' : 'Add to cart') + ': ' + city + ', ' + name, add: () => addCity({ name: full, qty: 1, crown, brim, img }) }; }) }));
     const mine = (items.find((h) => h.name === HAT.name) || {}).qty || 0;
     const add = () => { const now = readCart(), was = now.find((h) => h.name === HAT.name); if (was) was.qty += 1; else now.push({ ...HAT, qty: 1 }); saveCart(now); set({ items: now }); };
     return {
       menuOpen: this.state.menu, menuToggle: () => set({ menu: !this.state.menu }), menuClose: () => set({ menu: false }),
       menuKey: (e) => { if (e.key === 'Escape') set({ menu: false }); },
       cartHas: count > 0, cartCount: count, cartLabel: count === 0 ? 'empty' : count === 1 ? '1 hat' : count + ' hats',
+      soldOut: SOLD_OUT, selling: !SOLD_OUT, q: this.state.q, find: (e) => set({ q: e.target.value }), teams, none: !teams.some((t) => t.show === 'block'),
       img: VIEWS[this.state.view][1], alt: HAT.name + ', ' + VIEWS[this.state.view][0].toLowerCase() + ' view',
       views: VIEWS.map(([label], i) => ({ label, on: i === this.state.view, pick: () => set({ view: i }) })),
       add, buy: mine ? mine + ' in cart. Add another' : 'Add to cart'
