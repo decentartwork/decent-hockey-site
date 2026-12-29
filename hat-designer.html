@@ -22,24 +22,11 @@ button{cursor:pointer}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4FC4;outline-offset:3px}
 .bar button:focus-visible,header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .menu a:hover,.menu a:focus-visible,.menu a:active{background:#45ADFF!important;color:#111111!important;outline:0}
-.s-hat{-webkit-mask:url(assets/hat-efb8c474.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-efb8c474.webp) 0 0/100% 100% no-repeat}
-.s-front{-webkit-mask:url(assets/hat-ce337fe1.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-ce337fe1.webp) 0 0/100% 100% no-repeat}
-.s-brim{-webkit-mask:url(assets/hat-5dfbf44e.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-5dfbf44e.webp) 0 0/100% 100% no-repeat}
-.s-btn{-webkit-mask:url(assets/hat-44618ea0.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-44618ea0.webp) 0 0/100% 100% no-repeat}
-.f-hat{-webkit-mask:url(assets/hat-6b4363b4.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-6b4363b4.webp) 0 0/100% 100% no-repeat}
-.f-front{-webkit-mask:url(assets/hat-2a2c8ef3.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-2a2c8ef3.webp) 0 0/100% 100% no-repeat}
-.f-brim{-webkit-mask:url(assets/hat-a2d345a8.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-a2d345a8.webp) 0 0/100% 100% no-repeat}
-.f-btn{-webkit-mask:url(assets/hat-99645031.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-99645031.webp) 0 0/100% 100% no-repeat}
-.b-hat{-webkit-mask:url(assets/hat-7a9ca61a.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-7a9ca61a.webp) 0 0/100% 100% no-repeat}
-.b-btn{-webkit-mask:url(assets/hat-0ef0262b.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-0ef0262b.webp) 0 0/100% 100% no-repeat}
-.b-strap{-webkit-mask:url(assets/hat-c585c115.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-c585c115.webp) 0 0/100% 100% no-repeat}
 .ly{position:absolute;inset:0;width:100%;height:100%;display:block}
 .put{align-self:flex-start;width:100%;max-width:360px;min-height:54px;padding:0 24px;border:0;border-radius:0;background:#111111;color:#FFFFFF;font-size:16px;font-weight:500;letter-spacing:.02em;transition:background-color .15s ease,color .15s ease}
 .put:active{background:#45ADFF;color:#111111}
 @media (hover:hover){.put:hover{background:#45ADFF;color:#111111}}
 .slim{display:none}
-.dye{transition:background-color .35s ease}
-@media (prefers-reduced-motion:reduce){.dye{transition:none}}
 /* Phones: the hat, its parts and every color share one screen, so nothing scrolls out of sight. */
 @media (max-width:909px),(max-height:500px){
 .top{height:76px;box-sizing:border-box;padding:0 18.75px 0 20px!important;border-bottom-width:6px!important;flex-wrap:nowrap!important}
@@ -139,19 +126,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 <div class="room" style="position: relative; flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px 0">
 <div class="cap" role="img" aria-label="{{summary}}" style="position: relative; width: 100%; max-width: 780px; aspect-ratio: 5 / 4">
 <div style="position: absolute; width: 100%; left: 2%; top: 50%; transform: translateY(-50%); aspect-ratio: 1640 / 1077; opacity: {{sideOp}}; pointer-events: {{sideEv}}; transition: opacity .25s ease">
-<img class="ly" alt="" src="assets/hat-08c1fcfd.webp" style="filter: grayscale(1)">
-<div class="ly s-hat" style="isolation: isolate">
-<div class="ly dye" style="background-color: {{cB}}"></div>
-<div class="ly dye s-front" style="background-color: {{cA}}"></div>
-<div class="ly dye s-brim" style="background-color: {{cC}}"></div>
-<div class="ly dye s-btn" style="background-color: {{cD}}"></div>
-<img class="ly" alt="" src="assets/hat-a41f593c.webp" style="mix-blend-mode: multiply">
-<img class="ly" alt="" src="assets/hat-6757f6b3.webp">
-<img class="ly" alt="" src="assets/hat-53fd30ae.webp" style="opacity: {{cordOp}}">
-<div style="position: absolute; left: 20.488%; top: 30.488%; width: 40.244%; height: 42.182%">
-<canvas class="ly logo" data-view="s" data-colors="{{cWord}} {{cMark}}" width="1020" height="702"></canvas>
-</div>
-</div>
+<canvas class="ly hat" data-view="s" data-on="{{sideOp}}" data-colors="{{dyes}}" width="1640" height="1077"></canvas>
 <svg class="ly" aria-hidden="true" viewBox="0 0 1640 1077">
 <path class="hit" onClick="{{pickB}}" d="M1486 369L1458 307L1402 233L1369 199L1326 164L1274 130L1226 105L1170 83L1050 50L947 38L939 34L928 18L894 14L867 19L848 36L786 43L601 92L525 126L430 190L386 244L359 291L344 331L332 418L332 490L346 617L344 644L335 667L323 676L140 744L69 779L40 800L18 828L13 843L16 872L32 897L59 919L154 966L312 1013L494 1047L647 1062L749 1062L883 1046L1005 1013L1116 964L1257 866L1339 847L1426 805L1444 801L1463 787L1500 722L1507 471L1496 402Z"></path>
 <path class="hit" onClick="{{pickA}}" d="M940 55L898 30L852 47L751 59L673 78L551 122L495 148L431 190L406 217L359 291L340 351L331 450L346 633L340 657L325 675L351 739L373 768L396 789L457 819L521 838L710 870L808 877L913 878L1147 860L1133 680L1131 453L1108 294L1076 223L1043 170L953 76Z"></path>
@@ -160,19 +135,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 </svg>
 </div>
 <div class="shot" style="position: absolute; width: 90%; left: 8%; top: 50%; transform: translateY(-50%); aspect-ratio: 1400 / 1201; opacity: {{frontOp}}; pointer-events: {{frontEv}}; transition: opacity .25s ease">
-<img class="ly" alt="" src="assets/hat-a27a009b.webp" style="filter: grayscale(1)">
-<div class="ly f-hat" style="isolation: isolate">
-<div class="ly dye" style="background-color: {{cB}}"></div>
-<div class="ly dye f-front" style="background-color: {{cA}}"></div>
-<div class="ly dye f-brim" style="background-color: {{cC}}"></div>
-<div class="ly dye f-btn" style="background-color: {{cD}}"></div>
-<img class="ly" alt="" src="assets/hat-2ddb5a5d.webp" style="mix-blend-mode: multiply">
-<img class="ly" alt="" src="assets/hat-3c285e8a.webp">
-<img class="ly" alt="" src="assets/hat-c632f739.webp" style="opacity: {{cordOp}}">
-<div style="position: absolute; left: 17.571%; top: 32.127%; width: 55.000%; height: 36.911%">
-<canvas class="ly logo" data-view="f" data-colors="{{cWord}} {{cMark}}" width="1190" height="685"></canvas>
-</div>
-</div>
+<canvas class="ly hat" data-view="f" data-on="{{frontOp}}" data-colors="{{dyes}}" width="1400" height="1201"></canvas>
 <svg class="ly" aria-hidden="true" viewBox="0 0 1400 1201">
 <path class="hit" onClick="{{pickB}}" d="M193 191L151 249L103 340L64 478L46 582L44 625L34 679L34 728L41 754L69 802L22 901L12 957L27 1007L62 1044L125 1080L279 1118L455 1137L623 1145L881 1142L1039 1124L1098 1111L1155 1092L1196 1070L1221 1045L1245 1005L1251 983L1251 942L1243 896L1215 822L1240 769L1245 718L1230 656L1206 459L1180 364L1140 271L1095 206L1044 155L984 115L900 72L824 52L689 33L665 14L622 11L604 16L585 33L460 45L351 76L293 107L226 158Z"></path>
 <path class="hit" onClick="{{pickA}}" d="M160 319L130 396L114 498L118 731L114 822L244 874L357 906L487 926L637 933L807 928L937 911L1054 880L1162 835L1146 733L1136 474L1125 407L1105 340L1075 277L1027 215L977 174L900 129L802 88L686 59L639 41L471 99L301 185L254 215L211 251L186 279Z"></path>
@@ -181,15 +144,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 </svg>
 </div>
 <div style="position: absolute; width: 90%; left: 5%; top: 50%; transform: translateY(-50%); aspect-ratio: 1400 / 1201; opacity: {{backOp}}; pointer-events: {{backEv}}; transition: opacity .25s ease">
-<img class="ly" alt="" src="assets/hat-87666739.webp">
-<div class="ly b-hat" style="isolation: isolate">
-<div class="ly dye" style="background-color: {{cB}}"></div>
-<div class="ly dye b-btn" style="background-color: {{cD}}"></div>
-<div class="ly dye b-strap" style="background-color: {{cStrap}}"></div>
-<img class="ly" alt="" src="assets/hat-e8f4392c.webp" style="mix-blend-mode: multiply">
-<img class="ly" alt="" src="assets/hat-887ceeec.webp">
-<img class="ly" alt="" src="assets/hat-f3337e51.webp" style="opacity: {{cordOp}}">
-</div>
+<canvas class="ly hat" data-view="b" data-on="{{backOp}}" data-colors="{{dyes}}" width="1400" height="1201"></canvas>
 <svg class="ly" aria-hidden="true" viewBox="0 0 1400 1201"><path class="hit" onClick="{{pickB}}" d="M712 130L1032 190L1120 235L1206 420L1276 670L1292 830L1238 947L1160 992L700 1014L257 981L135 875L110 812L156 587L245 310L325 220L545 157Z"></path></svg>
 </div>
 </div>
@@ -294,49 +249,67 @@ function patch(live, next) {
   a.slice(b.length).forEach((n) => n.remove());
 }
 let app;
-// The logo is painted flat onto one canvas. Stacked masks and blends made Safari show a white line under it.
-const LOGO = {'s': {shadow: 'assets/hat-15df244b.webp', 'shade': 'assets/hat-ec658204.webp', 'shine': 'assets/hat-2433b309.webp', 'emb': 'assets/hat-f56f4afa.webp', 'word': 'assets/hat-72cb0293.webp', 'sub': 'assets/hat-92a2027c.webp', 'mark': 'assets/hat-3aab7452.webp'}, 'f': {shadow: 'assets/hat-3bcd783d.webp', 'shade': 'assets/hat-e4a7b183.webp', 'shine': 'assets/hat-2d25e66f.webp', 'emb': 'assets/hat-882a9b33.webp', 'word': 'assets/hat-9421dc21.webp', 'sub': 'assets/hat-ba1606e2.webp', 'mark': 'assets/hat-e859c7f0.webp'}};
+// Each view of the hat is painted onto one canvas. Layered pictures let Safari repaint just the logo's patch and leave a gap line at its edge.
+const VIEWS = {"s": {"size": [1640, 1077], "pics": {"base": "assets/hat-ea2987bc.webp", "mask": "assets/hat-efb8c474.webp", "shade": "assets/hat-a41f593c.webp", "shine": "assets/hat-6757f6b3.webp", "cord": "assets/hat-53fd30ae.webp", "front": "assets/hat-ce337fe1.webp", "brim": "assets/hat-5dfbf44e.webp", "btn": "assets/hat-44618ea0.webp"}, "at": [20.488, 30.488, 40.244, 42.182], "logo": {"shadow": "assets/hat-15df244b.webp", "shade": "assets/hat-ec658204.webp", "shine": "assets/hat-2433b309.webp", "emb": "assets/hat-f56f4afa.webp", "word": "assets/hat-72cb0293.webp", "sub": "assets/hat-92a2027c.webp", "mark": "assets/hat-3aab7452.webp"}, "logoSize": [1020, 702]}, "f": {"size": [1400, 1201], "pics": {"base": "assets/hat-27ecdd18.webp", "mask": "assets/hat-6b4363b4.webp", "shade": "assets/hat-2ddb5a5d.webp", "shine": "assets/hat-3c285e8a.webp", "cord": "assets/hat-c632f739.webp", "front": "assets/hat-2a2c8ef3.webp", "brim": "assets/hat-a2d345a8.webp", "btn": "assets/hat-99645031.webp"}, "at": [17.571, 32.127, 55.0, 36.911], "logo": {"shadow": "assets/hat-3bcd783d.webp", "shade": "assets/hat-e4a7b183.webp", "shine": "assets/hat-2d25e66f.webp", "emb": "assets/hat-882a9b33.webp", "word": "assets/hat-9421dc21.webp", "sub": "assets/hat-ba1606e2.webp", "mark": "assets/hat-e859c7f0.webp"}, "logoSize": [1190, 685]}, "b": {"size": [1400, 1201], "pics": {"base": "assets/hat-87666739.webp", "mask": "assets/hat-7a9ca61a.webp", "shade": "assets/hat-e8f4392c.webp", "shine": "assets/hat-887ceeec.webp", "cord": "assets/hat-f3337e51.webp", "btn": "assets/hat-0ef0262b.webp", "strap": "assets/hat-c585c115.webp"}}};
 const pics = {};
-Object.keys(LOGO).forEach((v) => { const a = LOGO[v]; pics[v] = Promise.all(Object.keys(a).map((k) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok([k, i]); i.onerror = no; i.src = a[k]; }))).then(Object.fromEntries); });
+const load = (o) => Promise.all(Object.keys(o).map((k) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok([k, i]); i.onerror = no; i.src = o[k]; }))).then(Object.fromEntries);
+const viewPics = (v) => pics[v] || (pics[v] = Promise.all([load(VIEWS[v].pics), load(VIEWS[v].logo || {})]).catch((e) => { pics[v] = null; throw e; }));
 const parts = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
-function stitch(c, p, word, mark) {
-  const W = c.width, H = c.height, x = c.getContext('2d'), t = document.createElement('canvas'), y = t.getContext('2d');
-  t.width = W; t.height = H;
-  const put = (z, i, mode) => { z.globalCompositeOperation = mode; z.drawImage(i, 0, 0, W, H); };
-  x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W, H);
-  [['word', word], ['sub', word], ['mark', mark]].forEach((l) => {
-    y.globalCompositeOperation = 'source-over'; y.clearRect(0, 0, W, H); y.drawImage(p[l[0]], 0, 0, W, H);
-    y.globalCompositeOperation = 'source-in'; y.fillStyle = 'rgb(' + l[1].map(Math.round).join(',') + ')'; y.fillRect(0, 0, W, H);
-    put(x, t, 'source-over');
-  });
-  put(x, p.shade, 'multiply'); put(x, p.shine, 'source-over'); put(x, p.emb, 'destination-in'); put(x, p.shadow, 'destination-over');
+const css = (c) => 'rgb(' + c.map(Math.round).join(',') + ')';
+const sheets = {};
+const sheet = (name, W, H) => { const c = sheets[name] || (sheets[name] = document.createElement('canvas')); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } const x = c.getContext('2d'); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W, H); return x; };
+const put = (x, i, mode) => { x.globalCompositeOperation = mode || 'source-over'; x.drawImage(i, 0, 0, x.canvas.width, x.canvas.height); };
+// A mask filled with one color, laid onto x.
+const dye = (x, mask, color) => { const y = sheet('dye' + x.canvas.width, x.canvas.width, x.canvas.height); put(y, mask); y.globalCompositeOperation = 'source-in'; y.fillStyle = css(color); y.fillRect(0, 0, y.canvas.width, y.canvas.height); put(x, y.canvas); };
+function paintHat(c, p, q, look) {
+  const v = VIEWS[c.dataset.view], W = c.width, H = c.height, crown = look[0], brim = look[1], x = sheet('hat', W, H);
+  x.fillStyle = css(crown); x.fillRect(0, 0, W, H);
+  if (p.front) dye(x, p.front, crown);
+  if (p.brim) dye(x, p.brim, brim);
+  dye(x, p.btn, brim);
+  if (p.strap) dye(x, p.strap, look[4]);
+  put(x, p.shade, 'multiply'); put(x, p.shine);
+  if (look[5][0] > 0) { x.globalAlpha = look[5][0]; put(x, p.cord); x.globalAlpha = 1; }
+  if (v.at) {
+    const l = sheet('logo', v.logoSize[0], v.logoSize[1]);
+    dye(l, q.word, look[2]); dye(l, q.sub, look[2]); dye(l, q.mark, look[3]);
+    put(l, q.shade, 'multiply'); put(l, q.shine); put(l, q.emb, 'destination-in'); put(l, q.shadow, 'destination-over');
+    x.globalCompositeOperation = 'source-over'; x.drawImage(l.canvas, v.at[0] * W / 100, v.at[1] * H / 100, v.at[2] * W / 100, v.at[3] * H / 100);
+  }
+  put(x, p.mask, 'destination-in');
+  const out = c.getContext('2d'); out.globalCompositeOperation = 'source-over'; out.clearRect(0, 0, W, H); put(out, p.base); put(out, x.canvas);
 }
-function logos(force) {
-  document.querySelectorAll('canvas.logo').forEach((c) => {
+function hats(force) {
+  document.querySelectorAll('canvas.hat').forEach((c) => {
     const want = c.dataset.colors;
+    // Views out of sight only fetch their pictures. They are painted when picked.
+    if (c.dataset.on !== '1') { viewPics(c.dataset.view).catch(() => {}); if (c._want !== want) c._want = null; return; }
     if (c._want === want && !force) return;
-    c._want = want;
-    pics[c.dataset.view].then((p) => {
+    const turned = c._want == null; c._want = want;
+    viewPics(c.dataset.view).then(([p, q]) => {
       if (c._want !== want) return;
-      const to = want.split(' ').map(parts), from = c._now || to, still = !c._now || force || matchMedia('(prefers-reduced-motion:reduce)').matches, t0 = performance.now();
+      const to = want.split(' ').map((w) => w[0] === '#' ? parts(w) : [+w]), from = c._now || to, t0 = performance.now(); let last = 0;
+      const still = !c._now || force || turned || matchMedia('(prefers-reduced-motion:reduce)').matches;
       const step = (t) => {
         if (c._want !== want) return;
-        const k = still ? 1 : Math.min(1, Math.max(0, (t - t0) / 300)), e = k * (2 - k);
-        c._now = to.map((q, i) => q.map((n, j) => from[i][j] + (n - from[i][j]) * e));
-        stitch(c, p, c._now[0], c._now[1]);
+        // A slow phone skips the fade instead of stuttering through it.
+        const slow = last && t - last > 40; last = t;
+        const k = still || slow ? 1 : Math.min(1, Math.max(0, (t - t0) / 300)), e = k * (2 - k);
+        c._now = to.map((z, i) => z.map((n, j) => from[i][j] + (n - from[i][j]) * e));
+        paintHat(c, p, q, c._now);
         if (k < 1) requestAnimationFrame(step);
       };
       step(t0);
     }).catch(() => { if (c._want === want) c._want = null; });
   });
 }
-window.addEventListener('pageshow', () => logos(true));
-document.addEventListener('visibilitychange', () => { if (!document.hidden) logos(true); });
+window.addEventListener('pageshow', () => hats(true));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) hats(true); });
 function draw() {
   const next = document.createElement('div');
   document.getElementById('page').content.childNodes.forEach((c) => build(c, app.renderVals(), next));
   patch(document.getElementById('app'), next);
-  logos();
+  hats();
 }
 
 const COLORS = [['navy','#14275A'],['royal','#1F4FC4'],['sky','#7DB7E8'],['teal','#0F7C80'],['forest','#14603D'],['olive','#7A683F'],['black','#111111'],['charcoal','#4A4E55'],['gray','#A3ABB5'],['white','#FFFFFF'],['cream','#EFE3C6'],['tan','#C4A376'],['red','#C51D2C'],['maroon','#6E1526'],['orange','#F26A1B'],['gold','#F7C325'],['purple','#54308F'],['pink','#F08DB2']];
@@ -362,30 +335,14 @@ const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const readCart = () => { try { return JSON.parse(localStorage.getItem('decent-cart')) || []; } catch (e) { return []; } };
 const saveCart = (items) => { try { localStorage.setItem('decent-cart', JSON.stringify(items)); return true; } catch (e) { return false; } };
-// A small picture of the hat exactly as designed, for the net. It copies the layers of the front view onto a canvas.
+// A small picture of the hat exactly as designed, for the net.
 async function photo(root, W) {
-  const R = root.getBoundingClientRect(), k = W / R.width, H = Math.round(R.height * k), masks = new Map();
-  const maskOf = (n) => { const c = getComputedStyle(n), m = /url\("?(.*?)"?\)/.exec(c.maskImage || c.webkitMaskImage || ''); return m && m[1]; };
-  const pic = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-  const jobs = [];
-  root.querySelectorAll('img').forEach((n) => jobs.push(pic(n.src)));
-  root.querySelectorAll('div').forEach((n) => { const u = maskOf(n); if (u) jobs.push(pic(u).then((i) => masks.set(n, i))); });
-  const plan = (el) => [...el.children].filter((n) => n.localName !== 'svg').map((n) => { const b = n.getBoundingClientRect(); return { n, box: [(b.left - R.left) * k, (b.top - R.top) * k, b.width * k, b.height * k], fill: n.style.backgroundColor, mode: n.style.mixBlendMode || 'source-over', alpha: n.style.opacity === '' ? 1 : +n.style.opacity, kids: n.localName === 'img' || n.localName === 'canvas' ? null : plan(n) }; });
-  const tree = plan(root);
-  await Promise.all(jobs);
-  const sheet = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
-  const paint = (list, x) => list.forEach((l) => {
-    let from = l.n, box = l.box;
-    if (l.kids) {
-      from = sheet(); const y = from.getContext('2d');
-      if (l.fill) { y.fillStyle = l.fill; y.fillRect(...box); }
-      paint(l.kids, y);
-      if (masks.has(l.n)) { y.globalAlpha = 1; y.globalCompositeOperation = 'destination-in'; y.drawImage(masks.get(l.n), ...box); }
-      box = [0, 0, W, H];
-    }
-    x.globalAlpha = l.alpha; x.globalCompositeOperation = l.mode; x.drawImage(from, ...box);
-  });
-  const c = sheet(), x = c.getContext('2d'); x.fillStyle = '#E8E8E8'; x.fillRect(0, 0, W, H); paint(tree, x);
+  const hat = root.querySelector('canvas.hat'), c = document.createElement('canvas'), x = c.getContext('2d');
+  const [p, q] = await viewPics('f');
+  const big = document.createElement('canvas'); big.width = hat.width; big.height = hat.height; big.dataset.view = 'f';
+  paintHat(big, p, q, hat.dataset.colors.split(' ').map((w) => w[0] === '#' ? parts(w) : [+w]));
+  c.width = W; c.height = Math.round(W * hat.height / hat.width);
+  x.fillStyle = '#E8E8E8'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(big, 0, 0, c.width, c.height);
   return c.toDataURL('image/jpeg', 0.85);
 }
 
@@ -438,8 +395,8 @@ class Component extends DCLogic {
       menuStay: (e) => { e.preventDefault(); e.stopPropagation(); set({ menu: false }); },
       menuKey: (e) => { if (e.key === 'Escape') set({ menu: false }); },
       cartHas: count > 0, pucks: Array(Math.min(count, 120)).fill(0), cartCount: count, cartLabel: count === 0 ? 'empty' : count === 1 ? '1 item' : count + ' items', buy: mine ? mine + ' in your net. Add another' : 'Add to net',
-      cA: crown, cB: crown, cC: brim, cD: brim, cWord: hexOf(s.word), cSub: hexOf(s.word), cMark: hexOf(s.mark), cordOp: type === 'cord' ? 1 : 0,
-      frontOp: s.view === 'front' ? 1 : 0, sideOp: s.view === 'side' ? 1 : 0, frontEv: s.view === 'front' ? 'auto' : 'none', sideEv: s.view === 'side' ? 'auto' : 'none', backOp: s.view === 'back' ? 1 : 0, backEv: s.view === 'back' ? 'auto' : 'none', cStrap: strap,
+      dyes: [crown, brim, hexOf(s.word), hexOf(s.mark), strap, type === 'cord' ? 1 : 0].join(' '),
+      frontOp: s.view === 'front' ? 1 : 0, sideOp: s.view === 'side' ? 1 : 0, frontEv: s.view === 'front' ? 'auto' : 'none', sideEv: s.view === 'side' ? 'auto' : 'none', backOp: s.view === 'back' ? 1 : 0, backEv: s.view === 'back' ? 'auto' : 'none',
       views: [['front', 'Front'], ['side', 'Side'], ['back', 'Back']].map((v) => ({ label: v[1], ...look(s.view === v[0]), pick: () => set({ view: v[0] }) })),
       showPicker: !isHat, pickerValue: isHat ? '#888888' : hexOf(s[part]).toLowerCase(), setCustom: (e) => { if (!isHat) set({ [part]: e.target.value }); },
       pickA: pickHat, pickB: pickHat, pickC: pickHat, pickD: pickHat,
