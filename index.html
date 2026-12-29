@@ -31,7 +31,8 @@ body{margin:0;background:#E3E3E3}
 .wip{--top:max(116px,calc(18.5*var(--v)));--lead:clamp(18px,3.2vw,26px);--knob:calc(var(--top) + min(12.5vw,92px) + 1.3*var(--lead) + 106px);--w:max(min(calc(2.502*(100*var(--v) + var(--b) - var(--knob))),250vw),calc(102.5*var(--v)),105vw);min-height:calc(100vh + 90px)!important;background:linear-gradient(#E3E3E3 calc(100*var(--v) + var(--b) - 2px),#111111 0)!important}
 .wip-bg{inset:auto!important;width:var(--w)!important;max-width:none;height:auto!important;top:calc(100*var(--v) + var(--b) - .98*var(--w))!important;left:calc(50vw - .52*var(--w) + 20px)!important}
 .wip-logo{top:28px;width:clamp(87px,15vw,135px)}
-.wip-main{padding:var(--top) 24px 0}
+/* Sits the words and button midway between the logo and the top of the stick. */
+.wip-main{--gap:calc(var(--top) + 1.4vw - 28px - .49*clamp(87px,15vw,135px));--under:calc(22px + 100*var(--v) + var(--b) - var(--w)/2.502 - var(--knob));padding:calc(var(--top) - min((var(--gap) - var(--under))/2,var(--gap) - 24px)) 24px 0}
 .wip-h1{font-size:min(12.5vw,92px)}
 .wip-lead{margin-top:14px;font-size:calc(1.24*var(--lead));line-height:calc(1.3*var(--lead))!important}
 .wip-go{margin-top:20px;font-size:15.5px}
