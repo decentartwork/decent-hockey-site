@@ -215,7 +215,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 <h2 style="margin: 0 0 12px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 31px; letter-spacing: -0.01em; line-height: 1.05">Hat</h2>
 <div class="types" role="group" aria-label="Hat type" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(86px, 1fr)); gap: 8px">
 <sc-for list="{{hatParts}}" as="p" hint-placeholder-count="3">
-<button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; padding: 26px 2px 10px; border: 1px solid {{p.line}}; border-radius: 0; background: {{p.bg}}; font-size: 14.5px; font-weight: 500; line-height: 1.2"><svg aria-hidden="true" viewBox="-20 -70 1560 1160" style="display: block; width: 96px; height: auto"><g stroke="#111111" stroke-width="34" stroke-linejoin="round">
+<button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; padding: 26px 2px 10px; border: 1px solid {{p.line}}; border-radius: 0; background: {{p.bg}}; font-size: 14.5px; font-weight: 500; line-height: 1.2"><svg aria-hidden="true" viewBox="-20 -70 1560 1160" style="display: block; width: 96px; height: auto"><g stroke="{{p.ink}}" stroke-width="34" stroke-linejoin="round">
 <path fill="{{p.fB}}" d="M1486 369L1458 307L1402 233L1326 164L1226 105L1170 83L1050 50L894 30L786 43L601 92L525 126L430 190L386 244L344 331L332 418L332 490L346 617L344 644L1116 964L1257 866L1339 847L1426 805L1463 787L1500 722L1507 471L1496 402Z"></path>
 <path fill="{{p.fA}}" d="M940 55L898 30L852 47L751 59L673 78L551 122L495 148L431 190L406 217L359 291L340 351L331 450L346 633L340 657L325 675L351 739L373 768L396 789L457 819L521 838L710 870L808 877L913 878L1147 860L1133 680L1131 453L1108 294L1076 223L1043 170L953 76Z"></path>
 <path fill="{{p.fC}}" d="M13 843L13 863L35 900L59 919L111 948L200 982L312 1013L442 1039L570 1056L684 1063L749 1062L856 1051L944 1032L1005 1013L1116 964L1264 863L1259 848L1135 864L983 876L827 879L699 870L580 852L477 827L400 793L372 768L348 736L324 676L157 737L90 767L40 800L22 821Z"></path>
@@ -347,9 +347,10 @@ class Component extends DCLogic {
     const hatName = isTwo ? hat[0] + ' and ' + hat[1] : hat[0];
     const split = (h) => 'linear-gradient(to bottom, ' + h[2] + ' 58%, ' + h[3] + ' 58%)';
     const look = (on) => ({ on: on, line: on ? '#45ADFF' : '#C3D3DF', bg: on ? '#DAEFFF' : '#FFFFFF' });
-    const LIT = '#45ADFF', DIM = '#DCE3E9';
     const paint = (k, h) => k === 'two' ? split(h) : h[1];
-    const hatTile = (k, label) => ({ label: label, color: paint(k, LISTS[k][s[k]]), ...look(part === k), ribs: k === 'cord' ? 0.75 : 0, fA: k === 'two' ? DIM : LIT, fB: k === 'two' ? DIM : LIT, fC: LIT, fD: LIT, pick: () => set({ part: k, type: k }) });
+    // The little hats wear the color picked for that kind of hat. Very dark hats get gray lines, so their shape still shows.
+    const tileInk = (k, c) => { const a = k === 'two' ? c[2] : c[1], b = k === 'two' ? c[3] : c[1]; return { fA: a, fB: a, fC: b, fD: b, ink: lum(a) < 48 ? '#8C939B' : '#111111' }; };
+    const hatTile = (k, label) => ({ label: label, color: paint(k, LISTS[k][s[k]]), ...look(part === k), ribs: k === 'cord' ? 0.75 : 0, ...tileInk(k, LISTS[k][s[k]]), pick: () => set({ part: k, type: k }) });
     const hatParts = [hatTile('cotton', 'One color'), hatTile('two', 'Two tone'), hatTile('cord', 'Corduroy')];
     const logoParts = [['word', 'Lettering'], ['mark', 'Star & stick']];
     const HINTS = { cotton: 'One color all over, in smooth brushed cotton. ' + (hat[3] === 'flat' ? 'This color has a flat brim, as shown.' : 'This color has a curved brim, shown flat here.'), two: 'The brim and top button are a second color, in brushed cotton. The brim is curved, shown flat here.', cord: 'One color all over, in ribbed corduroy.' };
