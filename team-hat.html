@@ -36,7 +36,6 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .pic{position:relative;aspect-ratio:5/4;background:#E8E8E8;display:flex;align-items:center;justify-content:center;container-type:size;overflow:hidden}
 .pic img{display:block;width:min(92cqw,104cqh);height:auto}
 .pic img.full{width:100%;height:100%;object-fit:cover}
-.pic img.up{object-position:50% 0}
 .shots{display:flex;gap:6px;padding:10px 20px 0}
 .shots button{flex:0 1 56px;aspect-ratio:1/1;min-width:0;padding:0;border:1px solid #C3D3DF;border-radius:0;background:#E8E8E8;overflow:hidden;-webkit-tap-highlight-color:transparent}
 .shots button[aria-pressed="true"]{border-color:#45ADFF;box-shadow:0 0 0 1px #45ADFF}
@@ -164,9 +163,7 @@ const SHOTS = [
   { label: 'Front', img: 'assets/team/official-front-9315a7.webp', small: 'assets/team/hat-small-front-b0e310.webp', shape: '', alt: 'Official Decent team hat, front view' },
   { label: 'Side', img: 'assets/team/official-side-97d121.webp', small: 'assets/team/hat-small-side-be777f.webp', shape: '', alt: 'Official Decent team hat, side view' },
   { label: 'Back', img: 'assets/team/official-back-c1d035.webp', small: 'assets/team/hat-small-back-db9638.webp', shape: '', alt: 'Official Decent team hat, back view' },
-  { label: 'Close up of the logo', img: 'assets/team/hat-close-logo-1c9d27.webp', small: 'assets/team/hat-close-logo-small-8240ca.webp', shape: 'full', alt: 'Close up of the raised embroidered logo, white with a blue star and stick' },
-  { label: 'Close up of the brim', img: 'assets/team/hat-close-brim-b1abc6.webp', small: 'assets/team/hat-close-brim-small-c2fd7e.webp', shape: 'full', alt: 'Close up of the stitching on the brim' },
-  { label: 'Close up of the top', img: 'assets/team/hat-close-top-69e9b5.webp', small: 'assets/team/hat-close-top-small-a057f1.webp', shape: 'full up', alt: 'Close up of the button and seams on top' }
+  { label: 'Close up of the logo', img: 'assets/team/hat-close-logo-1c9d27.webp', small: 'assets/team/hat-close-logo-small-8240ca.webp', shape: 'full', alt: 'Close up of the raised embroidered logo, white with a blue star and stick' }
 ];
 const HAT = { name: 'Official Decent team hat', crown: '#111111', brim: '#111111', img: SHOTS[0].img };
 
