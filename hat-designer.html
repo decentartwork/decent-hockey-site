@@ -9,7 +9,7 @@
 <meta property="og:description" content="Pick a hat, pick your colors, make it yours.">
 <meta property="og:image" content="https://decenthockey.com/share.jpg">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500&amp;display=swap">
 <style>
 body{margin:0;background:#111111}
 a{color:#FFFFFF}a:hover{color:#F7C325}
@@ -52,32 +52,32 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 .cap{width:min(82cqw,102cqh)!important}
 .tools{flex-wrap:nowrap!important;justify-content:space-between;gap:6px!important}
 .tools>div{gap:6px!important}
-.tools button{min-height:40px!important;padding:0 11px!important;font-size:18.5px!important;border-width:1px!important;white-space:nowrap}
+.tools button{min-height:40px!important;padding:0 11px!important;font-size:13.5px!important;border-width:1px!important;white-space:nowrap}
 .tools>button:last-child{padding:0 4px!important}
 .wide,.opts h2:not(.now){display:none!important}
 .opts{flex:none!important;min-width:0!important;max-height:64%;overflow-y:auto;flex-flow:row wrap!important;align-items:center;align-content:flex-start;gap:7px!important;padding:10px 14px calc(8px + env(safe-area-inset-bottom))!important}
 .opts>div{display:contents}
 .types,.logos,.sw,.hint{flex:0 0 100%;min-width:0;order:1}
 .types{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
-.types button{flex-direction:row!important;justify-content:center!important;gap:6px!important;min-height:44px;padding:0 2px!important;font-size:18.5px!important;border-width:1px!important;white-space:nowrap}
+.types button{flex-direction:row!important;justify-content:center!important;gap:6px!important;min-height:44px;padding:0 2px!important;font-size:13.5px!important;border-width:1px!important;white-space:nowrap}
 .types svg{width:32px!important;flex:none}
 .types button>span{display:none}
 .logos{display:grid!important;grid-template-columns:1fr 1fr;gap:6px!important}
-.logos button{min-height:44px!important;padding:0 6px!important;justify-content:center;gap:7px!important;font-size:18.5px!important;border-width:1px!important;white-space:nowrap}
+.logos button{min-height:44px!important;padding:0 6px!important;justify-content:center;gap:7px!important;font-size:13.5px!important;border-width:1px!important;white-space:nowrap}
 .logos button>span{width:20px!important;height:20px!important}
-.now{order:2;flex:1 1 0;min-width:0;margin:0!important;font-size:21px!important;line-height:36px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.any{order:3;flex:none;margin:0!important;min-height:36px!important;gap:8px!important;font-size:17.5px;white-space:nowrap;flex-direction:row-reverse}
+.now{order:2;flex:1 1 0;min-width:0;margin:0!important;font-size:16px!important;line-height:36px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.any{order:3;flex:none;margin:0!important;min-height:36px!important;gap:8px!important;font-size:13px;white-space:nowrap;flex-direction:row-reverse}
 .any input{width:48px!important;height:36px!important}
 .sw{order:4;grid-template-columns:repeat(9,minmax(0,1fr))!important;grid-auto-rows:44px;min-height:93px;align-content:start;gap:5px!important;margin:0!important}
 .sw>div>span{display:none}
 .sw button{height:44px!important}
 .sw svg{width:20px!important;height:20px!important}
-.hint{order:5;margin:0!important;font-size:17.5px!important;line-height:1.3!important;min-height:36px}
-.clash{order:5;flex:0 0 100%;box-sizing:border-box;min-height:36px;margin:0!important;padding:8px 10px!important;font-size:17.5px;line-height:20px}
+.hint{order:5;margin:0!important;font-size:13px!important;line-height:1.3!important;min-height:36px}
+.clash{order:5;flex:0 0 100%;box-sizing:border-box;min-height:36px;margin:0!important;padding:8px 10px!important;font-size:13px;line-height:20px}
 .opts:has(.clash) .hint{display:none}
 }
-@media (max-width:909px) and (max-height:580px){.hint{display:none}.clash{position:absolute;z-index:2;top:4px;left:14px;right:14px;min-height:0;padding:2px 8px!important;font-size:16px;line-height:18px}}
-@media (max-width:359px){.types svg{display:none!important}.tools button{padding:0 8px!important;font-size:17.5px!important}.tools>button:last-child{padding:0!important}.logos button{font-size:17.5px!important}.now{font-size:18px!important}.any{font-size:0}}
+@media (max-width:909px) and (max-height:580px){.hint{display:none}.clash{position:absolute;z-index:2;top:4px;left:14px;right:14px;min-height:0;padding:2px 8px!important;font-size:13px;line-height:18px}}
+@media (max-width:359px){.types svg{display:none!important}.tools button{padding:0 8px!important;font-size:13px!important}.tools>button:last-child{padding:0!important}.logos button{font-size:13px!important}.now{font-size:13.5px!important}.any{font-size:0}}
 @media (max-height:500px) and (min-width:560px){
 .work{flex-direction:row!important}
 .stage{flex:1 1 50%!important}
@@ -85,26 +85,26 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 }
 .hit{fill:transparent;pointer-events:all;cursor:pointer}
 .soon{display:none;white-space:nowrap}
-@media (max-width:359px){.soon{font-size:18px!important}}
+@media (max-width:359px){.soon{font-size:13px!important}}
 @media (max-width:909px),(max-height:500px){.soon{display:block}.bar{display:none!important}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <template id="page">
-<div style="min-height: 100vh; display: flex; flex-direction: column; background: #FBFDFE; color: #111111; font-family: 'Instrument Serif', Georgia, serif; font-size: 22.5px">
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #FBFDFE; color: #111111; font-family: Syne, 'Helvetica Neue', Arial, sans-serif; font-weight: 500; font-size: 16px">
 
-<header class="top" style="position: relative; z-index: 10; background: #111111; color: #FFFFFF; border-bottom: 16px solid #77AAD9; padding: 26px 26.75px 26px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; font-size: 27.5px; line-height: 1.1">
+<header class="top" style="position: relative; z-index: 10; background: #111111; color: #FFFFFF; border-bottom: 16px solid #77AAD9; padding: 26px 26.75px 26px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; font-size: 20px; line-height: 1.1">
 <nav class="menu" aria-label="Main" onKeyDown="{{menuKey}}">
 <button type="button" aria-label="Menu" aria-expanded="{{menuOpen}}" onClick="{{menuToggle}}" style="display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 9.75px; width: 42px; height: 44px; margin: 0 0 0 -12px; padding: 0; border: 0; border-radius: 0; background: transparent"><span style="display: block; width: 30px; height: 1.25px; background: #FFFFFF"></span><span style="display: block; width: 30px; height: 1.25px; background: #FFFFFF"></span></button>
-<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; top: 100%; left: 0; min-width: 220px; padding: 0 0 12px; background: #111111; font-family: 'Instrument Serif', Georgia, serif; font-size: 22px; font-weight: 400; line-height: 1.1">
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; top: 100%; left: 0; min-width: 220px; padding: 0 0 12px; background: #111111; font-family: Syne, 'Helvetica Neue', Arial, sans-serif; font-size: 16px; font-weight: 500; line-height: 1.1">
 <a href="#team-shop" onClick="{{menuClose}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Team shop</a>
 <a href="hat-designer" aria-current="page" onClick="{{menuStay}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Customize</a>
 <a href="gallery" onClick="{{menuClose}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Gallery</a>
 </div></sc-if>
 </nav>
 <a class="mark" href="./" aria-label="Decent Hockey home page" style="display: block; margin: -5px auto -5px -8px; color: #FFFFFF"><svg aria-hidden="true" viewBox="0 48 245 319" style="display: block; height: 39.1px; width: auto"><path fill-rule="evenodd" fill="currentColor" d="M202.1 317.4C196.0 328.8 183.2 344.4 173.4 352.5C160.2 363.5 143.2 368.7 129.8 365.9C118.6 363.5 106.9 351.6 103.7 339.4C103.4 338.1 102.9 336.4 102.6 335.5C101.7 332.8 101.1 327.6 101.0 321.2C101.0 318.0 100.9 315.1 100.8 314.8C100.3 313.2 98.5 314.8 96.5 318.8C95.8 320.2 94.7 322.1 94.2 323.1C93.6 324.0 92.2 326.4 91.0 328.4C81.8 343.9 68.4 357.8 58.2 362.3C53.7 364.4 49.9 365.7 47.7 365.9C46.4 366.1 44.2 366.3 42.7 366.5C37.5 367.1 30.1 365.9 24.6 363.5C3.7 354.5 -4.7 323.9 2.7 283.4C6.5 262.6 14.8 241.0 26.6 221.2C27.5 219.6 28.8 217.4 29.4 216.3C32.7 210.6 40.0 201.4 46.5 194.8C64.6 176.2 85.8 167.0 106.6 168.8C120.7 170.0 130.6 176.7 135.2 188.2C137.0 192.8 138.4 192.7 139.9 187.9C140.4 186.5 143.2 178.0 146.3 169.1C155.6 141.7 156.3 139.7 157.5 135.5C158.2 133.2 160.0 127.9 161.5 123.5C162.9 119.2 164.8 113.6 165.7 111.2C166.5 108.7 168.9 101.8 170.9 95.8C175.6 82.1 175.5 83.0 173.3 79.7C171.3 76.6 171.5 75.8 175.7 71.8C178.3 69.2 178.7 69.1 182.2 70.2C193.2 73.8 213.8 72.2 234.7 66.1C241.4 64.2 242.2 64.5 243.1 69.3C243.6 72.0 243.1 72.8 240.5 74.0C231.8 78.0 224.8 87.4 219.6 102.0C213.8 118.3 208.4 134.0 207.3 137.5C206.8 139.2 205.7 142.5 204.9 144.7C202.4 151.8 201.9 153.1 199.5 160.2C195.8 170.8 193.0 178.6 190.5 185.6C189.3 189.2 187.2 195.1 185.9 198.8C184.6 202.6 183.0 207.2 182.3 209.2C181.5 211.3 180.4 214.7 179.7 216.8C178.6 220.3 174.6 231.4 171.8 238.8C170.9 241.4 167.5 251.8 166.0 256.7C158.8 280.1 157.3 297.9 161.6 306.8C163.8 311.1 168.6 314.2 173.3 314.2C175.8 314.2 182.8 312.1 184.7 310.8C192.0 305.9 195.4 302.4 201.4 293.4C205.8 300.5 206.0 309.8 202.1 317.4ZM73.0 312.7C78.8 311.5 88.8 303.8 92.2 298.0C92.7 297.1 94.0 295.1 95.1 293.6C101.2 285.1 105.2 278.0 111.8 264.8C116.5 255.1 121.9 242.3 124.3 235.0C125.3 231.7 127.0 226.7 127.9 224.0C131.8 212.5 132.0 211.6 131.0 207.0C128.9 197.6 121.2 190.9 112.5 190.8C100.2 190.8 87.3 201.4 76.7 220.2C73.0 226.7 70.0 232.2 70.0 232.5C70.0 232.6 69.0 234.8 67.9 237.3C66.8 239.8 65.7 242.2 65.6 242.6C65.5 242.9 64.9 244.5 64.4 246.1C61.4 254.0 59.6 259.9 57.9 267.4C56.8 272.1 56.7 273.0 55.8 280.1C54.9 287.4 55.3 297.3 56.8 302.3C59.2 310.4 65.2 314.3 73.0 312.7Z"></path><path fill="#77AAD9" d="M65.4 145.7C64.9 145.2 65.4 143.1 67.2 138.6C67.5 137.8 67.9 136.2 68.2 135.1C68.4 134.1 68.8 132.8 69.0 132.4C69.5 131.4 70.9 127.8 71.9 124.8C72.3 123.6 73.1 121.5 73.7 120.0C74.3 118.5 74.8 117.1 74.8 116.9C74.8 116.8 75.3 115.1 76.0 113.2C77.9 108.1 77.7 107.3 73.9 105.3C72.9 104.8 69.9 103.2 67.2 101.7C64.5 100.3 61.9 98.9 61.4 98.7C60.9 98.5 59.2 97.5 57.5 96.5C55.8 95.6 52.5 93.8 50.2 92.6C44.9 89.9 43.7 89.1 43.7 88.4C43.7 87.1 43.9 87.1 64.5 87.2C70.9 87.2 77.4 87.2 83.8 87.3C84.1 87.0 84.3 86.7 84.6 86.4C85.2 85.7 85.4 85.1 85.4 84.5C85.4 84.0 85.9 80.9 86.4 77.7C87.0 74.5 87.8 69.3 88.3 66.2C88.7 63.1 89.2 59.9 89.4 59.0C89.5 58.2 89.7 56.7 89.8 55.7C90.6 47.4 92.6 48.5 94.6 58.3C95.0 60.3 95.7 63.1 96.2 64.6C96.6 66.0 97.2 68.2 97.4 69.5C97.6 70.8 98.1 72.6 98.4 73.5C98.7 74.4 99.2 76.3 99.5 77.7C100.4 81.9 101.6 85.4 102.3 86.2C103.1 87.1 105.4 87.1 112.2 86.2C115.0 85.8 119.8 85.2 122.8 84.9C125.8 84.5 128.4 84.2 128.5 84.2C128.7 84.1 130.1 83.9 131.7 83.8C133.2 83.6 136.0 83.3 137.9 83.0C140.7 82.6 141.4 82.6 142.2 82.9C144.2 83.7 143.1 84.8 136.7 88.5C135.3 89.4 132.8 90.9 131.1 92.0C129.4 93.1 126.9 94.7 125.6 95.6C119.3 99.6 113.5 103.5 113.3 104.0C112.7 105.0 113.0 106.3 114.2 109.2C114.9 110.7 116.7 114.9 118.2 118.5C119.7 122.0 122.0 127.4 123.3 130.5C124.6 133.6 126.1 137.4 126.7 138.9C128.9 145.3 125.9 144.3 117.6 135.9C116.4 134.6 114.4 132.8 113.1 131.9C111.9 130.9 109.5 129.0 107.9 127.7C106.3 126.4 104.3 124.7 103.4 124.1C102.6 123.4 100.8 122.0 99.6 121.0C97.1 119.0 95.9 118.6 94.7 119.2C94.0 119.6 89.4 123.7 83.6 129.3C81.8 131.1 79.8 132.9 79.3 133.4C78.8 133.8 77.7 135.0 76.9 136.0C73.1 140.8 66.2 146.5 65.4 145.7Z"></path></svg></a>
-<div style="display: flex; align-items: center; gap: 10.25px"><span class="soon" style="font-family: 'Instrument Serif', Georgia, serif; font-size: 21px; line-height: 1">Ordering opens soon</span><a class="goal" href="cart" aria-label="Cart" style="position: relative; display: block; margin: -8px; padding: 8px; color: #FFFFFF"><svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 28px; height: 28px"><path stroke-width="0.6" d="M6 5.5V20.5M9.9 5.5V20.5M13.75 5.5V20.5M17.6 5.5V20.5M21.5 5.5V20.5M1.5 9.25H26M1.5 13H26M1.5 16.75H26"></path><path d="M1.5 23.5L6 20.5H21.5L26 23.5"></path><path stroke-width="1.3" d="M1.5 23.5V8.5A3 3 0 0 1 4.5 5.5H23A3 3 0 0 1 26 8.5V23.5"></path></svg></a></div>
+<div style="display: flex; align-items: center; gap: 10.25px"><span class="soon" style="font-family: Syne, 'Helvetica Neue', Arial, sans-serif; font-size: 15px; line-height: 1">Ordering opens soon</span><a class="goal" href="cart" aria-label="Cart" style="position: relative; display: block; margin: -8px; padding: 8px; color: #FFFFFF"><svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 28px; height: 28px"><path stroke-width="0.6" d="M6 5.5V20.5M9.9 5.5V20.5M13.75 5.5V20.5M17.6 5.5V20.5M21.5 5.5V20.5M1.5 9.25H26M1.5 13H26M1.5 16.75H26"></path><path d="M1.5 23.5L6 20.5H21.5L26 23.5"></path><path stroke-width="1.3" d="M1.5 23.5V8.5A3 3 0 0 1 4.5 5.5H23A3 3 0 0 1 26 8.5V23.5"></path></svg></a></div>
 </header>
 
 <main class="work" style="flex: 1 0 auto; display: flex; flex-wrap: wrap">
@@ -185,20 +185,20 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 </div>
 <div class="tools" style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
 <div role="group" aria-label="View" style="display: flex; gap: 8px">
-<sc-for list="{{views}}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="min-height: 48px; padding: 0 18px; border: 1px solid {{o.line}}; border-radius: 0; background: {{o.bg}}; font-size: 21px; font-weight: 400">{{o.label}}</button></sc-for>
+<sc-for list="{{views}}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="min-height: 48px; padding: 0 18px; border: 1px solid {{o.line}}; border-radius: 0; background: {{o.bg}}; font-size: 15px; font-weight: 500">{{o.label}}</button></sc-for>
 </div>
-<button type="button" onClick="{{shuffle}}" style="min-height: 48px; padding: 0 22px; border: 1px solid #111111; border-radius: 0; background: #FBFDFE; font-size: 21px; font-weight: 400">Shuffle<span class="wide">&nbsp;colors</span></button>
-<button type="button" onClick="{{reset}}" style="min-height: 48px; padding: 0 22px; border: 1px solid #E8E8E8; border-radius: 0; background: #E8E8E8; font-size: 21px; font-weight: 400; text-decoration: underline; text-underline-offset: 4px">Start over</button>
+<button type="button" onClick="{{shuffle}}" style="min-height: 48px; padding: 0 22px; border: 1px solid #111111; border-radius: 0; background: #FBFDFE; font-size: 15px; font-weight: 500">Shuffle<span class="wide">&nbsp;colors</span></button>
+<button type="button" onClick="{{reset}}" style="min-height: 48px; padding: 0 22px; border: 1px solid #E8E8E8; border-radius: 0; background: #E8E8E8; font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px">Start over</button>
 </div>
 </section>
 
 <section class="opts" aria-label="Hat options" style="flex: 1 1 570px; min-width: min(100%, 340px); max-width: 100%; box-sizing: border-box; padding: 36px clamp(20px, 3vw, 44px); display: flex; flex-direction: column; gap: 30px">
 
 <div>
-<h2 style="margin: 0 0 12px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 31px; letter-spacing: -0.01em; line-height: 1.05">Hat</h2>
+<h2 style="margin: 0 0 12px; font-family: Syne, 'Helvetica Neue', Arial, sans-serif; font-weight: 500; font-size: 23.5px; letter-spacing: -0.03em; line-height: 1.05">Hat</h2>
 <div class="types" role="group" aria-label="Hat type" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(86px, 1fr)); gap: 8px">
 <sc-for list="{{hatParts}}" as="p" hint-placeholder-count="3">
-<button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; padding: 26px 2px 10px; border: 1px solid {{p.line}}; border-radius: 0; background: {{p.bg}}; font-size: 20px; font-weight: 400; line-height: 1.2"><svg aria-hidden="true" viewBox="-20 -70 1560 1160" style="display: block; width: 96px; height: auto"><g stroke="#111111" stroke-width="34" stroke-linejoin="round">
+<button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; padding: 26px 2px 10px; border: 1px solid {{p.line}}; border-radius: 0; background: {{p.bg}}; font-size: 14.5px; font-weight: 500; line-height: 1.2"><svg aria-hidden="true" viewBox="-20 -70 1560 1160" style="display: block; width: 96px; height: auto"><g stroke="#111111" stroke-width="34" stroke-linejoin="round">
 <path fill="{{p.fB}}" d="M1486 369L1458 307L1402 233L1326 164L1226 105L1170 83L1050 50L894 30L786 43L601 92L525 126L430 190L386 244L344 331L332 418L332 490L346 617L344 644L1116 964L1257 866L1339 847L1426 805L1463 787L1500 722L1507 471L1496 402Z"></path>
 <path fill="{{p.fA}}" d="M940 55L898 30L852 47L751 59L673 78L551 122L495 148L431 190L406 217L359 291L340 351L331 450L346 633L340 657L325 675L351 739L373 768L396 789L457 819L521 838L710 870L808 877L913 878L1147 860L1133 680L1131 453L1108 294L1076 223L1043 170L953 76Z"></path>
 <path fill="{{p.fC}}" d="M13 843L13 863L35 900L59 919L111 948L200 982L312 1013L442 1039L570 1056L684 1063L749 1062L856 1051L944 1032L1005 1013L1116 964L1264 863L1259 848L1135 864L983 876L827 879L699 870L580 852L477 827L400 793L372 768L348 736L324 676L157 737L90 767L40 800L22 821Z"></path>
@@ -206,35 +206,35 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 </g><path d="M470 210V780M600 160V820M730 120V850M860 100V850M990 190V845M1200 220V835M1310 270V810M1410 370V775" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round" style="opacity: {{p.ribs}}"></path></svg>{{p.label}}<span aria-hidden="true" style="position: absolute; top: 6px; right: 6px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 1px solid #111111; background: {{p.color}}"></span></button>
 </sc-for>
 </div>
-<p class="hint" style="margin: 10px 0 0; font-size: 20px; line-height: 1.4"><span aria-live="polite" style="font-weight: 400">{{partHint}}</span></p>
+<p class="hint" style="margin: 10px 0 0; font-size: 14.5px; line-height: 1.4"><span aria-live="polite" style="font-weight: 500">{{partHint}}</span></p>
 </div>
 
 <div>
-<h2 style="margin: 0 0 12px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 31px; letter-spacing: -0.01em; line-height: 1.05">Logo</h2>
+<h2 style="margin: 0 0 12px; font-family: Syne, 'Helvetica Neue', Arial, sans-serif; font-weight: 500; font-size: 23.5px; letter-spacing: -0.03em; line-height: 1.05">Logo</h2>
 <div class="logos" role="group" aria-label="Logo part to color" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{logoParts}}" as="p" hint-placeholder-count="2">
-<button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 0 15px 0 11px; border: 1px solid {{p.line}}; border-radius: 0; background: {{p.bg}}; font-size: 21px; font-weight: 400"><span aria-hidden="true" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 1px solid #111111; background: {{p.color}}"></span>{{p.label}}</button>
+<button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 0 15px 0 11px; border: 1px solid {{p.line}}; border-radius: 0; background: {{p.bg}}; font-size: 15px; font-weight: 500"><span aria-hidden="true" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 1px solid #111111; background: {{p.color}}"></span>{{p.label}}</button>
 </sc-for>
 </div>
-<p class="wide" style="margin: 10px 0 0; font-size: 20px">The star &amp; stick always change color together.</p>
+<p class="wide" style="margin: 10px 0 0; font-size: 14.5px">The star &amp; stick always change color together.</p>
 </div>
 
 <div>
-<h2 class="now" aria-live="polite" style="margin: 0 0 2px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 31px; letter-spacing: -0.01em; line-height: 1.05">{{colorLine}}</h2>
+<h2 class="now" aria-live="polite" style="margin: 0 0 2px; font-family: Syne, 'Helvetica Neue', Arial, sans-serif; font-weight: 500; font-size: 23.5px; letter-spacing: -0.03em; line-height: 1.05">{{colorLine}}</h2>
 <div class="sw" role="group" aria-label="{{swatchLabel}}" style="display: grid; grid-template-columns: repeat(6, minmax(44px, 1fr)); gap: 8px; margin-top: 14px">
 <sc-for list="{{swatches}}" as="w" hint-placeholder-count="18">
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><button type="button" aria-label="{{w.name}}" title="{{w.name}}" aria-pressed="{{w.on}}" onClick="{{w.pick}}" style="width: 100%; height: 50px; padding: 0; border: 1px solid #111111; border-radius: 0; background: {{w.hex}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" viewBox="0 0 24 24" style="width: 26px; height: 26px; opacity: {{w.tick}}"><path d="M4 13L10 19L20 6" fill="none" stroke="{{w.ink}}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><span aria-hidden="true" style="font-size: 17.5px; line-height: 1.15; text-align: center">{{w.short}}</span></div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><button type="button" aria-label="{{w.name}}" title="{{w.name}}" aria-pressed="{{w.on}}" onClick="{{w.pick}}" style="width: 100%; height: 50px; padding: 0; border: 1px solid #111111; border-radius: 0; background: {{w.hex}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" viewBox="0 0 24 24" style="width: 26px; height: 26px; opacity: {{w.tick}}"><path d="M4 13L10 19L20 6" fill="none" stroke="{{w.ink}}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><span aria-hidden="true" style="font-size: 13px; line-height: 1.15; text-align: center">{{w.short}}</span></div>
 </sc-for>
 </div>
-<sc-if value="{{showPicker}}" hint-placeholder-val="{{ false }}"><label class="any" style="display: flex; align-items: center; gap: 12px; margin-top: 12px; min-height: 46px; font-weight: 400; cursor: pointer"><input type="color" value="{{pickerValue}}" onChange="{{setCustom}}" style="width: 72px; height: 46px; box-sizing: border-box; padding: 4px; border: 1px solid #111111; border-radius: 0; background: #FFFFFF; cursor: pointer">Or pick any color</label></sc-if>
-<sc-if value="{{clash}}" hint-placeholder-val="{{ false }}"><p class="clash" role="status" style="margin: 14px 0 0; padding: 12px 14px; border-radius: 0; background: #FDE9B0; font-weight: 400">{{clashText}}</p></sc-if>
+<sc-if value="{{showPicker}}" hint-placeholder-val="{{ false }}"><label class="any" style="display: flex; align-items: center; gap: 12px; margin-top: 12px; min-height: 46px; font-weight: 500; cursor: pointer"><input type="color" value="{{pickerValue}}" onChange="{{setCustom}}" style="width: 72px; height: 46px; box-sizing: border-box; padding: 4px; border: 1px solid #111111; border-radius: 0; background: #FFFFFF; cursor: pointer">Or pick any color</label></sc-if>
+<sc-if value="{{clash}}" hint-placeholder-val="{{ false }}"><p class="clash" role="status" style="margin: 14px 0 0; padding: 12px 14px; border-radius: 0; background: #FDE9B0; font-weight: 500">{{clashText}}</p></sc-if>
 </div>
 </section>
 </main>
 
 <div class="bar" style="background: #111111; color: #FFFFFF; border-top: 20px solid #F7C325; padding: 28px clamp(20px, 5vw, 72px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px">
-<p style="margin: 0; flex: 1 1 320px; max-width: 620px; font-size: 23.5px; line-height: 1.45">{{summary}}</p>
-<p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 31px; line-height: 1.05">Ordering opens soon</p>
+<p style="margin: 0; flex: 1 1 320px; max-width: 620px; font-size: 17px; line-height: 1.45">{{summary}}</p>
+<p style="margin: 0; font-family: Syne, 'Helvetica Neue', Arial, sans-serif; font-size: 23.5px; line-height: 1.05">Ordering opens soon</p>
 </div>
 </div>
 </template>
