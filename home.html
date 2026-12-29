@@ -31,7 +31,7 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .menu a{padding-left:20px!important}
 }
 /* The yellow banner along the bottom. It pauses under a pointer or finger, and stays still for people who turn motion off. */
-.ticker{--h:32px;flex:none;position:sticky;bottom:0;z-index:5;box-sizing:content-box;height:var(--h);padding-bottom:env(safe-area-inset-bottom);overflow:hidden;background:#FFC500;color:#111111;font-size:13px;line-height:var(--h);white-space:nowrap}
+.ticker{--h:32px;flex:none;position:sticky;bottom:0;z-index:5;box-sizing:content-box;height:var(--h);padding-bottom:env(safe-area-inset-bottom);overflow:hidden;background:#FFC500;box-shadow:0 160px 0 160px #111111;clip-path:inset(0 0 -160px 0);color:#111111;font-size:13px;line-height:var(--h);white-space:nowrap}
 .ticker div{display:flex;width:max-content;animation:ticker 77s linear infinite}
 .ticker:hover div,.ticker:active div{animation-play-state:paused}
 .ticker b{flex:none;position:relative;padding:0 34px;font-weight:500;text-align:center}
@@ -43,14 +43,14 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 @media (prefers-reduced-motion:reduce){.ticker div{animation:none}}
 @media (max-width:909px),(max-height:500px){.top{position:sticky!important;top:0}.ticker{position:relative}}
 /* First screen: the hat on the ice, with the banner right under it. */
-.hero{position:relative;display:flex;align-items:center;justify-content:center;height:calc(100vh - 108px);height:calc(100svh - 108px);min-height:300px;overflow:hidden;background:#E3E6E9;container-type:size}
+.hero{position:relative;display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:calc(100vh - 108px);height:calc(100lvh - 108px);padding-bottom:var(--bar);min-height:300px;overflow:hidden;background:#E3E6E9;container-type:size}
 .hero .ice{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sink{position:relative;width:min(55cqw,70cqh);margin-top:calc(-3cqh - 10px);will-change:transform,opacity}
 .hero .cap{display:block;width:100%;height:auto}
 .hero .ice{will-change:transform}
 .ghost{position:absolute;inset:0;opacity:0;will-change:transform,opacity;pointer-events:none}
 .hero .ghost{position:absolute}
-.down{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:grid;place-items:center;width:56px;height:48px;color:#111111}
+.down{position:absolute;left:50%;bottom:calc(10px + var(--bar,0px));transform:translateX(-50%);display:grid;place-items:center;width:56px;height:48px;color:#111111}
 .down svg{width:26px;height:14px;animation:nod 2.4s ease-in-out infinite}
 @keyframes nod{50%{transform:translateY(5px)}}
 .store{scroll-margin-top:76px;padding:clamp(56px,14vw,104px) 20px;text-align:center}
@@ -61,9 +61,13 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .cta:active{background:#45ADFF;color:#111111}
 .make{background:#DAEFFF;text-align:center;padding:clamp(56px,14vw,104px) 20px}
 @media (hover:hover){.cta:hover{background:#45ADFF;color:#111111}.make .cta:hover{background:#FFFFFF}}
-@media (min-width:910px) and (min-height:501px){.hero{height:calc(100vh - 153px);height:calc(100svh - 153px);min-height:420px}/* bigger hat on computers */.sink{width:min(110cqw,104cqh)}}
+@media (min-width:910px) and (min-height:501px){.hero{height:calc(100vh - 153px);height:calc(100lvh - 153px);min-height:420px}/* bigger hat on computers */.sink{width:min(110cqw,104cqh)}}
 @media (prefers-reduced-motion:reduce){.down svg{animation:none}}
-.ticker{position:relative!important}
+/* The first screen is as tall as Safari ever gets, and the banner holds to the bottom of what is showing, so nothing peeks out under it. --bar is the room Safari's bar takes. */
+.ticker{position:sticky!important;bottom:0}
+.hero{--bar:calc(100lvh - 100svh)}
+.store,.make{position:relative;z-index:6}
+.store{background:#FFFFFF}
 .goal:has(.count) svg path:first-child{opacity:.28}
 .count{position:absolute;inset:9.5px 8px 10.5px;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font:700 15.5px/1 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.02em;text-shadow:0 0 2px #111111,0 0 2px #111111,1px 0 1px #111111,-1px 0 1px #111111}
 @media (min-width:910px) and (min-height:501px){.count{font-size:19px;bottom:12.5px}}
