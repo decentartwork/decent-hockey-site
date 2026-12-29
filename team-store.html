@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111111">
 <title>Team Store | Decent Hockey</title>
-<meta name="description" content="The Official Decent team hat. The original in black, with white letters and a blue star and stick.">
-<meta property="og:title" content="The Official Decent team hat">
-<meta property="og:description" content="The Official Decent team hat. The original in black, with white letters and a blue star and stick.">
+<meta name="description" content="The Official team hat. The original in black, with white letters and a blue star and stick.">
+<meta property="og:title" content="The Official team hat">
+<meta property="og:description" content="The Official team hat. The original in black, with white letters and a blue star and stick.">
 <meta property="og:image" content="https://decenthockey.com/share.jpg">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Syne:wght@500&amp;display=swap">
@@ -71,6 +71,7 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 <a href="team-store" aria-current="page" onClick="{{menuClose}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Team Store</a>
 <a href="hometown-hats" onClick="{{menuClose}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Hometown Hats</a>
 <a href="hat-designer" onClick="{{menuClose}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Customize</a>
+<a href="gallery" onClick="{{menuClose}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Gallery</a>
 </div></sc-if>
 </nav>
 <div style="display: flex; align-items: center; gap: 10.25px"><a class="goal" href="cart" aria-label="Cart, {{cartLabel}}" style="position: relative; display: block; margin: -8px; padding: 8px; color: #FFFFFF"><svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 28px; height: 28px"><path stroke-width="0.6" d="M6 5.5V20.5M9.9 5.5V20.5M13.75 5.5V20.5M17.6 5.5V20.5M21.5 5.5V20.5M1.5 9.25H26M1.5 13H26M1.5 16.75H26"></path><path d="M1.5 23.5L6 20.5H21.5L26 23.5"></path><path stroke-width="1.3" d="M1.5 23.5V8.5A3 3 0 0 1 4.5 5.5H23A3 3 0 0 1 26 8.5V23.5"></path></svg><sc-if value="{{cartHas}}" hint-placeholder-val="{{ false }}"><span class="count" aria-hidden="true">{{cartCount}}</span></sc-if></a></div>
@@ -79,7 +80,7 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 <div class="pic"><img src="{{img}}" alt="{{alt}}" width="1080" height="994"></div>
 <div class="info">
 <div class="views" role="group" aria-label="See the hat from"><sc-for list="{{views}}" as="v" hint-placeholder-count="3"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.label}}</button></sc-for></div>
-<h1>Official Decent team hat</h1>
+<h1>Official team hat</h1>
 <p>The original. Black, with white letters and a blue star and stick.</p>
 <button type="button" class="buy" onClick="{{add}}">{{buy}}</button>
 <sc-if value="{{cartHas}}" hint-placeholder-val="{{ false }}"><a class="see" href="cart">See your cart</a></sc-if>
@@ -142,7 +143,7 @@ const readCart = () => { try { return JSON.parse(localStorage.getItem('decent-ca
 const saveCart = (items) => { try { localStorage.setItem('decent-cart', JSON.stringify(items)); } catch (e) {} };
 
 const VIEWS = [['Front', 'assets/team/official-front-9315a7.webp'], ['Side', 'assets/team/official-side-97d121.webp'], ['Back', 'assets/team/official-back-c1d035.webp']];
-const HAT = { name: 'Official Decent team hat', crown: '#111111', brim: '#111111', img: VIEWS[0][1] };
+const HAT = { name: 'Official team hat', crown: '#111111', brim: '#111111', img: VIEWS[0][1] };
 
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { items: readCart(), menu: false, view: 0 }; }
