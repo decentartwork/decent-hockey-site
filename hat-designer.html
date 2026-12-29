@@ -368,7 +368,7 @@ class Component extends DCLogic {
       // Already on this page: just close, so the hat in progress is kept.
       menuStay: (e) => { e.preventDefault(); e.stopPropagation(); set({ menu: false }); },
       menuKey: (e) => { if (e.key === 'Escape') set({ menu: false }); },
-      cartLabel: s.cart === 1 ? '1 hat' : s.cart + ' hats',
+      cartLabel: s.cart === 1 ? '1 item' : s.cart + ' items',
       cA: crown, cB: crown, cC: brim, cD: brim, cWord: hexOf(s.word), cSub: hexOf(s.word), cMark: hexOf(s.mark), cordOp: type === 'cord' ? 1 : 0,
       frontOp: s.view === 'front' ? 1 : 0, sideOp: s.view === 'side' ? 1 : 0, frontEv: s.view === 'front' ? 'auto' : 'none', sideEv: s.view === 'side' ? 'auto' : 'none', backOp: s.view === 'back' ? 1 : 0, backEv: s.view === 'back' ? 'auto' : 'none', cStrap: strap,
       views: [['front', 'Front'], ['side', 'Side'], ['back', 'Back']].map((v) => ({ label: v[1], ...look(s.view === v[0]), pick: () => set({ view: v[0] }) })),
@@ -384,10 +384,14 @@ class Component extends DCLogic {
         const n = (len) => Math.floor(Math.random() * len);
         const type = ['cotton', 'two', 'cord'][n(3)], i = n(LISTS[type].length);
         const base = LISTS[type][i][type === 'two' ? 2 : 1];
-        const inks = COLORS.filter((c) => Math.abs(lum(c[1]) - lum(base)) > 85);
-        const ink = () => inks[n(inks.length)][0];
-        const mark = Math.abs(lum(HEX['light blue']) - lum(base)) > 60 && Math.random() < 0.5 ? 'light blue' : ink();
-        set({ type: type, part: type, [type]: i, word: ink(), mark: mark });
+        // Lettering and star & stick each get a color of their own: half the time from the swatches, half the time any custom color. Both always stand out on the hat.
+        const reads = (h) => Math.abs(lum(h) - lum(base)) > 85;
+        const inks = Object.keys(HEX).filter((c) => reads(HEX[c]));
+        const wild = () => { for (;;) { const h = Math.random() * 360, sat = 0.5 + Math.random() * 0.45, l = 0.2 + Math.random() * 0.65, a = sat * Math.min(l, 1 - l);
+          const c = '#' + [0, 8, 4].map((o) => { const q = (o + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(q - 3, 9 - q, 1)))).toString(16).padStart(2, '0'); }).join('').toUpperCase(); if (reads(c)) return c; } };
+        const ink = () => Math.random() < 0.5 ? wild() : inks[n(inks.length)];
+        const word = ink(); let mark = ink(); while (near(hexOf(mark), hexOf(word))) mark = ink();
+        set({ type: type, part: type, [type]: i, word: word, mark: mark });
       },
       reset: () => set({ ...START }),
       less: () => set({ qty: Math.max(1, s.qty - 1) }), more: () => set({ qty: s.qty + 1 }),
