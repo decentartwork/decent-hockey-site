@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design your hat | Decent Hockey</title>
+<meta name="description" content="Pick a hat, pick your colors, make it yours.">
+<meta property="og:title" content="Design your hat | Decent Hockey">
+<meta property="og:description" content="Pick a hat, pick your colors, make it yours.">
+<meta property="og:image" content="https://decenthockey.com/share.jpg">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Instrument+Sans:wdth,wght@75..100,400..600&amp;display=swap">
+<style>
+body{margin:0;background:#212121}
+a{color:#FFFFFF}a:hover{color:#F7C325}
+button,input{font-family:inherit;font-stretch:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4FC4;outline-offset:3px}
+.bar button:focus-visible,header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
+.menu a:hover,.menu a:focus-visible,.menu a:active{background:#F7C325!important;color:#212121!important;outline:0}
+.s-hat{-webkit-mask:url(assets/hat-efb8c474.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-efb8c474.webp) 0 0/100% 100% no-repeat}
+.s-front{-webkit-mask:url(assets/hat-ce337fe1.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-ce337fe1.webp) 0 0/100% 100% no-repeat}
+.s-brim{-webkit-mask:url(assets/hat-5dfbf44e.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-5dfbf44e.webp) 0 0/100% 100% no-repeat}
+.s-btn{-webkit-mask:url(assets/hat-44618ea0.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-44618ea0.webp) 0 0/100% 100% no-repeat}
+.f-hat{-webkit-mask:url(assets/hat-6b4363b4.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-6b4363b4.webp) 0 0/100% 100% no-repeat}
+.f-front{-webkit-mask:url(assets/hat-2a2c8ef3.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-2a2c8ef3.webp) 0 0/100% 100% no-repeat}
+.f-brim{-webkit-mask:url(assets/hat-a2d345a8.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-a2d345a8.webp) 0 0/100% 100% no-repeat}
+.f-btn{-webkit-mask:url(assets/hat-99645031.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-99645031.webp) 0 0/100% 100% no-repeat}
+.s-emb{-webkit-mask:url(assets/hat-f56f4afa.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-f56f4afa.webp) 0 0/100% 100% no-repeat}
+.s-word{-webkit-mask:url(assets/hat-72cb0293.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-72cb0293.webp) 0 0/100% 100% no-repeat}
+.s-sub{-webkit-mask:url(assets/hat-92a2027c.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-92a2027c.webp) 0 0/100% 100% no-repeat}
+.s-mark{-webkit-mask:url(assets/hat-3aab7452.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-3aab7452.webp) 0 0/100% 100% no-repeat}
+.f-emb{-webkit-mask:url(assets/hat-882a9b33.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-882a9b33.webp) 0 0/100% 100% no-repeat}
+.f-word{-webkit-mask:url(assets/hat-9421dc21.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-9421dc21.webp) 0 0/100% 100% no-repeat}
+.f-sub{-webkit-mask:url(assets/hat-ba1606e2.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-ba1606e2.webp) 0 0/100% 100% no-repeat}
+.f-mark{-webkit-mask:url(assets/hat-e859c7f0.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-e859c7f0.webp) 0 0/100% 100% no-repeat}
+.b-hat{-webkit-mask:url(assets/hat-7a9ca61a.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-7a9ca61a.webp) 0 0/100% 100% no-repeat}
+.b-btn{-webkit-mask:url(assets/hat-0ef0262b.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-0ef0262b.webp) 0 0/100% 100% no-repeat}
+.b-strap{-webkit-mask:url(assets/hat-c585c115.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-c585c115.webp) 0 0/100% 100% no-repeat}
+.ly{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dye{transition:background-color .35s ease}
+@media (prefers-reduced-motion:reduce){.dye{transition:none}}
+/* Phones: the hat, its parts and every color share one screen, so nothing scrolls out of sight. */
+@media (max-width:909px),(max-height:500px){
+.top{height:75px;box-sizing:border-box;padding:0 18.75px 0 20px!important;border-bottom-width:5px!important;flex-wrap:nowrap!important}
+.mark{margin-left:-12px!important}
+.mark svg{height:30.6px!important}
+.menu a{padding-left:20px!important}
+.work{flex:none!important;flex-flow:column nowrap!important;position:relative;height:calc(100vh - 75px);height:calc(100dvh - 75px)}
+.stage{flex:1 1 0!important;min-height:0;padding:6px 14px 8px!important}
+.room{min-height:0;padding:0!important;container-type:size}
+.cap{width:min(100cqw,125cqh)!important}
+.tools{flex-wrap:nowrap!important;justify-content:space-between;gap:6px!important}
+.tools>div{gap:6px!important}
+.tools button{min-height:40px!important;padding:0 11px!important;font-size:15px!important;border-width:2px!important;white-space:nowrap}
+.tools>button:last-child{padding:0 4px!important}
+.wide,.opts h2:not(.now){display:none!important}
+.opts{flex:none!important;min-width:0!important;max-height:64%;overflow-y:auto;flex-flow:row wrap!important;align-items:center;align-content:flex-start;gap:7px!important;padding:10px 14px calc(8px + env(safe-area-inset-bottom))!important}
+.opts>div{display:contents}
+.types,.logos,.sw,.hint{flex:0 0 100%;min-width:0;order:1}
+.types{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+.types button{flex-direction:row!important;justify-content:center!important;gap:6px!important;min-height:44px;padding:0 2px!important;font-size:15px!important;border-width:2px!important;white-space:nowrap}
+.types svg{width:32px!important;flex:none}
+.types button>span{display:none}
+.logos{display:grid!important;grid-template-columns:1fr 1fr;gap:6px!important}
+.logos button{min-height:44px!important;padding:0 6px!important;justify-content:center;gap:7px!important;font-size:15px!important;border-width:2px!important;white-space:nowrap}
+.logos button>span{width:20px!important;height:20px!important}
+.now{order:2;flex:1 1 0;min-width:0;margin:0!important;font-size:21px!important;line-height:36px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.any{order:3;flex:none;margin:0!important;min-height:36px!important;gap:8px!important;font-size:14px;white-space:nowrap;flex-direction:row-reverse}
+.any input{width:48px!important;height:36px!important}
+.sw{order:4;grid-template-columns:repeat(9,minmax(0,1fr))!important;grid-auto-rows:44px;min-height:93px;align-content:start;gap:5px!important;margin:0!important}
+.sw>div>span{display:none}
+.sw button{height:44px!important}
+.sw svg{width:20px!important;height:20px!important}
+.hint{order:5;margin:0!important;font-size:14px!important;line-height:1.3!important;min-height:36px}
+.clash{order:5;flex:0 0 100%;box-sizing:border-box;min-height:36px;margin:0!important;padding:8px 10px!important;font-size:14px;line-height:20px}
+.opts:has(.clash) .hint{display:none}
+}
+@media (max-width:909px) and (max-height:580px){.hint{display:none}.clash{position:absolute;z-index:2;top:4px;left:14px;right:14px;min-height:0;padding:2px 8px!important;font-size:13px;line-height:18px}}
+@media (max-width:359px){.types svg{display:none!important}.tools button{padding:0 8px!important;font-size:14px!important}.tools>button:last-child{padding:0!important}.logos button{font-size:14px!important}.now{font-size:18px!important}.any{font-size:0}}
+@media (max-height:500px) and (min-width:560px){
+.work{flex-direction:row!important}
+.stage{flex:1 1 50%!important}
+.opts{flex:1 1 50%!important;max-height:none}
+}
+.hit{fill:transparent;pointer-events:all;cursor:pointer}
+.soon{display:none;white-space:nowrap}
+@media (max-width:359px){.soon{font-size:14px!important}}
+@media (max-width:909px),(max-height:500px){.soon{display:block}.bar{display:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="page">
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #FBFDFE; color: #212121; font-family: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif; font-stretch: 92%; font-size: 18px">
+
+<header class="top" style="position: relative; z-index: 10; background: #212121; color: #FFFFFF; border-bottom: 16px solid #77AAD9; padding: 26px 26.75px 26px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; font-size: 22px; line-height: 1.1">
+<nav class="menu" aria-label="Main" onKeyDown="{{menuKey}}">
+<button type="button" aria-label="Menu" aria-expanded="{{menuOpen}}" onClick="{{menuToggle}}" style="display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 9.75px; width: 42px; height: 44px; margin: 0 0 0 -12px; padding: 0; border: 0; border-radius: 0; background: transparent"><span style="display: block; width: 30px; height: 1.25px; background: #FFFFFF"></span><span style="display: block; width: 30px; height: 1.25px; background: #FFFFFF"></span></button>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; top: 100%; left: 0; min-width: 220px; padding: 0 0 12px; background: #212121; font-size: 18px; font-weight: 500; line-height: 1.2">
+<a href="#team-shop" onClick="{{menuClose}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Team shop</a>
+<a href="hat-designer" aria-current="page" onClick="{{menuStay}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Customize</a>
+<a href="gallery" onClick="{{menuClose}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Gallery</a>
+</div></sc-if>
+</nav>
+<a class="mark" href="./" aria-label="Decent Hockey home page" style="display: block; margin: -5px auto -5px -8px; color: #FFFFFF"><svg aria-hidden="true" viewBox="0 48 245 319" style="display: block; height: 39.1px; width: auto"><path fill-rule="evenodd" fill="currentColor" d="M202.1 317.4C196.0 328.8 183.2 344.4 173.4 352.5C160.2 363.5 143.2 368.7 129.8 365.9C118.6 363.5 106.9 351.6 103.7 339.4C103.4 338.1 102.9 336.4 102.6 335.5C101.7 332.8 101.1 327.6 101.0 321.2C101.0 318.0 100.9 315.1 100.8 314.8C100.3 313.2 98.5 314.8 96.5 318.8C95.8 320.2 94.7 322.1 94.2 323.1C93.6 324.0 92.2 326.4 91.0 328.4C81.8 343.9 68.4 357.8 58.2 362.3C53.7 364.4 49.9 365.7 47.7 365.9C46.4 366.1 44.2 366.3 42.7 366.5C37.5 367.1 30.1 365.9 24.6 363.5C3.7 354.5 -4.7 323.9 2.7 283.4C6.5 262.6 14.8 241.0 26.6 221.2C27.5 219.6 28.8 217.4 29.4 216.3C32.7 210.6 40.0 201.4 46.5 194.8C64.6 176.2 85.8 167.0 106.6 168.8C120.7 170.0 130.6 176.7 135.2 188.2C137.0 192.8 138.4 192.7 139.9 187.9C140.4 186.5 143.2 178.0 146.3 169.1C155.6 141.7 156.3 139.7 157.5 135.5C158.2 133.2 160.0 127.9 161.5 123.5C162.9 119.2 164.8 113.6 165.7 111.2C166.5 108.7 168.9 101.8 170.9 95.8C175.6 82.1 175.5 83.0 173.3 79.7C171.3 76.6 171.5 75.8 175.7 71.8C178.3 69.2 178.7 69.1 182.2 70.2C193.2 73.8 213.8 72.2 234.7 66.1C241.4 64.2 242.2 64.5 243.1 69.3C243.6 72.0 243.1 72.8 240.5 74.0C231.8 78.0 224.8 87.4 219.6 102.0C213.8 118.3 208.4 134.0 207.3 137.5C206.8 139.2 205.7 142.5 204.9 144.7C202.4 151.8 201.9 153.1 199.5 160.2C195.8 170.8 193.0 178.6 190.5 185.6C189.3 189.2 187.2 195.1 185.9 198.8C184.6 202.6 183.0 207.2 182.3 209.2C181.5 211.3 180.4 214.7 179.7 216.8C178.6 220.3 174.6 231.4 171.8 238.8C170.9 241.4 167.5 251.8 166.0 256.7C158.8 280.1 157.3 297.9 161.6 306.8C163.8 311.1 168.6 314.2 173.3 314.2C175.8 314.2 182.8 312.1 184.7 310.8C192.0 305.9 195.4 302.4 201.4 293.4C205.8 300.5 206.0 309.8 202.1 317.4ZM73.0 312.7C78.8 311.5 88.8 303.8 92.2 298.0C92.7 297.1 94.0 295.1 95.1 293.6C101.2 285.1 105.2 278.0 111.8 264.8C116.5 255.1 121.9 242.3 124.3 235.0C125.3 231.7 127.0 226.7 127.9 224.0C131.8 212.5 132.0 211.6 131.0 207.0C128.9 197.6 121.2 190.9 112.5 190.8C100.2 190.8 87.3 201.4 76.7 220.2C73.0 226.7 70.0 232.2 70.0 232.5C70.0 232.6 69.0 234.8 67.9 237.3C66.8 239.8 65.7 242.2 65.6 242.6C65.5 242.9 64.9 244.5 64.4 246.1C61.4 254.0 59.6 259.9 57.9 267.4C56.8 272.1 56.7 273.0 55.8 280.1C54.9 287.4 55.3 297.3 56.8 302.3C59.2 310.4 65.2 314.3 73.0 312.7Z"></path><path fill="#77AAD9" d="M65.4 145.7C64.9 145.2 65.4 143.1 67.2 138.6C67.5 137.8 67.9 136.2 68.2 135.1C68.4 134.1 68.8 132.8 69.0 132.4C69.5 131.4 70.9 127.8 71.9 124.8C72.3 123.6 73.1 121.5 73.7 120.0C74.3 118.5 74.8 117.1 74.8 116.9C74.8 116.8 75.3 115.1 76.0 113.2C77.9 108.1 77.7 107.3 73.9 105.3C72.9 104.8 69.9 103.2 67.2 101.7C64.5 100.3 61.9 98.9 61.4 98.7C60.9 98.5 59.2 97.5 57.5 96.5C55.8 95.6 52.5 93.8 50.2 92.6C44.9 89.9 43.7 89.1 43.7 88.4C43.7 87.1 43.9 87.1 64.5 87.2C70.9 87.2 77.4 87.2 83.8 87.3C84.1 87.0 84.3 86.7 84.6 86.4C85.2 85.7 85.4 85.1 85.4 84.5C85.4 84.0 85.9 80.9 86.4 77.7C87.0 74.5 87.8 69.3 88.3 66.2C88.7 63.1 89.2 59.9 89.4 59.0C89.5 58.2 89.7 56.7 89.8 55.7C90.6 47.4 92.6 48.5 94.6 58.3C95.0 60.3 95.7 63.1 96.2 64.6C96.6 66.0 97.2 68.2 97.4 69.5C97.6 70.8 98.1 72.6 98.4 73.5C98.7 74.4 99.2 76.3 99.5 77.7C100.4 81.9 101.6 85.4 102.3 86.2C103.1 87.1 105.4 87.1 112.2 86.2C115.0 85.8 119.8 85.2 122.8 84.9C125.8 84.5 128.4 84.2 128.5 84.2C128.7 84.1 130.1 83.9 131.7 83.8C133.2 83.6 136.0 83.3 137.9 83.0C140.7 82.6 141.4 82.6 142.2 82.9C144.2 83.7 143.1 84.8 136.7 88.5C135.3 89.4 132.8 90.9 131.1 92.0C129.4 93.1 126.9 94.7 125.6 95.6C119.3 99.6 113.5 103.5 113.3 104.0C112.7 105.0 113.0 106.3 114.2 109.2C114.9 110.7 116.7 114.9 118.2 118.5C119.7 122.0 122.0 127.4 123.3 130.5C124.6 133.6 126.1 137.4 126.7 138.9C128.9 145.3 125.9 144.3 117.6 135.9C116.4 134.6 114.4 132.8 113.1 131.9C111.9 130.9 109.5 129.0 107.9 127.7C106.3 126.4 104.3 124.7 103.4 124.1C102.6 123.4 100.8 122.0 99.6 121.0C97.1 119.0 95.9 118.6 94.7 119.2C94.0 119.6 89.4 123.7 83.6 129.3C81.8 131.1 79.8 132.9 79.3 133.4C78.8 133.8 77.7 135.0 76.9 136.0C73.1 140.8 66.2 146.5 65.4 145.7Z"></path></svg></a>
+<div style="display: flex; align-items: center; gap: 10.25px"><span class="soon" style="font-size: 16px">Ordering opens soon</span><a class="goal" href="cart" aria-label="Cart" style="position: relative; display: block; margin: -8px; padding: 8px; color: #FFFFFF"><svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 28px; height: 28px"><path stroke-width="0.6" d="M6 5.5V20.5M9.9 5.5V20.5M13.75 5.5V20.5M17.6 5.5V20.5M21.5 5.5V20.5M1.5 9.25H26M1.5 13H26M1.5 16.75H26"></path><path d="M1.5 23.5L6 20.5H21.5L26 23.5"></path><path stroke-width="1.3" d="M1.5 23.5V8.5A3 3 0 0 1 4.5 5.5H23A3 3 0 0 1 26 8.5V23.5"></path></svg></a></div>
+</header>
+
+<main class="work" style="flex: 1 0 auto; display: flex; flex-wrap: wrap">
+
+<section class="stage" aria-label="Your hat" style="flex: 999 1 340px; min-width: 0; position: relative; overflow: hidden; background: #E8E8E8; display: flex; flex-direction: column; padding: 36px clamp(20px, 5vw, 72px) 28px; box-sizing: border-box">
+<h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap">Design your hat</h1>
+<div class="room" style="position: relative; flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px 0">
+<div class="cap" role="img" aria-label="{{summary}}" style="position: relative; width: 100%; max-width: 780px; aspect-ratio: 5 / 4">
+<div style="position: absolute; width: 100%; left: 2%; top: 50%; transform: translateY(-50%); aspect-ratio: 1640 / 1077; opacity: {{sideOp}}; pointer-events: {{sideEv}}; transition: opacity .25s ease">
+<img class="ly" alt="" src="assets/hat-08c1fcfd.webp" style="filter: grayscale(1)">
+<div class="ly s-hat" style="isolation: isolate">
+<div class="ly dye" style="background-color: {{cB}}"></div>
+<div class="ly dye s-front" style="background-color: {{cA}}"></div>
+<div class="ly dye s-brim" style="background-color: {{cC}}"></div>
+<div class="ly dye s-btn" style="background-color: {{cD}}"></div>
+<img class="ly" alt="" src="assets/hat-8f236e25.webp" style="mix-blend-mode: multiply">
+<img class="ly" alt="" src="assets/hat-6757f6b3.webp">
+<img class="ly" alt="" src="assets/hat-53fd30ae.webp" style="opacity: {{cordOp}}">
+<div style="position: absolute; left: 20.488%; top: 30.488%; width: 40.244%; height: 42.182%">
+<img class="ly" alt="" src="assets/hat-15df244b.webp">
+<div class="ly s-emb" style="isolation: isolate">
+<div class="ly dye s-word" style="background-color: {{cWord}}"></div>
+<div class="ly dye s-sub" style="background-color: {{cSub}}"></div>
+<div class="ly dye s-mark" style="background-color: {{cMark}}"></div>
+<img class="ly" alt="" src="assets/hat-65d5cb74.webp" style="mix-blend-mode: multiply">
+<img class="ly" alt="" src="assets/hat-2433b309.webp">
+</div>
+</div>
+</div>
+<svg class="ly" aria-hidden="true" viewBox="0 0 1640 1077">
+<path class="hit" onClick="{{pickB}}" d="M1486 369L1458 307L1402 233L1369 199L1326 164L1274 130L1226 105L1170 83L1050 50L947 38L939 34L928 18L894 14L867 19L848 36L786 43L601 92L525 126L430 190L386 244L359 291L344 331L332 418L332 490L346 617L344 644L335 667L323 676L140 744L69 779L40 800L18 828L13 843L16 872L32 897L59 919L154 966L312 1013L494 1047L647 1062L749 1062L883 1046L1005 1013L1116 964L1257 866L1339 847L1426 805L1444 801L1463 787L1500 722L1507 471L1496 402Z"></path>
+<path class="hit" onClick="{{pickA}}" d="M940 55L898 30L852 47L751 59L673 78L551 122L495 148L431 190L406 217L359 291L340 351L331 450L346 633L340 657L325 675L351 739L373 768L396 789L457 819L521 838L710 870L808 877L913 878L1147 860L1133 680L1131 453L1108 294L1076 223L1043 170L953 76Z"></path>
+<path class="hit" onClick="{{pickC}}" d="M13 843L13 863L21 882L35 900L59 919L111 948L200 982L312 1013L442 1039L570 1056L684 1063L749 1062L856 1051L944 1032L1005 1013L1116 964L1264 863L1259 848L1135 864L983 876L827 879L699 870L580 852L477 827L400 793L372 768L348 736L324 676L157 737L90 767L40 800L22 821Z"></path>
+<path class="hit" onClick="{{pickD}}" d="M851 35L859 49L887 54L924 52L944 37L931 20L911 14L867 19Z"></path>
+</svg>
+</div>
+<div style="position: absolute; width: 90%; left: 8%; top: 50%; transform: translateY(-50%); aspect-ratio: 1400 / 1201; opacity: {{frontOp}}; pointer-events: {{frontEv}}; transition: opacity .25s ease">
+<img class="ly" alt="" src="assets/hat-a27a009b.webp" style="filter: grayscale(1)">
+<div class="ly f-hat" style="isolation: isolate">
+<div class="ly dye" style="background-color: {{cB}}"></div>
+<div class="ly dye f-front" style="background-color: {{cA}}"></div>
+<div class="ly dye f-brim" style="background-color: {{cC}}"></div>
+<div class="ly dye f-btn" style="background-color: {{cD}}"></div>
+<img class="ly" alt="" src="assets/hat-365dced4.webp" style="mix-blend-mode: multiply">
+<img class="ly" alt="" src="assets/hat-3c285e8a.webp">
+<img class="ly" alt="" src="assets/hat-c632f739.webp" style="opacity: {{cordOp}}">
+<div style="position: absolute; left: 17.571%; top: 32.127%; width: 55.000%; height: 36.911%">
+<img class="ly" alt="" src="assets/hat-3bcd783d.webp">
+<div class="ly f-emb" style="isolation: isolate">
+<div class="ly dye f-word" style="background-color: {{cWord}}"></div>
+<div class="ly dye f-sub" style="background-color: {{cSub}}"></div>
+<div class="ly dye f-mark" style="background-color: {{cMark}}"></div>
+<img class="ly" alt="" src="assets/hat-691ffae2.webp" style="mix-blend-mode: multiply">
+<img class="ly" alt="" src="assets/hat-2d25e66f.webp">
+</div>
+</div>
+</div>
+<svg class="ly" aria-hidden="true" viewBox="0 0 1400 1201">
+<path class="hit" onClick="{{pickB}}" d="M193 191L151 249L103 340L64 478L46 582L44 625L34 679L34 728L41 754L69 802L22 901L12 957L27 1007L62 1044L125 1080L279 1118L455 1137L623 1145L881 1142L1039 1124L1098 1111L1155 1092L1196 1070L1221 1045L1245 1005L1251 983L1251 942L1243 896L1215 822L1240 769L1245 718L1230 656L1206 459L1180 364L1140 271L1095 206L1044 155L984 115L900 72L824 52L689 33L665 14L622 11L604 16L585 33L460 45L351 76L293 107L226 158Z"></path>
+<path class="hit" onClick="{{pickA}}" d="M160 319L130 396L114 498L118 731L114 822L244 874L357 906L487 926L637 933L807 928L937 911L1054 880L1162 835L1146 733L1136 474L1125 407L1105 340L1075 277L1027 215L977 174L900 129L802 88L686 59L639 41L471 99L301 185L254 215L211 251L186 279Z"></path>
+<path class="hit" onClick="{{pickC}}" d="M12 944L17 984L36 1020L77 1055L125 1080L206 1103L306 1122L568 1144L881 1142L979 1133L1082 1115L1155 1092L1196 1070L1234 1027L1251 983L1247 913L1216 826L1218 810L1071 875L957 908L807 929L604 934L469 925L309 896L133 833L68 795L68 805L22 901Z"></path>
+<path class="hit" onClick="{{pickD}}" d="M591 39L596 48L611 55L653 57L675 51L694 34L684 31L665 14L622 11L601 18Z"></path>
+</svg>
+</div>
+<div style="position: absolute; width: 90%; left: 5%; top: 50%; transform: translateY(-50%); aspect-ratio: 1400 / 1201; opacity: {{backOp}}; pointer-events: {{backEv}}; transition: opacity .25s ease">
+<img class="ly" alt="" src="assets/hat-87666739.webp">
+<div class="ly b-hat" style="isolation: isolate">
+<div class="ly dye" style="background-color: {{cB}}"></div>
+<div class="ly dye b-btn" style="background-color: {{cD}}"></div>
+<div class="ly dye b-strap" style="background-color: {{cStrap}}"></div>
+<img class="ly" alt="" src="assets/hat-4fd48dc6.webp" style="mix-blend-mode: multiply">
+<img class="ly" alt="" src="assets/hat-887ceeec.webp">
+<img class="ly" alt="" src="assets/hat-f3337e51.webp" style="opacity: {{cordOp}}">
+</div>
+<svg class="ly" aria-hidden="true" viewBox="0 0 1400 1201"><path class="hit" onClick="{{pickB}}" d="M712 130L1032 190L1120 235L1206 420L1276 670L1292 830L1238 947L1160 992L700 1014L257 981L135 875L110 812L156 587L245 310L325 220L545 157Z"></path></svg>
+</div>
+</div>
+</div>
+<div class="tools" style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<div role="group" aria-label="View" style="display: flex; gap: 8px">
+<sc-for list="{{views}}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="min-height: 48px; padding: 0 18px; border: 3px solid {{o.line}}; border-radius: 0; background: {{o.bg}}; font-size: 17px; font-weight: 500">{{o.label}}</button></sc-for>
+</div>
+<button type="button" onClick="{{shuffle}}" style="min-height: 48px; padding: 0 22px; border: 2px solid #212121; border-radius: 0; background: #FBFDFE; font-size: 17px; font-weight: 500">Shuffle<span class="wide">&nbsp;colors</span></button>
+<button type="button" onClick="{{reset}}" style="min-height: 48px; padding: 0 22px; border: 2px solid #E8E8E8; border-radius: 0; background: #E8E8E8; font-size: 17px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px">Start over</button>
+</div>
+</section>
+
+<section class="opts" aria-label="Hat options" style="flex: 1 1 570px; min-width: min(100%, 340px); max-width: 100%; box-sizing: border-box; padding: 36px clamp(20px, 3vw, 44px); display: flex; flex-direction: column; gap: 30px">
+
+<div>
+<h2 style="margin: 0 0 12px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 31px; letter-spacing: -0.01em; line-height: 1.05">Hat</h2>
+<div class="types" role="group" aria-label="Hat type" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(86px, 1fr)); gap: 8px">
+<sc-for list="{{hatParts}}" as="p" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; padding: 26px 2px 10px; border: 3px solid {{p.line}}; border-radius: 0; background: {{p.bg}}; font-size: 16px; font-weight: 500; line-height: 1.2"><svg aria-hidden="true" viewBox="-20 -70 1560 1160" style="display: block; width: 96px; height: auto"><g stroke="#212121" stroke-width="34" stroke-linejoin="round">
+<path fill="{{p.fB}}" d="M1486 369L1458 307L1402 233L1326 164L1226 105L1170 83L1050 50L894 30L786 43L601 92L525 126L430 190L386 244L344 331L332 418L332 490L346 617L344 644L1116 964L1257 866L1339 847L1426 805L1463 787L1500 722L1507 471L1496 402Z"></path>
+<path fill="{{p.fA}}" d="M940 55L898 30L852 47L751 59L673 78L551 122L495 148L431 190L406 217L359 291L340 351L331 450L346 633L340 657L325 675L351 739L373 768L396 789L457 819L521 838L710 870L808 877L913 878L1147 860L1133 680L1131 453L1108 294L1076 223L1043 170L953 76Z"></path>
+<path fill="{{p.fC}}" d="M13 843L13 863L35 900L59 919L111 948L200 982L312 1013L442 1039L570 1056L684 1063L749 1062L856 1051L944 1032L1005 1013L1116 964L1264 863L1259 848L1135 864L983 876L827 879L699 870L580 852L477 827L400 793L372 768L348 736L324 676L157 737L90 767L40 800L22 821Z"></path>
+<ellipse fill="{{p.fD}}" cx="897" cy="20" rx="115" ry="62"></ellipse>
+</g><path d="M470 210V780M600 160V820M730 120V850M860 100V850M990 190V845M1200 220V835M1310 270V810M1410 370V775" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round" style="opacity: {{p.ribs}}"></path></svg>{{p.label}}<span aria-hidden="true" style="position: absolute; top: 6px; right: 6px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 2px solid #212121; background: {{p.color}}"></span></button>
+</sc-for>
+</div>
+<p class="hint" style="margin: 10px 0 0; font-size: 16px; line-height: 1.4"><span aria-live="polite" style="font-weight: 500">{{partHint}}</span></p>
+</div>
+
+<div>
+<h2 style="margin: 0 0 12px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 31px; letter-spacing: -0.01em; line-height: 1.05">Logo</h2>
+<div class="logos" role="group" aria-label="Logo part to color" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{logoParts}}" as="p" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 0 15px 0 11px; border: 3px solid {{p.line}}; border-radius: 0; background: {{p.bg}}; font-size: 17px; font-weight: 500"><span aria-hidden="true" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 2px solid #212121; background: {{p.color}}"></span>{{p.label}}</button>
+</sc-for>
+</div>
+<p class="wide" style="margin: 10px 0 0; font-size: 16px">The star and stick always change color together.</p>
+</div>
+
+<div>
+<h2 class="now" aria-live="polite" style="margin: 0 0 2px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 31px; letter-spacing: -0.01em; line-height: 1.05">{{colorLine}}</h2>
+<div class="sw" role="group" aria-label="{{swatchLabel}}" style="display: grid; grid-template-columns: repeat(6, minmax(44px, 1fr)); gap: 8px; margin-top: 14px">
+<sc-for list="{{swatches}}" as="w" hint-placeholder-count="18">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><button type="button" aria-label="{{w.name}}" title="{{w.name}}" aria-pressed="{{w.on}}" onClick="{{w.pick}}" style="width: 100%; height: 50px; padding: 0; border: 2px solid #212121; border-radius: 0; background: {{w.hex}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" viewBox="0 0 24 24" style="width: 26px; height: 26px; opacity: {{w.tick}}"><path d="M4 13L10 19L20 6" fill="none" stroke="{{w.ink}}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><span aria-hidden="true" style="font-size: 14px; line-height: 1.15; text-align: center">{{w.short}}</span></div>
+</sc-for>
+</div>
+<sc-if value="{{showPicker}}" hint-placeholder-val="{{ false }}"><label class="any" style="display: flex; align-items: center; gap: 12px; margin-top: 12px; min-height: 46px; font-weight: 500; cursor: pointer"><input type="color" value="{{pickerValue}}" onChange="{{setCustom}}" style="width: 72px; height: 46px; box-sizing: border-box; padding: 4px; border: 2px solid #212121; border-radius: 0; background: #FFFFFF; cursor: pointer">Or pick any color</label></sc-if>
+<sc-if value="{{clash}}" hint-placeholder-val="{{ false }}"><p class="clash" role="status" style="margin: 14px 0 0; padding: 12px 14px; border-radius: 0; background: #FDE9B0; font-weight: 500">{{clashText}}</p></sc-if>
+</div>
+</section>
+</main>
+
+<div class="bar" style="background: #212121; color: #FFFFFF; border-top: 20px solid #F7C325; padding: 28px clamp(20px, 5vw, 72px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px">
+<p style="margin: 0; flex: 1 1 320px; max-width: 620px; font-size: 19px; line-height: 1.45">{{summary}}</p>
+<p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 31px; line-height: 1.05">Ordering opens soon</p>
+</div>
+</div>
+</template>
+<script>
+// Draws the page from its template and redraws it when a choice changes.
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(next) { Object.assign(this.state, typeof next === 'function' ? next(this.state) : next); draw(); }
+}
+const get = (scope, path) => path.split('.').reduce((v, k) => (v == null ? v : v[k]), scope);
+const HOLE = /\{\{\s*([\w$.]+)\s*\}\}/g;
+const fill = (text, scope) => text.replace(HOLE, (_, p) => { const v = get(scope, p); return v == null ? '' : v; });
+const only = (text) => { const m = /^\s*\{\{\s*([\w$.]+)\s*\}\}\s*$/.exec(text); return m && m[1]; };
+function build(node, scope, out) {
+  if (node.nodeType === 3) { out.appendChild(document.createTextNode(fill(node.data, scope))); return; }
+  if (node.nodeType !== 1) return;
+  const tag = node.localName;
+  if (tag === 'sc-if') { if (get(scope, only(node.getAttribute('value')))) node.childNodes.forEach((c) => build(c, scope, out)); return; }
+  if (tag === 'sc-for') { (get(scope, only(node.getAttribute('list'))) || []).forEach((item, i) => { const inner = Object.create(scope); inner[node.getAttribute('as')] = item; inner.$index = i; node.childNodes.forEach((c) => build(c, inner, out)); }); return; }
+  const el = document.createElementNS(node.namespaceURI, node.localName);
+  el._on = {};
+  for (const a of node.attributes) {
+    const type = { onclick: 'click', onchange: 'input', onkeydown: 'keydown' }[a.name];
+    if (type) el._on[type] = get(scope, only(a.value));
+    else el.setAttribute(a.name, fill(a.value, scope));
+  }
+  node.childNodes.forEach((c) => build(c, scope, el));
+  out.appendChild(el);
+}
+function listen(el) {
+  for (const type of ['click', 'input', 'keydown']) if (el._on && el._on[type] && !el['_has' + type]) { el['_has' + type] = true; el.addEventListener(type, (e) => el._on[type] && el._on[type](e)); }
+}
+function adopt(el) { listen(el); el.childNodes.forEach((c) => c.nodeType === 1 && adopt(c)); }
+function patch(live, next) {
+  const a = [...live.childNodes], b = [...next.childNodes];
+  b.forEach((n, i) => {
+    const o = a[i];
+    if (!o) { live.appendChild(n); if (n.nodeType === 1) adopt(n); return; }
+    if (o.nodeType !== n.nodeType || o.nodeName !== n.nodeName) { live.replaceChild(n, o); if (n.nodeType === 1) adopt(n); return; }
+    if (n.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+    for (const at of [...n.attributes]) if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value);
+    if (o.localName === 'input' && o.value !== n.getAttribute('value')) o.value = n.getAttribute('value');
+    o._on = n._on; listen(o); patch(o, n);
+  });
+  a.slice(b.length).forEach((n) => n.remove());
+}
+let app;
+function draw() {
+  const next = document.createElement('div');
+  document.getElementById('page').content.childNodes.forEach((c) => build(c, app.renderVals(), next));
+  patch(document.getElementById('app'), next);
+}
+
+const COLORS = [['navy','#14275A'],['royal','#1F4FC4'],['sky','#7DB7E8'],['teal','#0F7C80'],['forest','#14603D'],['olive','#7A683F'],['black','#1B1C20'],['charcoal','#4A4E55'],['gray','#A3ABB5'],['white','#FFFFFF'],['cream','#EFE3C6'],['tan','#C4A376'],['red','#C51D2C'],['maroon','#6E1526'],['orange','#F26A1B'],['gold','#F7C325'],['purple','#54308F'],['pink','#F08DB2']];
+const HEX = Object.fromEntries(COLORS.concat([['light blue', '#77AAD9']]));
+// Real Weld Mfg hats only, colors measured from their product photos.
+// COTTON and CORD: [name, photo color, dye]. TWO: [crown, brim and button, photo crown, photo brim, dye crown, dye brim].
+// The dye is the photo color adjusted for this cap photo's own shading.
+// COTTON is every color of Weld's Brushed Cotton Workhorse Hat (8) and Field Trip Snapback (14), 16 in all.
+// 'flat' marks the eight sold only as the Field Trip, which has a flat brim; the rest are the curved-brim Workhorse.
+const COTTON = [['black','#211F22','#0F0C10'],['navy','#262636','#151528'],['slate blue','#6F7A9A','#6F7CA3'],['heavy seas','#4A6E77','#416D78','flat'],['hunter','#45573D','#3B5232'],['cactus','#725E37','#725A2A'],['dune','#C18F72','#C79076'],['canyon','#C08E44','#D2953A','flat'],['sun','#EDB514','#FFC500','flat'],['java','#5E3923','#5A2C11','flat'],['rust','#913623','#982811'],['pompeii','#A31E16','#AE0B01','flat'],['jam','#8E272B','#95161B','flat'],['moonstone','#A89BD9','#B5A5F1','flat'],['wolf','#898A84','#8E9088','flat'],['eggshell','#EDE6D6','#F8F1E1']];
+const CORD = [['black','#0F0E13'],['navy','#253362'],['slate blue','#507493'],['surf','#0E373E'],['cactus','#6D7062'],['camel','#C27640'],['sun','#E39C29'],['eggshell','#E9C69C']].map((c) => [c[0], c[1], c[1]]);
+const CREAM = '#F6EAD7', CREAM_DYE = '#FBF0DC';
+const TWO = [['java','#4E3324','#442412'],['black','#221F21','#100D0F'],['navy','#232025','#110E14'],['slate blue','#606A8C','#59648C'],['hunter','#37462D','#293A1D'],['cactus','#68542C','#624B1C'],['canyon','#BA8D43','#C28D37'],['sun','#E7B323','#F7BA11'],['rust','#893C1E','#892F0B'],['pompeii','#A72F20','#AC1F0E'],['jam','#862C2B','#851C1B'],['moonstone','#AEA1D3','#B4A5DF']].map((b) => ['cream', b[0], CREAM, b[1], CREAM_DYE, b[2]]).concat([['cactus','dune','#7D683A','#A96C4F','#80662D','#AE6745'],['dune','black','#B77C5A','#241E22','#C77F55','#120B10'],['hunter','navy','#3A4D35','#27242F','#2D4527','#16121F']]);
+const LISTS = { cotton: COTTON, two: TWO, cord: CORD };
+const START = { view: 'front', part: 'cotton', type: 'cotton', cotton: 0, two: 0, cord: 0, word: 'auto', mark: 'auto', qty: 1 };
+const hexOf = (c) => HEX[c] || c;
+const nameOf = (c) => HEX[c] ? c : 'custom ' + c;
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const near = (x, y) => { const p = rgb(x), q = rgb(y); return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < 75; };
+const lum = (h) => { const p = rgb(h); return 0.3 * p[0] + 0.59 * p[1] + 0.11 * p[2]; };
+const inkOn = (h) => lum(h) < 130 ? '#FFFFFF' : '#212121';
+const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { ...START, cart: 0, menu: false }; }
+  componentDidMount() {
+    this.away = (e) => { if (this.state.menu && !e.composedPath().some((n) => n.classList && n.classList.contains('menu'))) this.setState({ menu: false }); };
+    document.addEventListener('pointerdown', this.away);
+  }
+  componentWillUnmount() { document.removeEventListener('pointerdown', this.away); }
+  renderVals() {
+    const raw = this.state, set = (o) => this.setState(o);
+    const type = raw.type, isTwo = type === 'two', hat = LISTS[type][raw[type]];
+    const top = isTwo ? hat[2] : hat[1];
+    // Until someone picks a lettering color, it stays readable: black on light hats, white on dark ones.
+    const s = { ...raw, word: raw.word === 'auto' ? (lum(top) > 170 ? 'black' : 'white') : raw.word, mark: raw.mark === 'auto' ? (near(HEX['light blue'], top) ? 'navy' : 'light blue') : raw.mark };
+    const part = s.part, isHat = !!LISTS[part];
+    const crown = isTwo ? hat[4] : hat[2], brim = isTwo ? hat[5] : hat[2];
+    // The plastic snap comes in a slightly grayer shade of the crown color.
+    const lift = lum(crown) < 45 ? 0.24 : 0.1;
+    const strap = '#' + rgb(crown).map((v, i) => Math.round(v * (1 - lift) + [132, 124, 112][i] * lift).toString(16).padStart(2, '0')).join('');
+    const hatName = isTwo ? hat[0] + ' and ' + hat[1] : hat[0];
+    const split = (h) => 'linear-gradient(to bottom, ' + h[2] + ' 58%, ' + h[3] + ' 58%)';
+    const look = (on) => ({ on: on, line: on ? '#1F4FC4' : '#C3D3DF', bg: on ? '#E4EDFC' : '#FFFFFF' });
+    const LIT = '#77AAD9', DIM = '#DCE3E9';
+    const paint = (k, h) => k === 'two' ? split(h) : h[1];
+    const hatTile = (k, label) => ({ label: label, color: paint(k, LISTS[k][s[k]]), ...look(part === k), ribs: k === 'cord' ? 0.75 : 0, fA: k === 'two' ? DIM : LIT, fB: k === 'two' ? DIM : LIT, fC: LIT, fD: LIT, pick: () => set({ part: k, type: k }) });
+    const hatParts = [hatTile('cotton', 'One color'), hatTile('two', 'Two tone'), hatTile('cord', 'Corduroy')];
+    const logoParts = [['word', '“decent HOCKEY”'], ['mark', 'Star and stick']];
+    const HINTS = { cotton: 'One color all over, in smooth brushed cotton. ' + (hat[3] === 'flat' ? 'This color has a flat brim, as shown.' : 'This color has a curved brim, shown flat here.'), two: 'The brim and top button are a second color, in brushed cotton. The brim is curved, shown flat here.', cord: 'One color all over, in ribbed corduroy.' };
+    const swatches = isHat ? LISTS[part].map((h, i) => ({ name: part === 'two' ? cap1(h[0]) + ' with ' + h[1] + ' brim' : cap1(h[0]), short: part !== 'two' ? cap1(h[0]) : h[0] === 'cream' ? cap1(h[1]) : cap1(h[0]) + ' / ' + h[1], hex: paint(part, h), on: s[part] === i, tick: s[part] === i ? 1 : 0, ink: inkOn(part === 'two' ? h[2] : h[1]), pick: () => set({ type: part, [part]: i }) }))
+      : COLORS.map((c) => ({ name: cap1(c[0]), short: cap1(c[0]), hex: c[1], on: s[part] === c[0], tick: s[part] === c[0] ? 1 : 0, ink: inkOn(c[1]), pick: () => set({ [part]: c[0] }) }));
+    const partLabel = isHat ? { cotton: 'One color', two: 'Two tone', cord: 'Corduroy' }[part] : logoParts.find((p) => p[0] === part)[1];
+    const summary = (isTwo ? 'Two tone brushed cotton cap, ' + hat[0] + ' with a curved ' + hat[1] + ' brim and ' + hat[1] + ' button' : cap1(hat[0]) + (type === 'cord' ? ' corduroy cap' : ' brushed cotton cap with a ' + (hat[3] === 'flat' ? 'flat' : 'curved') + ' brim')) + '. Raised embroidered Decent Hockey logo on the front in ' + nameOf(s.word) + ', with the star and stick in ' + nameOf(s.mark) + '.';
+    const lost = [];
+    if (near(hexOf(s.word), top)) lost.push('“decent HOCKEY”');
+    if (near(hexOf(s.mark), top)) lost.push('the star and stick');
+    const pickHat = () => set({ part: s.type });
+    return {
+      summary, qty: s.qty,
+      menuOpen: raw.menu, menuToggle: () => set({ menu: !raw.menu }), menuClose: () => set({ menu: false }),
+      // Already on this page: just close, so the hat in progress is kept.
+      menuStay: (e) => { e.preventDefault(); e.stopPropagation(); set({ menu: false }); },
+      menuKey: (e) => { if (e.key === 'Escape') set({ menu: false }); },
+      cartLabel: s.cart === 1 ? '1 hat' : s.cart + ' hats',
+      cA: crown, cB: crown, cC: brim, cD: brim, cWord: hexOf(s.word), cSub: hexOf(s.word), cMark: hexOf(s.mark), cordOp: type === 'cord' ? 1 : 0,
+      frontOp: s.view === 'front' ? 1 : 0, sideOp: s.view === 'side' ? 1 : 0, frontEv: s.view === 'front' ? 'auto' : 'none', sideEv: s.view === 'side' ? 'auto' : 'none', backOp: s.view === 'back' ? 1 : 0, backEv: s.view === 'back' ? 'auto' : 'none', cStrap: strap,
+      views: [['front', 'Front'], ['side', 'Side'], ['back', 'Back']].map((v) => ({ label: v[1], ...look(s.view === v[0]), pick: () => set({ view: v[0] }) })),
+      showPicker: !isHat, pickerValue: isHat ? '#888888' : hexOf(s[part]).toLowerCase(), setCustom: (e) => { if (!isHat) set({ [part]: e.target.value }); },
+      pickA: pickHat, pickB: pickHat, pickC: pickHat, pickD: pickHat,
+      hatParts, partHint: HINTS[s.type],
+      logoParts: logoParts.map((p) => ({ label: p[1], color: hexOf(s[p[0]]), ...look(part === p[0]), pick: () => set({ part: p[0] }) })),
+      swatchLabel: 'Color for ' + partLabel, swatches,
+      colorLine: partLabel + ': ' + (isHat ? hatName : nameOf(s[part])),
+      clash: lost.length > 0,
+      clashText: lost.length ? cap1(lost.join(' and ')) + ' will be hard to see on this hat.' : '',
+      shuffle: () => {
+        const n = (len) => Math.floor(Math.random() * len);
+        const type = ['cotton', 'two', 'cord'][n(3)], i = n(LISTS[type].length);
+        const base = LISTS[type][i][type === 'two' ? 2 : 1];
+        const inks = COLORS.filter((c) => Math.abs(lum(c[1]) - lum(base)) > 85);
+        const ink = () => inks[n(inks.length)][0];
+        const mark = Math.abs(lum(HEX['light blue']) - lum(base)) > 60 && Math.random() < 0.5 ? 'light blue' : ink();
+        set({ type: type, part: type, [type]: i, word: ink(), mark: mark });
+      },
+      reset: () => set({ ...START }),
+      less: () => set({ qty: Math.max(1, s.qty - 1) }), more: () => set({ qty: s.qty + 1 }),
+      addToCart: () => set({ cart: s.cart + s.qty })
+    };
+  }
+}
+app = new Component({});
+draw();
+app.componentDidMount();
+</script>
+</body>
+</html>
