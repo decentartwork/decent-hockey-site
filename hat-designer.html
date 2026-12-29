@@ -329,7 +329,7 @@ class Component extends DCLogic {
     const strap = '#' + rgb(crown).map((v, i) => Math.round(v * (1 - lift) + [132, 124, 112][i] * lift).toString(16).padStart(2, '0')).join('');
     const hatName = isTwo ? hat[0] + ' and ' + hat[1] : hat[0];
     const split = (h) => 'linear-gradient(to bottom, ' + h[2] + ' 58%, ' + h[3] + ' 58%)';
-    const look = (on) => ({ on: on, line: on ? '#1F4FC4' : '#C3D3DF', bg: on ? '#E4EDFC' : '#FFFFFF' });
+    const look = (on) => ({ on: on, line: on ? '#77AAD9' : '#C3D3DF', bg: on ? '#DDEAF6' : '#FFFFFF' });
     const LIT = '#77AAD9', DIM = '#DCE3E9';
     const paint = (k, h) => k === 'two' ? split(h) : h[1];
     const hatTile = (k, label) => ({ label: label, color: paint(k, LISTS[k][s[k]]), ...look(part === k), ribs: k === 'cord' ? 0.75 : 0, fA: k === 'two' ? DIM : LIT, fB: k === 'two' ? DIM : LIT, fC: LIT, fD: LIT, pick: () => set({ part: k, type: k }) });
