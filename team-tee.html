@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111111">
 <title>Decent Hockey tee</title>
-<meta name="description" content="The Decent Hockey tee. Heavyweight black cotton, with a small logo on the chest.">
+<meta name="description" content="The Decent Hockey tee. Heavyweight black cotton, with Property of Decent Hockey on the chest.">
 <meta property="og:title" content="Decent Hockey tee">
-<meta property="og:description" content="The Decent Hockey tee. Heavyweight black cotton, with a small logo on the chest.">
+<meta property="og:description" content="The Decent Hockey tee. Heavyweight black cotton, with Property of Decent Hockey on the chest.">
 <meta property="og:image" content="https://decenthockey.com/share.jpg">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Syne:wght@500&amp;display=swap">
@@ -91,7 +91,7 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 <div class="info">
 <a class="see back" href="team-store">Team Store</a>
 <h1>Decent Hockey tee</h1>
-<p>Heavyweight black cotton, with a small logo on the chest.</p>
+<p>Heavyweight black cotton, with Property of Decent Hockey on the chest.</p>
 <div class="views" role="group" aria-label="Size"><sc-for list="{{views}}" as="v" hint-placeholder-count="3"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.label}}</button></sc-for></div>
 <button type="button" class="buy" onClick="{{add}}">{{buy}}</button>
 <sc-if value="{{cartHas}}" hint-placeholder-val="{{ false }}"><a class="see" href="cart">See your net</a></sc-if>
@@ -154,7 +154,7 @@ const readCart = () => { try { return JSON.parse(localStorage.getItem('decent-ca
 const saveCart = (items) => { try { localStorage.setItem('decent-cart', JSON.stringify(items)); } catch (e) {} };
 
 const SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
-const PIC = 'assets/team/tee-front-3814e9.webp';
+const PIC = 'assets/team/tee-front-7cf40e.webp';
 
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { items: readCart(), menu: false, size: 2 }; }
@@ -175,7 +175,7 @@ class Component extends DCLogic {
       menuOpen: this.state.menu, menuToggle: () => set({ menu: !this.state.menu }), menuClose: () => set({ menu: false }),
       menuKey: (e) => { if (e.key === 'Escape') set({ menu: false }); },
       cartHas: count > 0, pucks: Array(Math.min(count, 120)).fill(0), cartCount: count, cartLabel: count === 0 ? 'empty' : count === 1 ? '1 item' : count + ' items',
-      img: PIC, alt: 'Black Decent Hockey tee with a small logo on the chest',
+      img: PIC, alt: 'Black Decent Hockey tee with Property of Decent Hockey on the chest',
       views: SIZES.map((label, i) => ({ label, on: i === this.state.size, pick: () => set({ size: i }) })),
       add, buy: mine ? mine + ' in your net. Add another' : 'Add to net'
     };
