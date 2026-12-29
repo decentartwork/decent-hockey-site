@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111111">
 <title>Gallery | Decent Hockey</title>
 <meta name="description" content="The Decent Hockey gallery is under construction.">
 <meta property="og:title" content="Gallery | Decent Hockey">
@@ -11,7 +12,8 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Syne:wght@500&amp;display=swap">
 <style>
-body{margin:0;background:#E8E8E8}
+/* White below the banner. The header and banner rules at the end keep Safari's top bar black and its bottom bar white. */
+body{margin:0;background:#FFFFFF}
 a{color:#111111}a:hover{color:#111111}
 header a:hover{color:#F7C325!important}
 button{font-family:inherit;color:inherit;cursor:pointer}
@@ -37,6 +39,7 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 @keyframes ticker{to{transform:translateX(-50%)}}
 @media (min-width:910px) and (min-height:501px){.ticker{--h:40px;font-size:15px}.ticker div{animation-duration:76s}.ticker b::before{left:-10px;width:20px;height:26px;margin-top:-13.5px}}
 @media (prefers-reduced-motion:reduce){.ticker div{animation:none}}
+@media (max-width:909px),(max-height:500px){.top{position:sticky!important;top:0}.ticker{position:relative}}
 </style>
 </head>
 <body>
