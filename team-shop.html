@@ -43,8 +43,9 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .hat h3{margin:10px 0 0;font-size:15px;font-weight:500;line-height:1.25}
 .hat p{margin:3px 0 11px;font-size:13px;line-height:1.35}
 .hat button{margin-top:auto;min-height:44px;padding:0 8px;border:1px solid #111111;border-radius:0;background:#111111;color:#FFFFFF;font-size:14px;font-weight:500;-webkit-tap-highlight-color:transparent}
+.hat button:disabled{background:#FFFFFF;border-color:#C3D3DF;color:#555555;cursor:default}
 .hat button[data-in="1"]{background:#DAEFFF;border-color:#45ADFF;color:#111111}
-@media (hover:hover){.hat button:hover{background:#F7C325;border-color:#F7C325;color:#111111}}
+@media (hover:hover){.hat button:enabled:hover{background:#F7C325;border-color:#F7C325;color:#111111}}
 .count{position:absolute;right:0;top:0;min-width:18px;height:18px;box-sizing:border-box;padding:0 4px;background:#45ADFF;color:#111111;font-size:12px;line-height:18px;text-align:center}
 .shop .fine{margin-top:44px;font-size:13px}
 /* The light blue banner along the bottom. It pauses under a pointer or finger, and stays still for people who turn motion off. */
@@ -70,7 +71,7 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 <nav class="menu" aria-label="Main" style="margin: 0 auto 0 -8px" onKeyDown="{{menuKey}}">
 <button type="button" aria-label="Menu" aria-expanded="{{menuOpen}}" onClick="{{menuToggle}}" style="display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 9.75px; width: 42px; height: 44px; margin: 0 0 0 -12px; padding: 0; border: 0; border-radius: 0; background: transparent"><svg aria-hidden="true" viewBox="0 0 30 18" fill="none" stroke="#FFFFFF" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 30px; height: 18px"><path d="M.6 6H25.22L29.4 1.02"></path><path d="M.6 17H25.22L29.4 12.02"></path></svg></button>
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; top: 100%; left: 0; min-width: 220px; padding: 0 0 12px; background: #111111; font-family: Syne, 'Helvetica Neue', Arial, sans-serif; font-size: 16px; font-weight: 500; line-height: 1.1">
-<a href="team-shop" aria-current="page" onClick="{{menuClose}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Team shop</a>
+<a href="team-shop" onClick="{{menuClose}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Team shop</a>
 <a href="hat-designer" onClick="{{menuClose}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Customize</a>
 </div></sc-if>
 </nav>
@@ -86,7 +87,7 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 <div class="pair"><sc-for list="{{t.hats}}" as="h" hint-placeholder-count="2"><div class="hat"><img src="{{h.img}}" alt="{{h.alt}}" width="640" height="589" loading="{{h.load}}">
 <h3>{{h.name}}</h3>
 <p>{{h.note}}</p>
-<button type="button" data-in="{{h.mine}}" aria-label="{{h.say}}" onClick="{{h.add}}">{{h.label}}</button></div></sc-for></div>
+<sc-if value="{{soldOut}}" hint-placeholder-val="{{ true }}"><button type="button" disabled="">Sold out</button></sc-if><sc-if value="{{selling}}" hint-placeholder-val="{{ false }}"><button type="button" data-in="{{h.mine}}" aria-label="{{h.say}}" onClick="{{h.add}}">{{h.label}}</button></sc-if></div></sc-for></div>
 </section></sc-for>
 </div>
 <sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><p>No city by that name yet. Try another, or <a href="hat-designer" style="color: #111111">design your own</a>.</p></sc-if>
@@ -148,6 +149,8 @@ function draw() {
 const readCart = () => { try { return JSON.parse(localStorage.getItem('decent-cart')) || []; } catch (e) { return []; } };
 const saveCart = (items) => { try { localStorage.setItem('decent-cart', JSON.stringify(items)); } catch (e) {} };
 
+// Change to false to turn every Sold out into Add to cart.
+const SOLD_OUT = true;
 // [city, [photo, name, details, crown color, brim color] for each hat]
 const TEAMS = [["Anaheim",[["assets/team/anaheim-black-9f92c2.webp","Black","white letters, orange star and stick","#111111","#111111"],
 ["assets/team/anaheim-8e5110.webp","Orange and black","white letters, black star and stick","#F47A38","#111111"]]],
@@ -237,7 +240,7 @@ class Component extends DCLogic {
       menuOpen: this.state.menu, menuToggle: () => set({ menu: !this.state.menu }), menuClose: () => set({ menu: false }),
       menuKey: (e) => { if (e.key === 'Escape') set({ menu: false }); },
       cartHas: count > 0, cartCount: count, cartLabel: count === 0 ? 'empty' : count === 1 ? '1 hat' : count + ' hats',
-      q: this.state.q, find: (e) => set({ q: e.target.value }), teams, none: !teams.some((t) => t.show === 'block')
+      soldOut: SOLD_OUT, selling: !SOLD_OUT, q: this.state.q, find: (e) => set({ q: e.target.value }), teams, none: !teams.some((t) => t.show === 'block')
     };
   }
 }
