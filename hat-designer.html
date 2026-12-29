@@ -216,7 +216,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 <button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 0 15px 0 11px; border: 1px solid {{p.line}}; border-radius: 0; background: {{p.bg}}; font-size: 21px; font-weight: 400"><span aria-hidden="true" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 1px solid #212121; background: {{p.color}}"></span>{{p.label}}</button>
 </sc-for>
 </div>
-<p class="wide" style="margin: 10px 0 0; font-size: 20px">The star and stick always change color together.</p>
+<p class="wide" style="margin: 10px 0 0; font-size: 20px">The star &amp; stick always change color together.</p>
 </div>
 
 <div>
@@ -334,15 +334,15 @@ class Component extends DCLogic {
     const paint = (k, h) => k === 'two' ? split(h) : h[1];
     const hatTile = (k, label) => ({ label: label, color: paint(k, LISTS[k][s[k]]), ...look(part === k), ribs: k === 'cord' ? 0.75 : 0, fA: k === 'two' ? DIM : LIT, fB: k === 'two' ? DIM : LIT, fC: LIT, fD: LIT, pick: () => set({ part: k, type: k }) });
     const hatParts = [hatTile('cotton', 'One color'), hatTile('two', 'Two tone'), hatTile('cord', 'Corduroy')];
-    const logoParts = [['word', '“decent HOCKEY”'], ['mark', 'Star and stick']];
+    const logoParts = [['word', 'Lettering'], ['mark', 'Star & stick']];
     const HINTS = { cotton: 'One color all over, in smooth brushed cotton. ' + (hat[3] === 'flat' ? 'This color has a flat brim, as shown.' : 'This color has a curved brim, shown flat here.'), two: 'The brim and top button are a second color, in brushed cotton. The brim is curved, shown flat here.', cord: 'One color all over, in ribbed corduroy.' };
     const swatches = isHat ? LISTS[part].map((h, i) => ({ name: part === 'two' ? cap1(h[0]) + ' with ' + h[1] + ' brim' : cap1(h[0]), short: part !== 'two' ? cap1(h[0]) : h[0] === 'cream' ? cap1(h[1]) : cap1(h[0]) + ' / ' + h[1], hex: paint(part, h), on: s[part] === i, tick: s[part] === i ? 1 : 0, ink: inkOn(part === 'two' ? h[2] : h[1]), pick: () => set({ type: part, [part]: i }) }))
       : COLORS.map((c) => ({ name: cap1(c[0]), short: cap1(c[0]), hex: c[1], on: s[part] === c[0], tick: s[part] === c[0] ? 1 : 0, ink: inkOn(c[1]), pick: () => set({ [part]: c[0] }) }));
     const partLabel = isHat ? { cotton: 'One color', two: 'Two tone', cord: 'Corduroy' }[part] : logoParts.find((p) => p[0] === part)[1];
     const summary = (isTwo ? 'Two tone brushed cotton cap, ' + hat[0] + ' with a curved ' + hat[1] + ' brim and ' + hat[1] + ' button' : cap1(hat[0]) + (type === 'cord' ? ' corduroy cap' : ' brushed cotton cap with a ' + (hat[3] === 'flat' ? 'flat' : 'curved') + ' brim')) + '. Raised embroidered Decent Hockey logo on the front in ' + nameOf(s.word) + ', with the star and stick in ' + nameOf(s.mark) + '.';
     const lost = [];
-    if (near(hexOf(s.word), top)) lost.push('“decent HOCKEY”');
-    if (near(hexOf(s.mark), top)) lost.push('the star and stick');
+    if (near(hexOf(s.word), top)) lost.push('the lettering');
+    if (near(hexOf(s.mark), top)) lost.push('the star & stick');
     const pickHat = () => set({ part: s.type });
     return {
       summary, qty: s.qty,
