@@ -11,13 +11,13 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap">
 <style>
-body{margin:0;background:#212121}
+body{margin:0;background:#111111}
 a{color:#FFFFFF}a:hover{color:#F7C325}
 button,input{font-family:inherit;color:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4FC4;outline-offset:3px}
 .bar button:focus-visible,header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
-.menu a:hover,.menu a:focus-visible,.menu a:active{background:#F7C325!important;color:#212121!important;outline:0}
+.menu a:hover,.menu a:focus-visible,.menu a:active{background:#F7C325!important;color:#111111!important;outline:0}
 .s-hat{-webkit-mask:url(assets/hat-efb8c474.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-efb8c474.webp) 0 0/100% 100% no-repeat}
 .s-front{-webkit-mask:url(assets/hat-ce337fe1.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-ce337fe1.webp) 0 0/100% 100% no-repeat}
 .s-brim{-webkit-mask:url(assets/hat-5dfbf44e.webp) 0 0/100% 100% no-repeat;mask:url(assets/hat-5dfbf44e.webp) 0 0/100% 100% no-repeat}
@@ -92,12 +92,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 <body>
 <div id="app"></div>
 <template id="page">
-<div style="min-height: 100vh; display: flex; flex-direction: column; background: #FBFDFE; color: #212121; font-family: 'Instrument Serif', Georgia, serif; font-size: 22.5px">
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #FBFDFE; color: #111111; font-family: 'Instrument Serif', Georgia, serif; font-size: 22.5px">
 
-<header class="top" style="position: relative; z-index: 10; background: #212121; color: #FFFFFF; border-bottom: 16px solid #77AAD9; padding: 26px 26.75px 26px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; font-size: 27.5px; line-height: 1.1">
+<header class="top" style="position: relative; z-index: 10; background: #111111; color: #FFFFFF; border-bottom: 16px solid #77AAD9; padding: 26px 26.75px 26px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; font-size: 27.5px; line-height: 1.1">
 <nav class="menu" aria-label="Main" onKeyDown="{{menuKey}}">
 <button type="button" aria-label="Menu" aria-expanded="{{menuOpen}}" onClick="{{menuToggle}}" style="display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 9.75px; width: 42px; height: 44px; margin: 0 0 0 -12px; padding: 0; border: 0; border-radius: 0; background: transparent"><span style="display: block; width: 30px; height: 1.25px; background: #FFFFFF"></span><span style="display: block; width: 30px; height: 1.25px; background: #FFFFFF"></span></button>
-<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; top: 100%; left: 0; min-width: 220px; padding: 0 0 12px; background: #212121; font-family: 'Instrument Serif', Georgia, serif; font-size: 27px; font-weight: 400; line-height: 1.1">
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; top: 100%; left: 0; min-width: 220px; padding: 0 0 12px; background: #111111; font-family: 'Instrument Serif', Georgia, serif; font-size: 27px; font-weight: 400; line-height: 1.1">
 <a href="#team-shop" onClick="{{menuClose}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Team shop</a>
 <a href="hat-designer" aria-current="page" onClick="{{menuStay}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Customize</a>
 <a href="gallery" onClick="{{menuClose}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Gallery</a>
@@ -187,7 +187,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 <div role="group" aria-label="View" style="display: flex; gap: 8px">
 <sc-for list="{{views}}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="min-height: 48px; padding: 0 18px; border: 1px solid {{o.line}}; border-radius: 0; background: {{o.bg}}; font-size: 21px; font-weight: 400">{{o.label}}</button></sc-for>
 </div>
-<button type="button" onClick="{{shuffle}}" style="min-height: 48px; padding: 0 22px; border: 1px solid #212121; border-radius: 0; background: #FBFDFE; font-size: 21px; font-weight: 400">Shuffle<span class="wide">&nbsp;colors</span></button>
+<button type="button" onClick="{{shuffle}}" style="min-height: 48px; padding: 0 22px; border: 1px solid #111111; border-radius: 0; background: #FBFDFE; font-size: 21px; font-weight: 400">Shuffle<span class="wide">&nbsp;colors</span></button>
 <button type="button" onClick="{{reset}}" style="min-height: 48px; padding: 0 22px; border: 1px solid #E8E8E8; border-radius: 0; background: #E8E8E8; font-size: 21px; font-weight: 400; text-decoration: underline; text-underline-offset: 4px">Start over</button>
 </div>
 </section>
@@ -198,12 +198,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 <h2 style="margin: 0 0 12px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 31px; letter-spacing: -0.01em; line-height: 1.05">Hat</h2>
 <div class="types" role="group" aria-label="Hat type" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(86px, 1fr)); gap: 8px">
 <sc-for list="{{hatParts}}" as="p" hint-placeholder-count="3">
-<button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; padding: 26px 2px 10px; border: 1px solid {{p.line}}; border-radius: 0; background: {{p.bg}}; font-size: 20px; font-weight: 400; line-height: 1.2"><svg aria-hidden="true" viewBox="-20 -70 1560 1160" style="display: block; width: 96px; height: auto"><g stroke="#212121" stroke-width="34" stroke-linejoin="round">
+<button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; padding: 26px 2px 10px; border: 1px solid {{p.line}}; border-radius: 0; background: {{p.bg}}; font-size: 20px; font-weight: 400; line-height: 1.2"><svg aria-hidden="true" viewBox="-20 -70 1560 1160" style="display: block; width: 96px; height: auto"><g stroke="#111111" stroke-width="34" stroke-linejoin="round">
 <path fill="{{p.fB}}" d="M1486 369L1458 307L1402 233L1326 164L1226 105L1170 83L1050 50L894 30L786 43L601 92L525 126L430 190L386 244L344 331L332 418L332 490L346 617L344 644L1116 964L1257 866L1339 847L1426 805L1463 787L1500 722L1507 471L1496 402Z"></path>
 <path fill="{{p.fA}}" d="M940 55L898 30L852 47L751 59L673 78L551 122L495 148L431 190L406 217L359 291L340 351L331 450L346 633L340 657L325 675L351 739L373 768L396 789L457 819L521 838L710 870L808 877L913 878L1147 860L1133 680L1131 453L1108 294L1076 223L1043 170L953 76Z"></path>
 <path fill="{{p.fC}}" d="M13 843L13 863L35 900L59 919L111 948L200 982L312 1013L442 1039L570 1056L684 1063L749 1062L856 1051L944 1032L1005 1013L1116 964L1264 863L1259 848L1135 864L983 876L827 879L699 870L580 852L477 827L400 793L372 768L348 736L324 676L157 737L90 767L40 800L22 821Z"></path>
 <ellipse fill="{{p.fD}}" cx="897" cy="20" rx="115" ry="62"></ellipse>
-</g><path d="M470 210V780M600 160V820M730 120V850M860 100V850M990 190V845M1200 220V835M1310 270V810M1410 370V775" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round" style="opacity: {{p.ribs}}"></path></svg>{{p.label}}<span aria-hidden="true" style="position: absolute; top: 6px; right: 6px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 1px solid #212121; background: {{p.color}}"></span></button>
+</g><path d="M470 210V780M600 160V820M730 120V850M860 100V850M990 190V845M1200 220V835M1310 270V810M1410 370V775" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round" style="opacity: {{p.ribs}}"></path></svg>{{p.label}}<span aria-hidden="true" style="position: absolute; top: 6px; right: 6px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 1px solid #111111; background: {{p.color}}"></span></button>
 </sc-for>
 </div>
 <p class="hint" style="margin: 10px 0 0; font-size: 20px; line-height: 1.4"><span aria-live="polite" style="font-weight: 400">{{partHint}}</span></p>
@@ -213,7 +213,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 <h2 style="margin: 0 0 12px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 31px; letter-spacing: -0.01em; line-height: 1.05">Logo</h2>
 <div class="logos" role="group" aria-label="Logo part to color" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{logoParts}}" as="p" hint-placeholder-count="2">
-<button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 0 15px 0 11px; border: 1px solid {{p.line}}; border-radius: 0; background: {{p.bg}}; font-size: 21px; font-weight: 400"><span aria-hidden="true" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 1px solid #212121; background: {{p.color}}"></span>{{p.label}}</button>
+<button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 0 15px 0 11px; border: 1px solid {{p.line}}; border-radius: 0; background: {{p.bg}}; font-size: 21px; font-weight: 400"><span aria-hidden="true" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 1px solid #111111; background: {{p.color}}"></span>{{p.label}}</button>
 </sc-for>
 </div>
 <p class="wide" style="margin: 10px 0 0; font-size: 20px">The star &amp; stick always change color together.</p>
@@ -223,16 +223,16 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 <h2 class="now" aria-live="polite" style="margin: 0 0 2px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 31px; letter-spacing: -0.01em; line-height: 1.05">{{colorLine}}</h2>
 <div class="sw" role="group" aria-label="{{swatchLabel}}" style="display: grid; grid-template-columns: repeat(6, minmax(44px, 1fr)); gap: 8px; margin-top: 14px">
 <sc-for list="{{swatches}}" as="w" hint-placeholder-count="18">
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><button type="button" aria-label="{{w.name}}" title="{{w.name}}" aria-pressed="{{w.on}}" onClick="{{w.pick}}" style="width: 100%; height: 50px; padding: 0; border: 1px solid #212121; border-radius: 0; background: {{w.hex}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" viewBox="0 0 24 24" style="width: 26px; height: 26px; opacity: {{w.tick}}"><path d="M4 13L10 19L20 6" fill="none" stroke="{{w.ink}}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><span aria-hidden="true" style="font-size: 17.5px; line-height: 1.15; text-align: center">{{w.short}}</span></div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><button type="button" aria-label="{{w.name}}" title="{{w.name}}" aria-pressed="{{w.on}}" onClick="{{w.pick}}" style="width: 100%; height: 50px; padding: 0; border: 1px solid #111111; border-radius: 0; background: {{w.hex}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" viewBox="0 0 24 24" style="width: 26px; height: 26px; opacity: {{w.tick}}"><path d="M4 13L10 19L20 6" fill="none" stroke="{{w.ink}}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><span aria-hidden="true" style="font-size: 17.5px; line-height: 1.15; text-align: center">{{w.short}}</span></div>
 </sc-for>
 </div>
-<sc-if value="{{showPicker}}" hint-placeholder-val="{{ false }}"><label class="any" style="display: flex; align-items: center; gap: 12px; margin-top: 12px; min-height: 46px; font-weight: 400; cursor: pointer"><input type="color" value="{{pickerValue}}" onChange="{{setCustom}}" style="width: 72px; height: 46px; box-sizing: border-box; padding: 4px; border: 1px solid #212121; border-radius: 0; background: #FFFFFF; cursor: pointer">Or pick any color</label></sc-if>
+<sc-if value="{{showPicker}}" hint-placeholder-val="{{ false }}"><label class="any" style="display: flex; align-items: center; gap: 12px; margin-top: 12px; min-height: 46px; font-weight: 400; cursor: pointer"><input type="color" value="{{pickerValue}}" onChange="{{setCustom}}" style="width: 72px; height: 46px; box-sizing: border-box; padding: 4px; border: 1px solid #111111; border-radius: 0; background: #FFFFFF; cursor: pointer">Or pick any color</label></sc-if>
 <sc-if value="{{clash}}" hint-placeholder-val="{{ false }}"><p class="clash" role="status" style="margin: 14px 0 0; padding: 12px 14px; border-radius: 0; background: #FDE9B0; font-weight: 400">{{clashText}}</p></sc-if>
 </div>
 </section>
 </main>
 
-<div class="bar" style="background: #212121; color: #FFFFFF; border-top: 20px solid #F7C325; padding: 28px clamp(20px, 5vw, 72px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px">
+<div class="bar" style="background: #111111; color: #FFFFFF; border-top: 20px solid #F7C325; padding: 28px clamp(20px, 5vw, 72px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px">
 <p style="margin: 0; flex: 1 1 320px; max-width: 620px; font-size: 23.5px; line-height: 1.45">{{summary}}</p>
 <p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 31px; line-height: 1.05">Ordering opens soon</p>
 </div>
@@ -288,17 +288,17 @@ function draw() {
   patch(document.getElementById('app'), next);
 }
 
-const COLORS = [['navy','#14275A'],['royal','#1F4FC4'],['sky','#7DB7E8'],['teal','#0F7C80'],['forest','#14603D'],['olive','#7A683F'],['black','#1B1C20'],['charcoal','#4A4E55'],['gray','#A3ABB5'],['white','#FFFFFF'],['cream','#EFE3C6'],['tan','#C4A376'],['red','#C51D2C'],['maroon','#6E1526'],['orange','#F26A1B'],['gold','#F7C325'],['purple','#54308F'],['pink','#F08DB2']];
+const COLORS = [['navy','#14275A'],['royal','#1F4FC4'],['sky','#7DB7E8'],['teal','#0F7C80'],['forest','#14603D'],['olive','#7A683F'],['black','#111111'],['charcoal','#4A4E55'],['gray','#A3ABB5'],['white','#FFFFFF'],['cream','#EFE3C6'],['tan','#C4A376'],['red','#C51D2C'],['maroon','#6E1526'],['orange','#F26A1B'],['gold','#F7C325'],['purple','#54308F'],['pink','#F08DB2']];
 const HEX = Object.fromEntries(COLORS.concat([['light blue', '#77AAD9']]));
 // Real Weld Mfg hats only, colors measured from their product photos.
 // COTTON and CORD: [name, photo color, dye]. TWO: [crown, brim and button, photo crown, photo brim, dye crown, dye brim].
 // The dye is the photo color adjusted for this cap photo's own shading.
 // COTTON is every color of Weld's Brushed Cotton Workhorse Hat (8) and Field Trip Snapback (14), 16 in all.
 // 'flat' marks the eight sold only as the Field Trip, which has a flat brim; the rest are the curved-brim Workhorse.
-const COTTON = [['black','#211F22','#0F0C10'],['navy','#262636','#151528'],['slate blue','#6F7A9A','#6F7CA3'],['heavy seas','#4A6E77','#416D78','flat'],['hunter','#45573D','#3B5232'],['cactus','#725E37','#725A2A'],['dune','#C18F72','#C79076'],['canyon','#C08E44','#D2953A','flat'],['sun','#EDB514','#FFC500','flat'],['java','#5E3923','#5A2C11','flat'],['rust','#913623','#982811'],['pompeii','#A31E16','#AE0B01','flat'],['jam','#8E272B','#95161B','flat'],['moonstone','#A89BD9','#B5A5F1','flat'],['wolf','#898A84','#8E9088','flat'],['eggshell','#EDE6D6','#F8F1E1']];
-const CORD = [['black','#0F0E13'],['navy','#253362'],['slate blue','#507493'],['surf','#0E373E'],['cactus','#6D7062'],['camel','#C27640'],['sun','#E39C29'],['eggshell','#E9C69C']].map((c) => [c[0], c[1], c[1]]);
+const COTTON = [['black','#111111','#070707'],['navy','#262636','#151528'],['slate blue','#6F7A9A','#6F7CA3'],['heavy seas','#4A6E77','#416D78','flat'],['hunter','#45573D','#3B5232'],['cactus','#725E37','#725A2A'],['dune','#C18F72','#C79076'],['canyon','#C08E44','#D2953A','flat'],['sun','#EDB514','#FFC500','flat'],['java','#5E3923','#5A2C11','flat'],['rust','#913623','#982811'],['pompeii','#A31E16','#AE0B01','flat'],['jam','#8E272B','#95161B','flat'],['moonstone','#A89BD9','#B5A5F1','flat'],['wolf','#898A84','#8E9088','flat'],['eggshell','#EDE6D6','#F8F1E1']];
+const CORD = [['black','#111111','#0A0A0A'],['navy','#253362'],['slate blue','#507493'],['surf','#0E373E'],['cactus','#6D7062'],['camel','#C27640'],['sun','#E39C29'],['eggshell','#E9C69C']].map((c) => [c[0], c[1], c[2] || c[1]]);
 const CREAM = '#F6EAD7', CREAM_DYE = '#FBF0DC';
-const TWO = [['java','#4E3324','#442412'],['black','#221F21','#100D0F'],['navy','#232025','#110E14'],['slate blue','#606A8C','#59648C'],['hunter','#37462D','#293A1D'],['cactus','#68542C','#624B1C'],['canyon','#BA8D43','#C28D37'],['sun','#E7B323','#F7BA11'],['rust','#893C1E','#892F0B'],['pompeii','#A72F20','#AC1F0E'],['jam','#862C2B','#851C1B'],['moonstone','#AEA1D3','#B4A5DF']].map((b) => ['cream', b[0], CREAM, b[1], CREAM_DYE, b[2]]).concat([['cactus','dune','#7D683A','#A96C4F','#80662D','#AE6745'],['dune','black','#B77C5A','#241E22','#C77F55','#120B10'],['hunter','navy','#3A4D35','#27242F','#2D4527','#16121F']]);
+const TWO = [['java','#4E3324','#442412'],['black','#111111','#070707'],['navy','#232025','#110E14'],['slate blue','#606A8C','#59648C'],['hunter','#37462D','#293A1D'],['cactus','#68542C','#624B1C'],['canyon','#BA8D43','#C28D37'],['sun','#E7B323','#F7BA11'],['rust','#893C1E','#892F0B'],['pompeii','#A72F20','#AC1F0E'],['jam','#862C2B','#851C1B'],['moonstone','#AEA1D3','#B4A5DF']].map((b) => ['cream', b[0], CREAM, b[1], CREAM_DYE, b[2]]).concat([['cactus','dune','#7D683A','#A96C4F','#80662D','#AE6745'],['dune','black','#B77C5A','#111111','#C77F55','#070707'],['hunter','navy','#3A4D35','#27242F','#2D4527','#16121F']]);
 const LISTS = { cotton: COTTON, two: TWO, cord: CORD };
 const START = { view: 'front', part: 'cotton', type: 'cotton', cotton: 0, two: 0, cord: 0, word: 'auto', mark: 'auto', qty: 1 };
 const hexOf = (c) => HEX[c] || c;
@@ -306,7 +306,7 @@ const nameOf = (c) => HEX[c] ? c : 'custom ' + c;
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const near = (x, y) => { const p = rgb(x), q = rgb(y); return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < 75; };
 const lum = (h) => { const p = rgb(h); return 0.3 * p[0] + 0.59 * p[1] + 0.11 * p[2]; };
-const inkOn = (h) => lum(h) < 130 ? '#FFFFFF' : '#212121';
+const inkOn = (h) => lum(h) < 130 ? '#FFFFFF' : '#111111';
 const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 class Component extends DCLogic {

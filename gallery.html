@@ -12,14 +12,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap">
 <style>
 body{margin:0;background:#E8E8E8}
-a{color:#212121}a:hover{color:#212121}
+a{color:#111111}a:hover{color:#111111}
 header a:hover{color:#F7C325!important}
 button{font-family:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid #1F4FC4;outline-offset:3px}
 header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
-.menu a:hover,.menu a:focus-visible,.menu a:active{background:#F7C325!important;color:#212121!important;outline:0}
+.menu a:hover,.menu a:focus-visible,.menu a:active{background:#F7C325!important;color:#111111!important;outline:0}
 .go{transition:background-color .15s ease,color .15s ease}
-.go:hover,.go:active{background:#F7C325!important;color:#212121!important}
+.go:hover,.go:active{background:#F7C325!important;color:#111111!important}
 @media (max-width:909px),(max-height:500px){
 .top{height:75px;box-sizing:border-box;padding:0 18.75px 0 20px!important;border-bottom-width:5px!important;flex-wrap:nowrap!important}
 .mark{margin-left:-12px!important}
@@ -34,11 +34,11 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 <body>
 <div id="app"></div>
 <template id="page">
-<div style="min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #E8E8E8; color: #212121; font-family: 'Instrument Serif', Georgia, serif; font-size: 22.5px">
-<header class="top" style="position: relative; z-index: 10; background: #212121; color: #FFFFFF; border-bottom: 16px solid #77AAD9; padding: 26px 26.75px 26px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; font-size: 27.5px; line-height: 1.1">
+<div style="min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #E8E8E8; color: #111111; font-family: 'Instrument Serif', Georgia, serif; font-size: 22.5px">
+<header class="top" style="position: relative; z-index: 10; background: #111111; color: #FFFFFF; border-bottom: 16px solid #77AAD9; padding: 26px 26.75px 26px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; font-size: 27.5px; line-height: 1.1">
 <nav class="menu" aria-label="Main" onKeyDown="{{menuKey}}">
 <button type="button" aria-label="Menu" aria-expanded="{{menuOpen}}" onClick="{{menuToggle}}" style="display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 9.75px; width: 42px; height: 44px; margin: 0 0 0 -12px; padding: 0; border: 0; border-radius: 0; background: transparent"><span style="display: block; width: 30px; height: 1.25px; background: #FFFFFF"></span><span style="display: block; width: 30px; height: 1.25px; background: #FFFFFF"></span></button>
-<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; top: 100%; left: 0; min-width: 220px; padding: 0 0 12px; background: #212121; font-family: 'Instrument Serif', Georgia, serif; font-size: 27px; font-weight: 400; line-height: 1.1">
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; top: 100%; left: 0; min-width: 220px; padding: 0 0 12px; background: #111111; font-family: 'Instrument Serif', Georgia, serif; font-size: 27px; font-weight: 400; line-height: 1.1">
 <a href="#team-shop" onClick="{{menuClose}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Team shop</a>
 <a href="hat-designer" onClick="{{menuClose}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Customize</a>
 <a href="gallery" aria-current="page" onClick="{{menuClose}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Gallery</a>
