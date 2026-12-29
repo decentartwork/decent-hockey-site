@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <meta name="theme-color" content="#111111">
 <title>Team shop | Decent Hockey</title>
-<meta name="description" content="Two Decent Hockey hats for every big hockey city, in that city’s colors.">
+<meta name="description" content="The Decent Hockey team shop is under construction.">
 <meta property="og:title" content="Team shop | Decent Hockey">
-<meta property="og:description" content="Two Decent Hockey hats for every big hockey city, in that city’s colors.">
+<meta property="og:description" content="The Decent Hockey team shop is under construction.">
 <meta property="og:image" content="https://decenthockey.com/share.jpg">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Syne:wght@500&amp;display=swap">
@@ -28,26 +29,6 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .mark svg{height:30.6px!important}
 .menu a{padding-left:20px!important}
 }
-.shop{width:100%;max-width:1240px;margin:0 auto;box-sizing:border-box;padding:30px 14px 40px}
-.shop h1{margin:0;text-align:center;font:400 clamp(44px,12vw,76px)/1 'Instrument Serif',Georgia,serif;letter-spacing:-.01em}
-.shop>p{margin:12px auto 0;max-width:34em;text-align:center;font-size:16px;line-height:1.4}
-.find{display:block;max-width:420px;margin:22px auto 0}
-.find input{width:100%;height:48px;box-sizing:border-box;padding:0 14px;border:1px solid #111111;border-radius:0;background:#FFFFFF;color:#111111;font:500 16px Syne,'Helvetica Neue',Arial,sans-serif;-webkit-appearance:none;appearance:none}
-.find input::placeholder{color:#555555}
-.find input:focus-visible{outline:3px solid #45ADFF;outline-offset:0}
-.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:36px 24px;margin-top:32px}
-.team h2{margin:0 0 9px;font:400 31px/1.05 'Instrument Serif',Georgia,serif;letter-spacing:-.01em}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-.hat{display:flex;flex-direction:column}
-.hat img{display:block;width:100%;height:auto;background:#E8E8E8}
-.hat h3{margin:10px 0 0;font-size:15px;font-weight:500;line-height:1.25}
-.hat p{margin:3px 0 11px;font-size:13px;line-height:1.35}
-.hat button{margin-top:auto;min-height:44px;padding:0 8px;border:1px solid #111111;border-radius:0;background:#111111;color:#FFFFFF;font-size:14px;font-weight:500;-webkit-tap-highlight-color:transparent}
-.hat button:disabled{background:#FFFFFF;border-color:#C3D3DF;color:#555555;cursor:default}
-.hat button[data-in="1"]{background:#DAEFFF;border-color:#45ADFF;color:#111111}
-@media (hover:hover){.hat button:enabled:hover{background:#F7C325;border-color:#F7C325;color:#111111}}
-.count{position:absolute;right:0;top:0;min-width:18px;height:18px;box-sizing:border-box;padding:0 4px;background:#45ADFF;color:#111111;font-size:12px;line-height:18px;text-align:center}
-.shop .fine{margin-top:44px;font-size:13px}
 /* The light blue banner along the bottom. It pauses under a pointer or finger, and stays still for people who turn motion off. */
 .ticker{--h:32px;flex:none;position:sticky;bottom:0;z-index:5;box-sizing:content-box;height:var(--h);padding-bottom:env(safe-area-inset-bottom);overflow:hidden;background:#45ADFF;color:#111111;font-size:13px;line-height:var(--h);white-space:nowrap}
 .ticker div{display:flex;width:max-content;animation:ticker 36s linear infinite}
@@ -65,33 +46,21 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 <body>
 <div id="app"></div>
 <template id="page">
-<div style="min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #FFFFFF; color: #111111; font-family: Syne, 'Helvetica Neue', Arial, sans-serif; font-weight: 500; font-size: 16px">
+<div style="min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #E8E8E8; color: #111111; font-family: Syne, 'Helvetica Neue', Arial, sans-serif; font-weight: 500; font-size: 16px">
 <header class="top" style="position: relative; z-index: 10; background: #111111; color: #FFFFFF; border-bottom: 16px solid #45ADFF; padding: 26px 26.75px 26px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; font-size: 20px; line-height: 1.1">
 <a class="mark" href="./" aria-label="Decent Hockey home page" style="display: block; margin: -5px 0; color: #FFFFFF"><svg aria-hidden="true" viewBox="0 48 245 319" style="display: block; height: 39.1px; width: auto"><path fill-rule="evenodd" fill="currentColor" d="M202.1 317.4C196.0 328.8 183.2 344.4 173.4 352.5C160.2 363.5 143.2 368.7 129.8 365.9C118.6 363.5 106.9 351.6 103.7 339.4C103.4 338.1 102.9 336.4 102.6 335.5C101.7 332.8 101.1 327.6 101.0 321.2C101.0 318.0 100.9 315.1 100.8 314.8C100.3 313.2 98.5 314.8 96.5 318.8C95.8 320.2 94.7 322.1 94.2 323.1C93.6 324.0 92.2 326.4 91.0 328.4C81.8 343.9 68.4 357.8 58.2 362.3C53.7 364.4 49.9 365.7 47.7 365.9C46.4 366.1 44.2 366.3 42.7 366.5C37.5 367.1 30.1 365.9 24.6 363.5C3.7 354.5 -4.7 323.9 2.7 283.4C6.5 262.6 14.8 241.0 26.6 221.2C27.5 219.6 28.8 217.4 29.4 216.3C32.7 210.6 40.0 201.4 46.5 194.8C64.6 176.2 85.8 167.0 106.6 168.8C120.7 170.0 130.6 176.7 135.2 188.2C137.0 192.8 138.4 192.7 139.9 187.9C140.4 186.5 143.2 178.0 146.3 169.1C155.6 141.7 156.3 139.7 157.5 135.5C158.2 133.2 160.0 127.9 161.5 123.5C162.9 119.2 164.8 113.6 165.7 111.2C166.5 108.7 168.9 101.8 170.9 95.8C175.6 82.1 175.5 83.0 173.3 79.7C171.3 76.6 171.5 75.8 175.7 71.8C178.3 69.2 178.7 69.1 182.2 70.2C193.2 73.8 213.8 72.2 234.7 66.1C241.4 64.2 242.2 64.5 243.1 69.3C243.6 72.0 243.1 72.8 240.5 74.0C231.8 78.0 224.8 87.4 219.6 102.0C213.8 118.3 208.4 134.0 207.3 137.5C206.8 139.2 205.7 142.5 204.9 144.7C202.4 151.8 201.9 153.1 199.5 160.2C195.8 170.8 193.0 178.6 190.5 185.6C189.3 189.2 187.2 195.1 185.9 198.8C184.6 202.6 183.0 207.2 182.3 209.2C181.5 211.3 180.4 214.7 179.7 216.8C178.6 220.3 174.6 231.4 171.8 238.8C170.9 241.4 167.5 251.8 166.0 256.7C158.8 280.1 157.3 297.9 161.6 306.8C163.8 311.1 168.6 314.2 173.3 314.2C175.8 314.2 182.8 312.1 184.7 310.8C192.0 305.9 195.4 302.4 201.4 293.4C205.8 300.5 206.0 309.8 202.1 317.4ZM73.0 312.7C78.8 311.5 88.8 303.8 92.2 298.0C92.7 297.1 94.0 295.1 95.1 293.6C101.2 285.1 105.2 278.0 111.8 264.8C116.5 255.1 121.9 242.3 124.3 235.0C125.3 231.7 127.0 226.7 127.9 224.0C131.8 212.5 132.0 211.6 131.0 207.0C128.9 197.6 121.2 190.9 112.5 190.8C100.2 190.8 87.3 201.4 76.7 220.2C73.0 226.7 70.0 232.2 70.0 232.5C70.0 232.6 69.0 234.8 67.9 237.3C66.8 239.8 65.7 242.2 65.6 242.6C65.5 242.9 64.9 244.5 64.4 246.1C61.4 254.0 59.6 259.9 57.9 267.4C56.8 272.1 56.7 273.0 55.8 280.1C54.9 287.4 55.3 297.3 56.8 302.3C59.2 310.4 65.2 314.3 73.0 312.7Z"></path><path fill="#45ADFF" d="M65.4 145.7C64.9 145.2 65.4 143.1 67.2 138.6C67.5 137.8 67.9 136.2 68.2 135.1C68.4 134.1 68.8 132.8 69.0 132.4C69.5 131.4 70.9 127.8 71.9 124.8C72.3 123.6 73.1 121.5 73.7 120.0C74.3 118.5 74.8 117.1 74.8 116.9C74.8 116.8 75.3 115.1 76.0 113.2C77.9 108.1 77.7 107.3 73.9 105.3C72.9 104.8 69.9 103.2 67.2 101.7C64.5 100.3 61.9 98.9 61.4 98.7C60.9 98.5 59.2 97.5 57.5 96.5C55.8 95.6 52.5 93.8 50.2 92.6C44.9 89.9 43.7 89.1 43.7 88.4C43.7 87.1 43.9 87.1 64.5 87.2C70.9 87.2 77.4 87.2 83.8 87.3C84.1 87.0 84.3 86.7 84.6 86.4C85.2 85.7 85.4 85.1 85.4 84.5C85.4 84.0 85.9 80.9 86.4 77.7C87.0 74.5 87.8 69.3 88.3 66.2C88.7 63.1 89.2 59.9 89.4 59.0C89.5 58.2 89.7 56.7 89.8 55.7C90.6 47.4 92.6 48.5 94.6 58.3C95.0 60.3 95.7 63.1 96.2 64.6C96.6 66.0 97.2 68.2 97.4 69.5C97.6 70.8 98.1 72.6 98.4 73.5C98.7 74.4 99.2 76.3 99.5 77.7C100.4 81.9 101.6 85.4 102.3 86.2C103.1 87.1 105.4 87.1 112.2 86.2C115.0 85.8 119.8 85.2 122.8 84.9C125.8 84.5 128.4 84.2 128.5 84.2C128.7 84.1 130.1 83.9 131.7 83.8C133.2 83.6 136.0 83.3 137.9 83.0C140.7 82.6 141.4 82.6 142.2 82.9C144.2 83.7 143.1 84.8 136.7 88.5C135.3 89.4 132.8 90.9 131.1 92.0C129.4 93.1 126.9 94.7 125.6 95.6C119.3 99.6 113.5 103.5 113.3 104.0C112.7 105.0 113.0 106.3 114.2 109.2C114.9 110.7 116.7 114.9 118.2 118.5C119.7 122.0 122.0 127.4 123.3 130.5C124.6 133.6 126.1 137.4 126.7 138.9C128.9 145.3 125.9 144.3 117.6 135.9C116.4 134.6 114.4 132.8 113.1 131.9C111.9 130.9 109.5 129.0 107.9 127.7C106.3 126.4 104.3 124.7 103.4 124.1C102.6 123.4 100.8 122.0 99.6 121.0C97.1 119.0 95.9 118.6 94.7 119.2C94.0 119.6 89.4 123.7 83.6 129.3C81.8 131.1 79.8 132.9 79.3 133.4C78.8 133.8 77.7 135.0 76.9 136.0C73.1 140.8 66.2 146.5 65.4 145.7Z"></path></svg></a>
 <nav class="menu" aria-label="Main" style="margin: 0 auto 0 -8px" onKeyDown="{{menuKey}}">
 <button type="button" aria-label="Menu" aria-expanded="{{menuOpen}}" onClick="{{menuToggle}}" style="display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 9.75px; width: 42px; height: 44px; margin: 0 0 0 -12px; padding: 0; border: 0; border-radius: 0; background: transparent"><svg aria-hidden="true" viewBox="0 0 30 18" fill="none" stroke="#FFFFFF" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 30px; height: 18px"><path d="M.6 6H25.22L29.4 1.02"></path><path d="M.6 17H25.22L29.4 12.02"></path></svg></button>
 <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; top: 100%; left: 0; min-width: 220px; padding: 0 0 12px; background: #111111; font-family: Syne, 'Helvetica Neue', Arial, sans-serif; font-size: 16px; font-weight: 500; line-height: 1.1">
-<a href="team-shop" onClick="{{menuClose}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Team shop</a>
 <a href="hat-designer" onClick="{{menuClose}}" style="display: flex; align-items: center; justify-content: flex-start; min-height: 48px; padding: 0 28px; color: #FFFFFF; text-decoration: none">Customize</a>
 </div></sc-if>
 </nav>
-<div style="display: flex; align-items: center; gap: 10.25px"><a class="goal" href="cart" aria-label="Cart, {{cartLabel}}" style="position: relative; display: block; margin: -8px; padding: 8px; color: #FFFFFF"><svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 28px; height: 28px"><path stroke-width="0.6" d="M6 5.5V20.5M9.9 5.5V20.5M13.75 5.5V20.5M17.6 5.5V20.5M21.5 5.5V20.5M1.5 9.25H26M1.5 13H26M1.5 16.75H26"></path><path d="M1.5 23.5L6 20.5H21.5L26 23.5"></path><path stroke-width="1.3" d="M1.5 23.5V8.5A3 3 0 0 1 4.5 5.5H23A3 3 0 0 1 26 8.5V23.5"></path></svg><sc-if value="{{cartHas}}" hint-placeholder-val="{{ false }}"><span class="count" aria-hidden="true">{{cartCount}}</span></sc-if></a></div>
+<div style="display: flex; align-items: center; gap: 10.25px"><a class="goal" href="cart" aria-label="Cart" style="position: relative; display: block; margin: -8px; padding: 8px; color: #FFFFFF"><svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="display: block; width: 28px; height: 28px"><path stroke-width="0.6" d="M6 5.5V20.5M9.9 5.5V20.5M13.75 5.5V20.5M17.6 5.5V20.5M21.5 5.5V20.5M1.5 9.25H26M1.5 13H26M1.5 16.75H26"></path><path d="M1.5 23.5L6 20.5H21.5L26 23.5"></path><path stroke-width="1.3" d="M1.5 23.5V8.5A3 3 0 0 1 4.5 5.5H23A3 3 0 0 1 26 8.5V23.5"></path></svg></a></div>
 </header>
-<main class="shop" style="flex: 1 0 auto">
-<h1>Team shop</h1>
-<p>Two hats for every city. One black, one in the colors you grew up with.</p>
-<label class="find"><input type="search" id="find" aria-label="Find your city" placeholder="Find your city" autocomplete="off" value="{{q}}" onChange="{{find}}"></label>
-<div class="teams">
-<sc-for list="{{teams}}" as="t" hint-placeholder-count="32"><section class="team" style="display: {{t.show}}" aria-label="{{t.city}}">
-<h2>{{t.city}}</h2>
-<div class="pair"><sc-for list="{{t.hats}}" as="h" hint-placeholder-count="2"><div class="hat"><img src="{{h.img}}" alt="{{h.alt}}" width="640" height="589" loading="{{h.load}}">
-<h3>{{h.name}}</h3>
-<p>{{h.note}}</p>
-<sc-if value="{{soldOut}}" hint-placeholder-val="{{ true }}"><button type="button" disabled="">Sold out</button></sc-if><sc-if value="{{selling}}" hint-placeholder-val="{{ false }}"><button type="button" data-in="{{h.mine}}" aria-label="{{h.say}}" onClick="{{h.add}}">{{h.label}}</button></sc-if></div></sc-for></div>
-</section></sc-for>
+<main style="flex: 1 0 auto; display: flex; flex-direction: column; box-sizing: border-box; padding: 40px 20px 56px">
+<div style="margin: auto; text-align: center">
+<h1 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(23px, 7.4vw, 48px); letter-spacing: -0.01em; line-height: 1.1; white-space: nowrap">Under construction. Fresh ice soon.</h1>
 </div>
-<sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><p>No city by that name yet. Try another, or <a href="hat-designer" style="color: #111111">design your own</a>.</p></sc-if>
-<p class="fine">Made for fans of the game. Decent Hockey isn’t affiliated with any league or team.</p>
 </main>
 <div class="ticker"><i>Ordering opens soon</i><div aria-hidden="true"><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b><b>Ordering opens soon</b></div></div>
 </div>
@@ -147,79 +116,9 @@ function draw() {
 }
 
 const readCart = () => { try { return JSON.parse(localStorage.getItem('decent-cart')) || []; } catch (e) { return []; } };
-const saveCart = (items) => { try { localStorage.setItem('decent-cart', JSON.stringify(items)); } catch (e) {} };
-
-// Change to false to turn every Sold out into Add to cart.
-const SOLD_OUT = true;
-// [city, [photo, name, details, crown color, brim color] for each hat]
-const TEAMS = [["Anaheim",[["assets/team/anaheim-black-9f92c2.webp","Black","white letters, orange star and stick","#111111","#111111"],
-["assets/team/anaheim-8e5110.webp","Orange and black","white letters, black star and stick","#F47A38","#111111"]]],
-["Boston",[["assets/team/boston-black-95252a.webp","Black","white letters, gold star and stick","#111111","#111111"],
-["assets/team/boston-8f276d.webp","Gold and black","black letters, white star and stick","#FFB81C","#111111"]]],
-["Buffalo",[["assets/team/buffalo-black-95252a.webp","Black","white letters, gold star and stick","#111111","#111111"],
-["assets/team/buffalo-059635.webp","Royal blue","white letters, gold star and stick","#003087","#003087"]]],
-["Calgary",[["assets/team/calgary-black-5eedf8.webp","Black","white letters, yellow star and stick","#111111","#111111"],
-["assets/team/calgary-7dd052.webp","Red","white letters, yellow star and stick","#D2001C","#D2001C"]]],
-["Carolina",[["assets/team/carolina-black-979f78.webp","Black","white letters, red star and stick","#111111","#111111"],
-["assets/team/carolina-fc26aa.webp","Red and black","white letters, silver star and stick","#CE1126","#111111"]]],
-["Chicago",[["assets/team/chicago-black-9ad7de.webp","Black","white letters, red star and stick","#111111","#111111"],
-["assets/team/chicago-b616ec.webp","Red and black","white letters, yellow star and stick","#CF0A2C","#111111"]]],
-["Colorado",[["assets/team/colorado-black-de6a89.webp","Black","white letters, steel blue star and stick","#111111","#111111"],
-["assets/team/colorado-e3540f.webp","Burgundy and steel blue","white letters, silver star and stick","#6F263D","#236192"]]],
-["Columbus",[["assets/team/columbus-black-979f78.webp","Black","white letters, red star and stick","#111111","#111111"],
-["assets/team/columbus-1a720b.webp","Navy and red","white letters, red star and stick","#002654","#CE1126"]]],
-["Dallas",[["assets/team/dallas-black-7ccad2.webp","Black","white letters, green star and stick","#111111","#111111"],
-["assets/team/dallas-6e86de.webp","Green","all white logo","#006847","#006847"]]],
-["Detroit",[["assets/team/detroit-black-979f78.webp","Black","white letters, red star and stick","#111111","#111111"],
-["assets/team/detroit-f8a754.webp","Red","all white logo","#CE1126","#CE1126"]]],
-["Edmonton",[["assets/team/edmonton-black-ad30aa.webp","Black","white letters, orange star and stick","#111111","#111111"],
-["assets/team/edmonton-4cd388.webp","Royal blue and orange","white letters, orange star and stick","#00205B","#FF4C00"]]],
-["Florida",[["assets/team/florida-black-6d06b0.webp","Black","white letters, red star and stick","#111111","#111111"],
-["assets/team/florida-dc28e3.webp","Navy and red","white letters, gold star and stick","#041E42","#C8102E"]]],
-["Long Island",[["assets/team/long-island-black-f15f4c.webp","Black","white letters, orange star and stick","#111111","#111111"],
-["assets/team/long-island-7dbad4.webp","Blue and orange","white letters, orange star and stick","#00539B","#F47D30"]]],
-["Los Angeles",[["assets/team/los-angeles-black-dc4a9f.webp","Black","white letters, silver star and stick","#111111","#111111"],
-["assets/team/los-angeles-04569a.webp","Silver and black","black letters, white star and stick","#A2AAAD","#111111"]]],
-["Minnesota",[["assets/team/minnesota-black-fa5aad.webp","Black","white letters, green star and stick","#111111","#111111"],
-["assets/team/minnesota-a00515.webp","Forest green","wheat letters, red star and stick","#154734","#154734"]]],
-["Montreal",[["assets/team/montreal-black-24c6d1.webp","Black","white letters, red star and stick","#111111","#111111"],
-["assets/team/montreal-832f57.webp","Red and blue","white letters, blue star and stick","#AF1E2D","#192168"]]],
-["Nashville",[["assets/team/nashville-black-95252a.webp","Black","white letters, gold star and stick","#111111","#111111"],
-["assets/team/nashville-b2eeb1.webp","Gold and navy","navy letters, white star and stick","#FFB81C","#041E42"]]],
-["New Jersey",[["assets/team/new-jersey-black-979f78.webp","Black","white letters, red star and stick","#111111","#111111"],
-["assets/team/new-jersey-749117.webp","Red","white letters, black star and stick","#CE1126","#CE1126"]]],
-["New York",[["assets/team/new-york-black-3dfe66.webp","Black","white letters, blue star and stick","#111111","#111111"],
-["assets/team/new-york-621538.webp","Blue","white letters, red star and stick","#0038A8","#0038A8"]]],
-["Ottawa",[["assets/team/ottawa-black-b459a2.webp","Black","white letters, gold star and stick","#111111","#111111"],
-["assets/team/ottawa-82a0a9.webp","Red and black","white letters, gold star and stick","#DA1A32","#111111"]]],
-["Philadelphia",[["assets/team/philadelphia-black-17718b.webp","Black","white letters, orange star and stick","#111111","#111111"],
-["assets/team/philadelphia-f00ef2.webp","Orange","white letters, black star and stick","#F74902","#F74902"]]],
-["Pittsburgh",[["assets/team/pittsburgh-black-96151e.webp","Black","white letters, gold star and stick","#111111","#111111"],
-["assets/team/pittsburgh-347156.webp","Gold","all black logo","#FCB514","#FCB514"]]],
-["San Jose",[["assets/team/san-jose-black-bda253.webp","Black","white letters, teal star and stick","#111111","#111111"],
-["assets/team/san-jose-3a544e.webp","Teal and black","white letters, orange star and stick","#006D75","#111111"]]],
-["Seattle",[["assets/team/seattle-black-37dbc5.webp","Black","white letters, ice blue star and stick","#111111","#111111"],
-["assets/team/seattle-db62dd.webp","Ice blue and navy","navy letters, red star and stick","#99D9D9","#001628"]]],
-["St. Louis",[["assets/team/st-louis-black-96151e.webp","Black","white letters, gold star and stick","#111111","#111111"],
-["assets/team/st-louis-ca4699.webp","Blue and gold","white letters, gold star and stick","#002F87","#FCB514"]]],
-["Tampa Bay",[["assets/team/tampa-bay-black-1551ec.webp","Black","white letters, blue star and stick","#111111","#111111"],
-["assets/team/tampa-bay-7f9cb8.webp","Blue and black","all white logo","#002868","#111111"]]],
-["Toronto",[["assets/team/toronto-black-5d2216.webp","Black","white letters, blue star and stick","#111111","#111111"],
-["assets/team/toronto-004604.webp","Blue","all white logo","#00205B","#00205B"]]],
-["Utah",[["assets/team/utah-black-9b7157.webp","Black","white letters, mountain blue star and stick","#111111","#111111"],
-["assets/team/utah-35decc.webp","Mountain blue and black","black letters, white star and stick","#6CACE4","#111111"]]],
-["Vancouver",[["assets/team/vancouver-black-04288f.webp","Black","white letters, green star and stick","#111111","#111111"],
-["assets/team/vancouver-fb8a30.webp","Blue and green","white letters, green star and stick","#00205B","#00843D"]]],
-["Vegas",[["assets/team/vegas-black-4a8ddc.webp","Black","white letters, gold star and stick","#111111","#111111"],
-["assets/team/vegas-0abb00.webp","Gold and steel gray","black letters, red star and stick","#B4975A","#333F42"]]],
-["Washington",[["assets/team/washington-black-6d06b0.webp","Black","white letters, red star and stick","#111111","#111111"],
-["assets/team/washington-60c15e.webp","Red and navy","all white logo","#C8102E","#041E42"]]],
-["Winnipeg",[["assets/team/winnipeg-black-c882e0.webp","Black","white letters, blue star and stick","#111111","#111111"],
-["assets/team/winnipeg-a6ab42.webp","Navy and blue","white letters, silver star and stick","#041E42","#004C97"]]]];
-const ALSO = {"Long Island": "new york ny", "New York": "nyc ny manhattan", "Florida": "miami fl sunrise", "Tampa Bay": "fl florida", "Utah": "salt lake city", "Vegas": "las vegas", "Carolina": "raleigh north", "Colorado": "denver", "Minnesota": "saint paul st paul minneapolis", "New Jersey": "newark nj", "Los Angeles": "la l.a.", "Montreal": "montréal", "St. Louis": "saint louis st louis"};
 
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { items: readCart(), menu: false, q: '' }; }
+  constructor(props) { super(props); this.state = { items: readCart(), menu: false }; }
   componentDidMount() {
     this.away = (e) => { if (this.state.menu && !e.composedPath().some((n) => n.classList && n.classList.contains('menu'))) this.setState({ menu: false }); };
     this.back = () => this.setState({ items: readCart() });
@@ -230,17 +129,10 @@ class Component extends DCLogic {
   componentWillUnmount() { document.removeEventListener('pointerdown', this.away); window.removeEventListener('pageshow', this.back); window.removeEventListener('storage', this.back); }
   renderVals() {
     const items = this.state.items, set = (o) => this.setState(o), count = items.reduce((n, h) => n + h.qty, 0);
-    const q = this.state.q.trim().toLowerCase();
-    const has = (name) => (items.find((h) => h.name === name) || {}).qty || 0;
-    const add = (h) => { const now = readCart(), was = now.find((x) => x.name === h.name); if (was) was.qty += 1; else now.push(h); saveCart(now); set({ items: now }); };
-    const teams = TEAMS.map(([city, hats], n) => ({ city, show: !q || city.toLowerCase().includes(q) || (ALSO[city] || '').includes(q) ? 'block' : 'none',
-      hats: hats.map(([img, name, note, crown, brim]) => { const full = city + ' hat, ' + name.toLowerCase() + ', with ' + (note.startsWith('all') ? 'an ' : '') + note + '.', k = has(full);
-        return { img, name, note: note[0].toUpperCase() + note.slice(1), alt: 'Decent Hockey hat for ' + city + ': ' + name.toLowerCase() + ', ' + note, load: n < 2 ? 'eager' : 'lazy', mine: k ? 1 : 0, label: k ? k + ' in cart. Add another' : 'Add to cart', say: (k ? 'Add another' : 'Add to cart') + ': ' + city + ', ' + name, add: () => add({ name: full, qty: 1, crown, brim, img }) }; }) }));
     return {
       menuOpen: this.state.menu, menuToggle: () => set({ menu: !this.state.menu }), menuClose: () => set({ menu: false }),
       menuKey: (e) => { if (e.key === 'Escape') set({ menu: false }); },
-      cartHas: count > 0, cartCount: count, cartLabel: count === 0 ? 'empty' : count === 1 ? '1 hat' : count + ' hats',
-      soldOut: SOLD_OUT, selling: !SOLD_OUT, q: this.state.q, find: (e) => set({ q: e.target.value }), teams, none: !teams.some((t) => t.show === 'block')
+      cartHas: count > 0, cartCount: count, cartLabel: count === 0 ? 'empty' : count === 1 ? '1 hat' : count + ' hats'
     };
   }
 }
