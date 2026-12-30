@@ -250,6 +250,12 @@ main .go{font-size:14px!important}
 @media (hover:hover){.foot .pitch a:hover{background:#71C1FE;color:#111111}}
 @media (min-width:910px){.foot .pitch a{height:43px;padding:0 19px;font-size:13px}}
 /* end pitch link */
+/* Logo, words and button share one top and one bottom edge. The margins trim the empty space above the capitals and below the last line. */
+.foot .pitch{align-items:stretch!important;min-height:0!important}
+.foot .pitch p{line-height:1.5!important;margin:-.275em 0 -.4em!important}
+.foot .pitch a{height:auto!important}
+@media (min-width:910px){.foot .pitch{top:0!important;height:52px}.foot .pitch p{line-height:1.577!important;margin:-.315em 0 -.45em!important}}
+/* end optical */
 /* end third */
 /* end footshort */
 </style>
