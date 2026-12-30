@@ -208,6 +208,14 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .foot form{min-height:56px}
 @media (max-width:349px){.foot .pitch p span{display:inline;white-space:normal}}
 @media (min-width:910px){.foot .pitch{gap:26px}.foot .pitch p{font-size:13px}.foot .pitch button{height:43px;padding:0 19px;font-size:12.5px}}
+/* Links 5px closer together. On a computer the sign up sits a third of the screen over, level with the links. */
+.foot nav a,.foot nav .copy{min-height:43px!important}
+@media (min-width:910px){
+.foot nav a,.foot nav .copy{min-height:26px!important}
+.foot .pitch,.foot form{position:absolute;top:0;left:min(33.33vw,calc(100vw - 803px - 2*clamp(24px,2.8vw,52px)))}
+.foot form{width:346px}
+}
+/* end third */
 /* end footshort */
 </style>
 <footer class="foot"><div class="in">
