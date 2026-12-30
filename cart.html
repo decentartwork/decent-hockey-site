@@ -173,7 +173,7 @@ document.getElementById('join').addEventListener('submit', (e) => {
 </div></sc-if>
 <sc-if value="{{full}}" hint-placeholder-val="{{ false }}"><div style="width: 100%; max-width: 760px; margin: 0 auto">
 <h1 style="margin: 0 0 22px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(42px, 10vw, 60px); letter-spacing: -0.01em; line-height: 1">Your net</h1>
-<sc-for list="{{hats}}" as="h" hint-placeholder-count="1"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; padding: 20px 0; border-top: 1px solid #C8102E">
+<sc-for list="{{hats}}" as="h" hint-placeholder-count="1"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; padding: 20px 0; border-top: 6px solid #C8102E">
 <sc-if value="{{h.img}}" hint-placeholder-val="{{ false }}"><img src="{{h.img}}" alt="" width="1080" height="994" style="display: block; flex: none; width: 104px; height: auto; background: #E8E8E8"></sc-if><sc-if value="{{h.plain}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" viewBox="-20 -70 1560 1160" style="display: block; flex: none; width: 84px; height: auto"><g stroke="#111111" stroke-width="34" stroke-linejoin="round">
 <path fill="{{h.crown}}" d="M1486 369L1458 307L1402 233L1326 164L1226 105L1170 83L1050 50L894 30L786 43L601 92L525 126L430 190L386 244L344 331L332 418L332 490L346 617L344 644L1116 964L1257 866L1339 847L1426 805L1463 787L1500 722L1507 471L1496 402Z"></path>
 <path fill="{{h.crown}}" d="M940 55L898 30L852 47L751 59L673 78L551 122L495 148L431 190L406 217L359 291L340 351L331 450L346 633L340 657L325 675L351 739L373 768L396 789L457 819L521 838L710 870L808 877L913 878L1147 860L1133 680L1131 453L1108 294L1076 223L1043 170L953 76Z"></path>
@@ -182,7 +182,7 @@ document.getElementById('join').addEventListener('submit', (e) => {
 </g></svg></sc-if>
 <p style="flex: 1 1 200px; margin: 0; font-size: 15px; line-height: 1.4">{{h.name}}</p>
 <div class="row" style="display: flex; align-items: center; gap: 14px">
-<div role="group" aria-label="How many" style="display: flex; align-items: center; border: 1px solid #C8102E">
+<div role="group" aria-label="How many" style="display: flex; align-items: center; border: 1px solid #111111">
 <button type="button" aria-label="One fewer" onClick="{{h.less}}" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; font-size: 20px">−</button>
 <span aria-live="polite" style="min-width: 28px; text-align: center; font-weight: 500">{{h.qty}}</span>
 <button type="button" aria-label="One more" onClick="{{h.more}}" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; font-size: 20px">+</button>
@@ -190,7 +190,7 @@ document.getElementById('join').addEventListener('submit', (e) => {
 <button type="button" onClick="{{h.remove}}" style="color: #C8102E; min-height: 44px; padding: 0 4px; border: 0; background: transparent; font-size: 14.5px; text-decoration: underline; text-underline-offset: 4px">Remove</button>
 </div>
 </div></sc-for>
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; border-top: 1px solid #C8102E">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; border-top: 6px solid #C8102E">
 <p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 31px; line-height: 1.05">Ordering opens soon</p>
 <a href="hat-designer" style="display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px">Design another hat</a>
 </div>
