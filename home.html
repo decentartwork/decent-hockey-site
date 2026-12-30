@@ -30,6 +30,14 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .goal svg{height:18.6px!important}
 .menu a{padding-left:20px!important}
 }
+/* When the page opens, the hat eases back from slightly closer, once. It waits for the photo, so it never starts halfway. */
+@media (prefers-reduced-motion:no-preference){
+.hero .cap{transform-origin:50% 58%;animation:settle 2.4s cubic-bezier(.3,.1,.15,1) both paused,appear .7s ease-out both paused}
+.hat-in .hero .cap{animation-play-state:running}
+}
+@keyframes settle{from{transform:scale(1.09)}}
+@keyframes appear{from{opacity:0}}
+/* end settle */
 /* The yellow banner along the bottom. It pauses under a pointer or finger, and stays still for people who turn motion off. */
 .ticker{--h:32px;flex:none;position:sticky;bottom:0;z-index:5;box-sizing:content-box;height:var(--h);padding-bottom:env(safe-area-inset-bottom);overflow:hidden;background:#FFC500;color:#111111;font-size:13px;line-height:var(--h);white-space:nowrap}
 .ticker div{display:flex;width:max-content;animation:ticker 77s linear infinite}
@@ -247,6 +255,14 @@ app.componentDidMount();
     const step = (t) => { const x = Math.min(1, Math.max(0, (t - t0) / time)); scrollTo(0, from + (to - from) * ease(x)); glide = x < 1 ? requestAnimationFrame(step) : 0; };
     glide = requestAnimationFrame(step);
   });
+})();
+</script>
+<script>
+// Lets the hat settle once its photo is ready.
+(() => {
+  const go = () => document.documentElement.classList.add('hat-in'), hat = document.querySelector('.hero .cap');
+  setTimeout(go, 2500);
+  if (hat && hat.decode) hat.decode().then(() => requestAnimationFrame(go), go); else go();
 })();
 </script>
 </body>
