@@ -145,6 +145,17 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 /* end computers */
 /* For a moment after a tap, the button only confirms. */
 .put[data-told="1"]{background:#DAEFFF!important;color:#111111!important;cursor:default;transition:none!important}
+/* Computers: header icons at 80%. */
+@media (min-width:910px) and (min-height:501px){
+.mark svg{height:29.8px!important}
+.menu>button{margin-left:-16.4px!important}
+.menu>button svg{width:24px!important;height:14.4px!important}
+.goal svg{height:19.8px!important}
+.count{font-size:15.5px;inset:9px 8px 11.5px}
+.pucks{grid-template-columns:repeat(auto-fill,14px);grid-auto-rows:7.4px;height:15.8px;width:calc(100cqw - 101.4px - 2*var(--side))}
+.pucks span{width:14px;height:7.4px}
+}
+/* end 80 */
 </style>
 </head>
 <body>
