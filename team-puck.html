@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111111">
-<title>Decent Hockey foam puck</title>
+<title>Foam puck | Decent Hockey</title>
 <meta name="description" content="The Decent Hockey foam puck. Black foam, with the d star on one side and the full logo on the other.">
-<meta property="og:title" content="Decent Hockey foam puck">
+<meta property="og:title" content="Foam puck">
 <meta property="og:description" content="The Decent Hockey foam puck. Black foam, with the d star on one side and the full logo on the other.">
 <meta property="og:image" content="https://decenthockey.com/share.jpg">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -302,7 +302,7 @@ document.getElementById('join').addEventListener('submit', (e) => {
 </div>
 <div class="info" style="{{sizeHold}}">
 <a class="see back" href="team-store">Team Store</a>
-<h1>Decent Hockey foam puck</h1>
+<h1>Foam puck</h1>
 <p>Black foam, with the d star on one side and the full logo on the other.</p>
 <button type="button" class="buy" data-told="{{told}}" aria-live="polite" onClick="{{add}}">{{buy}}</button>
 <sc-if value="{{cartHas}}" hint-placeholder-val="{{ false }}"><a class="see" href="cart">See your net</a></sc-if>
@@ -367,13 +367,13 @@ const readCart = () => { try { return JSON.parse(localStorage.getItem('decent-ca
 const saveCart = (items) => { try { localStorage.setItem('decent-cart', JSON.stringify(items)); } catch (e) {} };
 
 const SHOTS = [
-  { label: 'Angle', img: 'assets/team/puck-angle-9c9e42.webp', small: 'assets/team/puck-small-angle-49727a.webp', shape: '', alt: 'Decent Hockey foam puck, at an angle, showing the d star' },
-  { label: 'The d star', img: 'assets/team/puck-star-799170.webp', small: 'assets/team/puck-small-star-d3c511.webp', shape: '', alt: 'Decent Hockey foam puck, d star side' },
-  { label: 'Full logo', img: 'assets/team/puck-logo-e2a85e.webp', small: 'assets/team/puck-small-logo-c81bbc.webp', shape: '', alt: 'Decent Hockey foam puck, full logo side' },
-  { label: 'Edge', img: 'assets/team/puck-edge-c8e2c9.webp', small: 'assets/team/puck-small-edge-5ed893.webp', shape: '', alt: 'Decent Hockey foam puck, standing on its edge, showing the grip around the side' },
-  { label: 'Grip', img: 'assets/team/puck-grip-e9a463.webp', small: 'assets/team/puck-small-grip-3d07aa.webp', shape: '', alt: 'Decent Hockey foam puck, from below, showing the full logo side and the grip' }
+  { label: 'Angle', img: 'assets/team/puck-angle-9c9e42.webp', small: 'assets/team/puck-small-angle-49727a.webp', shape: '', alt: 'Foam puck, at an angle, showing the d star' },
+  { label: 'The d star', img: 'assets/team/puck-star-799170.webp', small: 'assets/team/puck-small-star-d3c511.webp', shape: '', alt: 'Foam puck, d star side' },
+  { label: 'Full logo', img: 'assets/team/puck-logo-e2a85e.webp', small: 'assets/team/puck-small-logo-c81bbc.webp', shape: '', alt: 'Foam puck, full logo side' },
+  { label: 'Edge', img: 'assets/team/puck-edge-c8e2c9.webp', small: 'assets/team/puck-small-edge-5ed893.webp', shape: '', alt: 'Foam puck, standing on its edge, showing the grip around the side' },
+  { label: 'Grip', img: 'assets/team/puck-grip-e9a463.webp', small: 'assets/team/puck-small-grip-3d07aa.webp', shape: '', alt: 'Foam puck, from below, showing the full logo side and the grip' }
 ];
-const HAT = { name: 'Decent Hockey foam puck', crown: '#111111', brim: '#111111', img: SHOTS[0].img };
+const HAT = { name: 'Foam puck', crown: '#111111', brim: '#111111', img: SHOTS[0].img };
 
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { items: readCart(), region: readRegion(), menu: false, shot: 0 }; }
