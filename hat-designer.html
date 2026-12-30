@@ -52,9 +52,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 .opts{flex:none!important;min-width:0!important;max-height:64%;overflow-y:auto;flex-flow:row wrap!important;align-items:center;align-content:flex-start;gap:7px!important;padding:10px 14px 8px!important}
 .opts>div{display:contents}
 .types,.logos,.sw,.hint{flex:0 0 100%;min-width:0;order:1}
-.types{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+.types{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))!important;gap:6px!important}
 .types button{flex-direction:row!important;justify-content:center!important;gap:6px!important;min-height:44px;padding:0 2px!important;font-size:13.5px!important;border-width:1px!important;white-space:nowrap}
-.types svg{width:32px!important;flex:none}.types svg g{stroke-width:.75px}.types svg path[stroke-width]{stroke-width:.5px}
+.types svg{width:38px!important;flex:none}.types svg g{stroke-width:.75px}.types svg path[stroke-width]{stroke-width:.5px}
 .types button>span{display:none}
 .logos{display:grid!important;grid-template-columns:1fr 1fr;gap:6px!important}
 .logos button{min-height:44px!important;padding:0 6px!important;justify-content:center;gap:7px!important;font-size:13.5px!important;border-width:1px!important;white-space:nowrap}
@@ -115,7 +115,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 .opts h2{font-size:28px!important;margin-bottom:8px!important}
 .opts h2.now{margin-bottom:0!important;line-height:34px!important}
 .types button{padding:14px 2px 9px!important;gap:6px!important}
-.types svg{width:80px!important}
+.types svg{width:92px!important}
 .hint,.opts>div>p.wide{margin-top:8px!important;font-size:14px!important;line-height:19px!important}
 .logos button{min-height:46px!important}
 .sw{margin-top:8px!important}
@@ -197,7 +197,7 @@ main .go{font-size:14px!important}
 /* Button and link case. For capitals, change capitalize and none here to uppercase. */
 .menu a,main button,.put,.buy,.cta,.go,.wip-go,.promo-go,.tools button,.see,.foot,.foot button{text-transform:none!important;letter-spacing:0!important}
 @media (max-width:389px){.views button{min-width:44px!important;padding:0 8px!important}}
-.cta,.go,.wip-go,.promo-go,.tools button,.types button,.logos button,.now,.sw>div>span,.sizing,.unit button{text-transform:capitalize!important}
+.cta,.go,.wip-go,.promo-go,.tools button,.types button,.logos button,.sw>div>span,.sizing,.unit button{text-transform:capitalize!important}
 </style>
 <!-- end epilogue -->
 </head>
@@ -295,11 +295,13 @@ main .go{font-size:14px!important}
 .foot .pitch a{height:auto!important}
 @media (min-width:910px){.foot .pitch{top:0!important;height:52px}.foot .pitch p{line-height:1.577!important;margin:-.315em 0 -.45em!important}}
 /* end optical */
-/* Instagram and TikTok fill the open spot in the middle column. */
-.foot nav .social{position:static!important;display:flex;align-items:center;gap:18px!important;min-height:43px;margin:0 0 0 -2.5px!important}
-.foot nav .social svg{width:22px!important;height:22px!important}
-@media (min-width:910px){.foot nav .social{min-height:26px;gap:16px!important}.foot nav .social svg{width:20px!important;height:20px!important}.foot .in>section{padding-bottom:0!important}.foot .lead{margin-bottom:0!important}}
+/* The links set the height of the footer. */
+@media (min-width:910px){.foot .in>section{padding-bottom:0!important}.foot .lead{margin-bottom:0!important}}
 /* end social */
+/* 2rem more room above and below. */
+.foot{padding-top:calc(52px + 2rem)!important;padding-bottom:calc(40px + 2rem + env(safe-area-inset-bottom))!important}
+@media (min-width:910px){.foot{padding-top:calc(30px + 2rem)!important;padding-bottom:calc(24px + 2rem)!important}}
+/* end room */
 /* end third */
 /* end footshort */
 </style>
@@ -309,7 +311,7 @@ main .go{font-size:14px!important}
 <div class="pitch"><p><span>Subscribe to our newsletter for</span> <span>the latest news, updates, and</span> <span>exclusive offers from Decent.</span></p><a href="subscribe">Sign Up</a></div></section>
 <div class="side"><nav aria-label="Footer">
 <div><a href="team-store">Team Store</a><a href="hometown-hats">Hometown Hats</a><a href="hat-designer" aria-current="page">Customize</a><a href="gallery">Gallery</a></div>
-<div><a href="about">About</a><a href="account">My Account</a><a href="shipping">Shipping</a><ul class="social" aria-label="Social media"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" role="img" aria-label="Instagram"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" role="img" aria-label="TikTok"><path d="M13.4 2.2v13.2a4.6 4.6 0 1 1-4.6-4.6M13.4 2.2c.4 3.5 2.8 5.8 6.4 6"/></svg></li></ul></div>
+<div><a href="about">About</a><a href="account">My Account</a><a href="shipping">Shipping</a><span class="copy">Instagram</span></div>
 <div><a href="returns">Returns</a><a href="terms">Terms &amp; Conditions</a><a href="privacy">Privacy Policy</a><span class="copy">&copy; Decent Hockey&nbsp;2026</span></div>
 </nav></div>
 </div></footer>
@@ -538,6 +540,8 @@ const COTTON = [['black','#111111','#070707'],['navy','#262636','#151528'],['sla
 const CORD = [['black','#111111','#0A0A0A'],['navy','#253362'],['slate blue','#507493'],['surf','#0E373E'],['cactus','#6D7062'],['camel','#C27640'],['sun','#E39C29'],['eggshell','#E9C69C']].map((c) => [c[0], c[1], c[2] || c[1]]);
 const CREAM = '#F6EAD7', CREAM_DYE = '#FBF0DC';
 const TWO = [['java','#4E3324','#442412'],['black','#111111','#070707'],['navy','#232025','#110E14'],['slate blue','#606A8C','#59648C'],['hunter','#37462D','#293A1D'],['cactus','#68542C','#624B1C'],['canyon','#BA8D43','#C28D37'],['sun','#E7B323','#F7BA11'],['rust','#893C1E','#892F0B'],['pompeii','#A72F20','#AC1F0E'],['jam','#862C2B','#851C1B'],['moonstone','#AEA1D3','#B4A5DF']].map((b) => ['cream', b[0], CREAM, b[1], CREAM_DYE, b[2]]).concat([['cactus','dune','#7D683A','#A96C4F','#80662D','#AE6745'],['dune','black','#B77C5A','#111111','#C77F55','#070707'],['hunter','navy','#3A4D35','#27242F','#2D4527','#16121F']]);
+// Corduroy is hidden for now. Change false to true to bring it back everywhere.
+const SHOW_CORDUROY = false;
 const LISTS = { cotton: COTTON, two: TWO, cord: CORD };
 const START = { view: 'side', part: 'cotton', type: 'cotton', cotton: 0, two: 0, cord: 0, word: 'auto', mark: 'auto', qty: 1 };
 const hexOf = (c) => HEX[c] || c;
@@ -591,7 +595,7 @@ class Component extends DCLogic {
     // The little hats wear the color picked for that kind of hat. Very dark hats get gray lines, so their shape still shows.
     const tileInk = (k, c) => { const a = k === 'two' ? c[2] : c[1], b = k === 'two' ? c[3] : c[1]; return { fA: a, fB: a, fC: b, fD: b, ink: lum(a) < 48 ? '#8C939B' : '#111111' }; };
     const hatTile = (k, label) => ({ label: label, color: paint(k, LISTS[k][s[k]]), ...look(part === k), ribs: k === 'cord' ? 0.75 : 0, ...tileInk(k, LISTS[k][s[k]]), pick: () => set({ part: k, type: k }) });
-    const hatParts = [hatTile('cotton', 'One color'), hatTile('two', 'Two tone'), hatTile('cord', 'Corduroy')];
+    const hatParts = [hatTile('cotton', 'One color'), hatTile('two', 'Two tone'), ...(SHOW_CORDUROY ? [hatTile('cord', 'Corduroy')] : [])];
     const logoParts = [['word', 'Lettering'], ['mark', 'Star & stick']];
     const HINTS = { cotton: 'One color all over, in smooth brushed cotton. ' + (hat[3] === 'flat' ? 'This color has a flat brim, as shown.' : 'This color has a curved brim, shown flat here.'), two: 'The brim and top button are a second color, in brushed cotton. The brim is curved, shown flat here.', cord: 'One color all over, in ribbed corduroy.' };
     const swatches = isHat ? LISTS[part].map((h, i) => ({ name: part === 'two' ? cap1(h[0]) + ' with ' + h[1] + ' brim' : cap1(h[0]), short: part !== 'two' ? cap1(h[0]) : h[0] === 'cream' ? cap1(h[1]) : cap1(h[0]) + ' / ' + h[1], hex: paint(part, h), on: s[part] === i, tick: s[part] === i ? 1 : 0, ink: inkOn(part === 'two' ? h[2] : h[1]), pick: () => set({ type: part, [part]: i }) }))
@@ -624,12 +628,12 @@ class Component extends DCLogic {
       hatParts, partHint: HINTS[s.type], partShort: type === 'cord' ? 'Ribbed corduroy.' : 'Brushed cotton. ' + (type === 'cotton' && hat[3] === 'flat' ? 'Flat brim, as shown.' : 'Curved brim, shown flat here.'),
       logoParts: logoParts.map((p) => ({ label: p[1], color: hexOf(s[p[0]]), ...look(part === p[0]), pick: () => set({ part: p[0] }) })),
       swatchLabel: 'Color for ' + partLabel, swatches,
-      colorLine: partLabel + ': ' + (isHat ? hatName : nameOf(s[part])),
+      colorLine: (partLabel + ': ' + (isHat ? hatName : nameOf(s[part]))).replace(/(^|[ \/])(?!and\b)([a-z])/g, (m, gap, c) => gap + c.toUpperCase()),
       clash: lost.length > 0,
       clashText: lost.length ? cap1(lost.join(' and ')) + ' will be hard to see on this hat.' : '',
       shuffle: () => {
         const n = (len) => Math.floor(Math.random() * len);
-        const type = ['cotton', 'two', 'cord'][n(3)], i = n(LISTS[type].length);
+        const type = ['cotton', 'two', 'cord'][n(SHOW_CORDUROY ? 3 : 2)], i = n(LISTS[type].length);
         const base = LISTS[type][i][type === 'two' ? 2 : 1];
         // Lettering and star & stick each get a color of their own: half the time from the swatches, half the time any custom color. Both always stand out on the hat.
         const reads = (h) => Math.abs(lum(h) - lum(base)) > 85;

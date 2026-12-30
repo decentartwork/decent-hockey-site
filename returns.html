@@ -198,11 +198,13 @@ main .go{font-size:14px!important}
 .foot .pitch a{height:auto!important}
 @media (min-width:910px){.foot .pitch{top:0!important;height:52px}.foot .pitch p{line-height:1.577!important;margin:-.315em 0 -.45em!important}}
 /* end optical */
-/* Instagram and TikTok fill the open spot in the middle column. */
-.foot nav .social{position:static!important;display:flex;align-items:center;gap:18px!important;min-height:43px;margin:0 0 0 -2.5px!important}
-.foot nav .social svg{width:22px!important;height:22px!important}
-@media (min-width:910px){.foot nav .social{min-height:26px;gap:16px!important}.foot nav .social svg{width:20px!important;height:20px!important}.foot .in>section{padding-bottom:0!important}.foot .lead{margin-bottom:0!important}}
+/* The links set the height of the footer. */
+@media (min-width:910px){.foot .in>section{padding-bottom:0!important}.foot .lead{margin-bottom:0!important}}
 /* end social */
+/* 2rem more room above and below. */
+.foot{padding-top:calc(52px + 2rem)!important;padding-bottom:calc(40px + 2rem + env(safe-area-inset-bottom))!important}
+@media (min-width:910px){.foot{padding-top:calc(30px + 2rem)!important;padding-bottom:calc(24px + 2rem)!important}}
+/* end room */
 /* end third */
 /* end footshort */
 </style>
@@ -212,7 +214,7 @@ main .go{font-size:14px!important}
 <div class="pitch"><p><span>Subscribe to our newsletter for</span> <span>the latest news, updates, and</span> <span>exclusive offers from Decent.</span></p><a href="subscribe">Sign Up</a></div></section>
 <div class="side"><nav aria-label="Footer">
 <div><a href="team-store">Team Store</a><a href="hometown-hats">Hometown Hats</a><a href="hat-designer">Customize</a><a href="gallery">Gallery</a></div>
-<div><a href="about">About</a><a href="account">My Account</a><a href="shipping">Shipping</a><ul class="social" aria-label="Social media"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" role="img" aria-label="Instagram"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" role="img" aria-label="TikTok"><path d="M13.4 2.2v13.2a4.6 4.6 0 1 1-4.6-4.6M13.4 2.2c.4 3.5 2.8 5.8 6.4 6"/></svg></li></ul></div>
+<div><a href="about">About</a><a href="account">My Account</a><a href="shipping">Shipping</a><span class="copy">Instagram</span></div>
 <div><a href="returns" aria-current="page">Returns</a><a href="terms">Terms &amp; Conditions</a><a href="privacy">Privacy Policy</a><span class="copy">&copy; Decent Hockey&nbsp;2026</span></div>
 </nav></div>
 </div></footer>
