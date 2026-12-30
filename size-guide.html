@@ -108,6 +108,14 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .size .cm,.size[data-unit="cm"] .in{display:none}.size[data-unit="cm"] .cm{display:inline}
 .size p{margin:0!important;padding:14px 16px 16px;font-size:14px!important;line-height:1.5!important}
 .size+.size{margin-top:24px}
+/* In the drop-down: only the chart and the words. */
+.drop .size{border:0;background:none}
+.drop .size-top{min-height:0;padding:0;background:none;color:#111111;border:0}
+.drop .unit{margin-left:-9px}.drop .unit button{color:#5C6166}.drop .unit button[aria-pressed="true"]{color:#111111;text-decoration:underline;text-decoration-color:#71C1FE;text-decoration-thickness:2px;text-underline-offset:5px}
+.drop .unit button+button::before{background:#A9AEB2}
+.drop table{border:1px solid #D5D9DC}
+.drop .size p{padding:12px 0 4px}
+.drop .size p:only-child{padding-top:0}
 .sizing{display:flex;align-items:center;gap:7px;min-height:44px;margin-top:8px;padding:0;border:0;border-radius:0;background:none;color:#111111;font-size:15px;font-weight:500}
 .sizing::after{content:"+";font-size:19px;line-height:1}.sizing[aria-expanded="true"]::after{content:"\2212"}
 .drop{display:grid;grid-template-rows:0fr;max-width:480px;visibility:hidden;transition:grid-template-rows .3s ease,visibility 0s .3s}
