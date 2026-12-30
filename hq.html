@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if(location.protocol==='http:'&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))location.replace('https:'+location.href.slice(5))</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111111">
 <meta name="robots" content="noindex, nofollow, noarchive">
@@ -72,7 +73,7 @@ function iceGame(box,done){const net=box.querySelector('.gnet'),pk=box.querySele
  pos=e=>{const b=box.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};let dx,dy;
  box.onpointerdown=e=>{if(over||no)return;e.preventDefault();const p=pos(e);if(Math.hypot(p[0]-x,p[1]-y)<40*Math.max(u,.8)){held=true;tgt=null;cancelAnimationFrame(raf);box.setPointerCapture(e.pointerId);dx=p[0]-x;dy=p[1]-y;last=[[...p,e.timeStamp]];pk.classList.add('held')}else{vx=vy=0;tgt=[p];start()}};
  box.onpointermove=e=>{if(!held)return;const p=pos(e);last.push([...p,e.timeStamp]);last=last.filter(q=>e.timeStamp-q[2]<80);go(p[0]-dx,p[1]-dy)};
- box.onpointerup=box.onpointercancel=()=>{if(!held)return;held=false;pk.classList.remove('held');const a=last[0],b=last.at(-1),t=Math.max(16,b[2]-a[2]),k=v=>Math.max(-16,Math.min(16,v/t*16));vx=k(b[0]-a[0]);vy=k(b[1]-a[1]);start()};
+ box.onpointerup=box.onpointercancel=()=>{if(!held)return;held=false;pk.classList.remove('held');const a=last[0],b=last[last.length-1],t=Math.max(16,b[2]-a[2]),k=v=>Math.max(-16,Math.min(16,v/t*16));vx=k(b[0]-a[0]);vy=k(b[1]-a[1]);start()};
  pk.ondragstart=()=>false;pk.onkeydown=e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!m||over||no)return;e.preventDefault();tgt=null;vx=vy=0;go(x+m[0]*16*u,y+m[1]*16*u)};
  new ResizeObserver(()=>{if(!over&&(box.clientWidth!=W||box.clientHeight!=H))reset()}).observe(box);reset();deny()}
 
@@ -80,7 +81,7 @@ const GATE={"q1": "What is the name of the Decent dog?", "q2": "What organizatio
 const tag=GATE?GATE.salt:'open',open1=()=>{$('g').hidden=true;$('t').hidden=$('o').hidden=false;$('l').href=link},game=()=>{$('f').hidden=$('t').hidden=true;$('g').hidden=false;iceGame($('g').querySelector('.ice'),()=>{try{localStorage.hqgate=JSON.stringify([tag,link])}catch{}open1();location.href=link})};
 let m=null;try{m=JSON.parse(localStorage.hqgate||'null')}catch{}
 if(m&&m[0]===tag&&ok(m[1])){link=m[1];open1();$('n').hidden=true;$('s').hidden=false;$('l').textContent='Opening HQ…';const w=setTimeout(()=>location.replace(link),2500);$('s').onclick=()=>{clearTimeout(w);$('s').hidden=true;$('l').textContent='Open HQ'}}else if(!GATE)game();else{$('q1').textContent=GATE.q1;$('q2').textContent=GATE.q2;$('q3').textContent=GATE.q3||'';$('l3').hidden=!GATE.q3;$('f').hidden=false;qDeny();$('t').textContent=GATE.q3?'Three questions':'Two questions'}
-$('f').onsubmit=async e=>{e.preventDefault();const a=[$('a1').value,$('a2').value,...(GATE.q3?[$('a3').value]:[])];if(!a.every(gPlain)){$('e').textContent='Answer every question.';return}if(qDeny())return;const b=$('f').querySelector('button');b.disabled=true;b.textContent='Checking…';$('e').textContent='';let u='',k;try{k=await gKeys(a,GATE.salt,GATE.it)}catch{b.disabled=false;b.textContent='Next';$('e').textContent='This browser is too old to open this. Try another phone or computer.';return}try{u=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:gUn(GATE.iv)},k.key,gUn(GATE.ct)))}catch{}b.disabled=false;b.textContent='Next';if(ok(u)){gClear(ASK);link=u;$('t').textContent='Decent HQ';game()}else{$('e').textContent='That’s not right. Try again.';gFail(ASK);qDeny()}};
+$('f').onsubmit=async e=>{e.preventDefault();const a=[$('a1').value,$('a2').value,...(GATE.q3?[$('a3').value]:[])];if(!a.every(gPlain)){$('e').textContent='Answer every question.';return}if(qDeny())return;const b=$('f').querySelector('button');b.disabled=true;b.textContent='Checking…';$('e').textContent='';let u='',k;try{k=await gKeys(a,GATE.salt,GATE.it)}catch{b.disabled=false;b.textContent='Next';$('e').textContent='Something went wrong on our side. Close this page, then open https://decenthockey.com/hq again.';return}try{u=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:gUn(GATE.iv)},k.key,gUn(GATE.ct)))}catch{}b.disabled=false;b.textContent='Next';if(ok(u)){gClear(ASK);link=u;$('t').textContent='Decent HQ';game()}else{$('e').textContent='That’s not right. Try again.';gFail(ASK);qDeny()}};
 </script>
 </body>
 </html>
