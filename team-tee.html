@@ -74,6 +74,8 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .pucks{--side:12px;position:absolute;right:100%;bottom:9px;margin-right:calc(var(--side) - 8px);display:grid;grid-template-columns:repeat(auto-fill,17px);grid-auto-rows:9px;gap:1px 4px;justify-content:space-between;direction:rtl;width:calc(100cqw - 99.6px - 2*var(--side));height:19px;overflow:hidden;transform:scaleY(-1);pointer-events:none}
 @media (min-width:910px) and (min-height:501px){.pucks{width:calc(100cqw - 118px - 2*var(--side))}}
 .pucks span{width:17px;height:9px;transform:scaleY(-1);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 18' preserveAspectRatio='none'%3E%3Cpath d='M1 5V13C1 15.6 8.6 17.4 18 17.4S35 15.6 35 13V5Z' fill='%23fff'/%3E%3Cpath d='M1 5.4C1 8 8.6 9.4 18 9.4S35 8 35 5.4' fill='none' stroke='%23111' stroke-width='1.5'/%3E%3Cellipse cx='18' cy='4.7' rx='17' ry='4.1' fill='%23fff'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+/* For a moment after a tap, the button only confirms. */
+.buy[data-told="1"]{background:#DAEFFF!important;color:#111111!important;cursor:default;transition:none!important}
 </style>
 </head>
 <body>
@@ -154,7 +156,7 @@ document.getElementById('join').addEventListener('submit', (e) => {
 <h1>Decent Hockey tee</h1>
 <p>Heavyweight black cotton, with Property of Decent Hockey on the chest.</p>
 <div class="views" role="group" aria-label="Size"><sc-for list="{{views}}" as="v" hint-placeholder-count="3"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.label}}</button></sc-for></div>
-<button type="button" class="buy" onClick="{{add}}">{{buy}}</button>
+<button type="button" class="buy" data-told="{{told}}" aria-live="polite" onClick="{{add}}">{{buy}}</button>
 <sc-if value="{{cartHas}}" hint-placeholder-val="{{ false }}"><a class="see" href="cart">See your net</a></sc-if>
 </div>
 </main>
@@ -235,8 +237,8 @@ class Component extends DCLogic {
   renderVals() {
     const items = this.state.items, set = (o) => this.setState(o), count = items.reduce((n, h) => n + h.qty, 0);
     const TEE = { name: 'Decent Hockey tee, ' + SIZES[this.state.size], crown: '#111111', brim: '#111111', img: PIC };
-    const mine = (items.find((h) => h.name === TEE.name) || {}).qty || 0;
-    const add = () => { const now = readCart(), was = now.find((h) => h.name === TEE.name); if (was) was.qty += 1; else now.push({ ...TEE, qty: 1 }); saveCart(now); set({ items: now }); };
+    const told = this.state.told === TEE.name;
+    const add = () => { if (told) return; const now = readCart(), was = now.find((h) => h.name === TEE.name); if (was) was.qty += 1; else now.push({ ...TEE, qty: 1 }); saveCart(now); set({ items: now, told: TEE.name }); clearTimeout(this.tell); this.tell = setTimeout(() => set({ told: false }), 2500); };
     return {
       menuOpen: this.state.menu, menuToggle: () => set({ menu: !this.state.menu }), menuClose: () => set({ menu: false }),
       menuKey: (e) => { if (e.key === 'Escape') set({ menu: false }); },
@@ -244,7 +246,7 @@ class Component extends DCLogic {
       img: SHOTS[this.state.shot].img, alt: SHOTS[this.state.shot].alt, shape: SHOTS[this.state.shot].shape,
       shots: SHOTS.map((p, i) => ({ label: p.label, small: p.small, on: i === this.state.shot, pick: () => set({ shot: i }) })),
       views: SIZES.map((label, i) => ({ label, on: i === this.state.size, pick: () => set({ size: i }) })),
-      add, buy: mine ? mine + ' in your net. Add another' : 'Add to net'
+      add, told: told ? 1 : 0, buy: told ? 'Added to your net' : 'Add to net'
     };
   }
 }

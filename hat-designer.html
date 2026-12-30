@@ -143,6 +143,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 .put{min-height:46px}
 }
 /* end computers */
+/* For a moment after a tap, the button only confirms. */
+.put[data-told="1"]{background:#DAEFFF!important;color:#111111!important;cursor:default;transition:none!important}
 </style>
 </head>
 <body>
@@ -241,7 +243,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 <sc-if value="{{showPicker}}" hint-placeholder-val="{{ false }}"><label class="any" style="display: flex; align-items: center; gap: 12px; margin-top: 12px; min-height: 46px; font-weight: 500; cursor: pointer"><input type="color" value="{{pickerValue}}" onChange="{{setCustom}}" style="width: 72px; height: 46px; box-sizing: border-box; padding: 4px; border: 1px solid #111111; border-radius: 0; background: #FFFFFF; cursor: pointer">Or pick any color</label></sc-if>
 <sc-if value="{{clash}}" hint-placeholder-val="{{ false }}"><p class="clash" role="status" style="margin: 14px 0 0; padding: 12px 14px; border-radius: 0; background: #FDE9B0; font-weight: 500">{{clashText}}</p></sc-if>
 </div>
-<button type="button" class="put" onClick="{{addToCart}}">{{buy}}</button>
+<button type="button" class="put" data-told="{{told}}" aria-live="polite" onClick="{{addToCart}}">{{buy}}</button>
 </section>
 </main>
 
@@ -432,7 +434,7 @@ class Component extends DCLogic {
     if (near(hexOf(s.mark), top)) lost.push('the star & stick');
     const count = raw.items.reduce((n, h) => n + h.qty, 0);
     const title = 'Custom hat. ' + ({ cotton: 'One color', two: 'Two tone', cord: 'Corduroy' })[type] + ' in ' + hatName + ', ' + nameOf(s.word) + ' lettering, ' + nameOf(s.mark) + ' star & stick';
-    const mine = (raw.items.find((h) => h.name === title) || {}).qty || 0;
+    const told = raw.told === title;
     const pickHat = () => set({ part: s.type });
     return {
       summary, qty: s.qty,
@@ -440,7 +442,7 @@ class Component extends DCLogic {
       // Already on this page: just close, so the hat in progress is kept.
       menuStay: (e) => { e.preventDefault(); e.stopPropagation(); set({ menu: false }); },
       menuKey: (e) => { if (e.key === 'Escape') set({ menu: false }); },
-      cartHas: count > 0, pucks: Array(Math.min(count, 120)).fill(0), cartCount: count, cartLabel: count === 0 ? 'empty' : count === 1 ? '1 item' : count + ' items', buy: mine ? mine + ' in your net. Add another' : 'Add to net',
+      cartHas: count > 0, pucks: Array(Math.min(count, 120)).fill(0), cartCount: count, cartLabel: count === 0 ? 'empty' : count === 1 ? '1 item' : count + ' items', told: told ? 1 : 0, buy: told ? 'Added to your net' : 'Add to net',
       dyes: [crown, brim, hexOf(s.word), hexOf(s.mark), strap, type === 'cord' ? 1 : 0].join(' '),
       frontOp: s.view === 'front' ? 1 : 0, sideOp: s.view === 'side' ? 1 : 0, frontEv: s.view === 'front' ? 'auto' : 'none', sideEv: s.view === 'side' ? 'auto' : 'none', backOp: s.view === 'back' ? 1 : 0, backEv: s.view === 'back' ? 'auto' : 'none',
       views: [['front', 'Front'], ['side', 'Side'], ['back', 'Back']].map((v) => ({ label: v[1], ...look(s.view === v[0]), pick: () => set({ view: v[0] }) })),
@@ -468,9 +470,11 @@ class Component extends DCLogic {
       reset: () => set({ ...START }),
       less: () => set({ qty: Math.max(1, s.qty - 1) }), more: () => set({ qty: s.qty + 1 }),
       addToCart: () => {
+        if (told) return;
         const now = readCart(), was = now.find((h) => h.name === title);
         if (was) was.qty += 1; else now.push({ name: title, crown: top, brim: isTwo ? hat[3] : hat[1], qty: 1 });
-        saveCart(now); set({ items: now });
+        saveCart(now); set({ items: now, told: title });
+        clearTimeout(this.tell); this.tell = setTimeout(() => set({ told: null }), 2500);
         const root = document.querySelector('.shot');
         if (!was && root) photo(root, 416).then((img) => { const later = readCart(), it = later.find((h) => h.name === title); if (it) { it.img = img; if (saveCart(later)) set({ items: later }); } }).catch(() => {});
       }
