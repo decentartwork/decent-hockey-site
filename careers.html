@@ -19,6 +19,7 @@ header a:hover,header a:active{color:#45ADFF!important}
 button{font-family:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid #1F4FC4;outline-offset:3px}
 header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
+.menu a{text-transform:uppercase;letter-spacing:.04em;font-size:15px}
 .menu a:hover,.menu a:focus-visible,.menu a:active{background:#45ADFF!important;color:#111111!important;outline:0}
 .go{transition:background-color .15s ease,color .15s ease}
 .go:hover,.go:active{background:#45ADFF!important;color:#111111!important}
@@ -97,16 +98,17 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .foot h2{letter-spacing:.01em}
 .foot button{text-transform:uppercase;letter-spacing:.04em}
 .foot input{letter-spacing:0;text-transform:none}
-.foot input::placeholder{text-transform:uppercase;letter-spacing:.03em;font-size:13px}
+.foot input::placeholder{text-transform:none}
 .foot nav{grid-template-columns:repeat(3,auto);align-items:start}
 .foot nav a{line-height:1.3}
 @media (max-width:909px){.foot{font-size:clamp(11.5px,3.1vw,14px)}.foot h2{font-size:34px}.foot label,.foot .say{font-size:13px}.foot button{font-size:14px;padding:0 20px}.foot .base{font-size:12px}.foot nav{justify-content:space-between;column-gap:14px;max-width:520px}}
 @media (min-width:910px){.foot{font-size:12.5px}.foot h2{font-size:36px}.foot label,.foot .say,.foot .base{font-size:11.5px}.foot button{font-size:12.5px}.foot nav{column-gap:52px}}
+.foot form{margin-top:0}
 /* end foot3 */
 </style>
 <footer class="foot"><div class="in">
-<section><h2>Email updates</h2>
-<form id="join" novalidate><label for="mail">Email</label><div class="line"><input id="mail" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com"><button type="submit">Sign up</button></div><p class="say" role="status"></p></form></section>
+<section aria-label="Email sign up">
+<form id="join" novalidate><div class="line"><input id="mail" type="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="email address"><button type="submit">Sign up</button></div><p class="say" role="status"></p></form></section>
 <div class="side"><nav aria-label="Footer">
 <div><a href="team-store">Team Store</a><a href="hometown-hats">Hometown Hats</a><a href="hat-designer">Customize</a><a href="gallery">Gallery</a></div>
 <div><a href="help">Help</a><a href="about">About</a><a href="careers" aria-current="page">Careers</a><a href="account">My account</a></div>
