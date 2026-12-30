@@ -106,6 +106,17 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .pucks{width:calc(100cqw - 99.6px - var(--rw) - 16.25px - 2*var(--side))}
 @media (min-width:910px) and (min-height:501px){.top{--rw:76px}.region{margin-left:12px}.region>button svg{display:block}.region>div button{padding:0 28px}.pucks{width:calc(100cqw - 101.4px - var(--rw) - 22.25px - 2*var(--side))}}
 /* end region */
+/* Hover: another shot of the item fades in. Touch screens never load it. */
+.pic{position:relative}
+.pic .alt{display:none}
+@media (hover:hover){
+.pic .alt{display:block;position:absolute;opacity:0;transition:opacity .3s ease,transform .5s cubic-bezier(.2,.9,.25,1.15)}
+.pic .alt.side{top:50%;left:50%;width:71%!important;transform:translate(-50%,-50%)!important}
+.pic .alt.close{inset:0;width:100%!important;height:100%!important;object-fit:cover;transform:none!important}
+.wall a:hover .pic .alt,.wall a:focus-visible .pic .alt{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){.pic .alt{transition:none}}
+/* end hover */
 </style>
 </head>
 <body>
@@ -153,18 +164,19 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .foot .lead svg{display:block;height:44px;width:auto;overflow:visible}
 @media (min-width:910px){.foot .lead{margin-bottom:34px}.foot .lead svg{height:52px}}
 /* end footd */
-/* Desktop: a shorter footer. The icons share the last line with the copyright, and the edges line up with the header. */
+/* Desktop: a shorter footer. The icons sit under the email box, across from the copyright, and the edges line up with the header. */
 @media (min-width:910px){
 .foot{padding:30px 26.75px 24px 28px!important}
-.foot .in{max-width:none!important;row-gap:20px!important}
+.foot .in{grid-template-columns:minmax(0,1fr) auto!important;max-width:none!important;row-gap:20px!important}
 .foot .lead{margin-bottom:18px}
 .foot nav{margin-top:-5px!important}
 .foot nav a{min-height:31px;white-space:nowrap}
 .foot nav{column-gap:clamp(24px,2.8vw,52px)}
 .foot .say:empty{min-height:0;margin:0}
-.foot .side{position:relative}
-.foot .social{position:absolute;top:calc(100% + 20px);left:0;margin:0!important}
-.foot .base{min-height:21px;align-items:center!important}
+.foot .in{position:relative}
+.foot .side{position:static}
+.foot .social{position:absolute;bottom:0;left:-2px;margin:0!important}
+.foot .base{grid-column:2!important;min-height:21px;align-items:center!important}
 }
 /* end footshort */
 </style>
@@ -268,8 +280,8 @@ document.getElementById('join').addEventListener('submit', (e) => {
 <main class="shop">
 <h1>Team Store</h1>
 <div class="wall">
-<a href="team-hat"><span class="pic"><img src="assets/team/official-thumb-68146f.webp" alt="" width="1080" height="994"></span><b>Official Decent team hat</b></a>
-<a href="team-tee"><span class="pic tee"><img src="assets/team/tee-thumb-40b8cb.webp" alt="" width="1440" height="1326"></span><b>Decent Hockey tee</b></a>
+<a href="team-hat"><span class="pic"><img src="assets/team/official-thumb-68146f.webp" alt="" width="1080" height="994"><img class="alt side" loading="lazy" src="assets/team/official-side-clean-1ca2e6.webp" alt="" width="1080" height="994"></span><b>Official Decent team hat</b></a>
+<a href="team-tee"><span class="pic tee"><img src="assets/team/tee-thumb-40b8cb.webp" alt="" width="1440" height="1326"><img class="alt close" loading="lazy" src="assets/team/tee-close-9e1eae.webp" alt="" width="1800" height="1657"></span><b>Decent Hockey tee</b></a>
 </div>
 </main>
 <div class="ticker"><i>Intermission. Ordering opens soon.</i><div aria-hidden="true"><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b></div></div>
