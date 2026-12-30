@@ -255,9 +255,9 @@ main .go{font-size:14px!important}
 /* The links set the height of the footer. */
 @media (min-width:910px){.foot .in>section{padding-bottom:0!important}.foot .lead{margin-bottom:0!important}}
 /* end social */
-/* 2rem more room, with everything sitting toward the top. */
-.foot{padding-top:40px!important;padding-bottom:calc(52px + 4rem + env(safe-area-inset-bottom))!important}
-@media (min-width:910px){.foot{padding-top:30px!important;padding-bottom:calc(24px + 4rem)!important}}
+/* 2rem more room was too much below: the space above and below now matches. */
+.foot{padding-top:40px!important;padding-bottom:calc(36px + env(safe-area-inset-bottom))!important}
+@media (min-width:910px){.foot{padding-top:30px!important;padding-bottom:30px!important}}
 /* end room */
 /* The footer star is the size of the one in the header, level with the top of the words beside it. */
 .foot .lead svg{height:29.3px!important}
