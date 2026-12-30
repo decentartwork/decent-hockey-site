@@ -199,6 +199,11 @@ main .go{font-size:14px!important}
 .foot .pitch a{height:auto!important}
 @media (min-width:910px){.foot .pitch{top:0!important;height:52px}.foot .pitch p{line-height:1.577!important;margin:-.315em 0 -.45em!important}}
 /* end optical */
+/* Instagram and TikTok fill the open spot in the middle column. */
+.foot nav .social{position:static!important;display:flex;align-items:center;gap:18px!important;min-height:43px;margin:0 0 0 -2.5px!important}
+.foot nav .social svg{width:22px!important;height:22px!important}
+@media (min-width:910px){.foot nav .social{min-height:26px;gap:16px!important}.foot nav .social svg{width:20px!important;height:20px!important}.foot .in>section{padding-bottom:0!important}.foot .lead{margin-bottom:0!important}}
+/* end social */
 /* end third */
 /* end footshort */
 </style>
@@ -208,10 +213,9 @@ main .go{font-size:14px!important}
 <div class="pitch"><p><span>Subscribe to our newsletter for</span> <span>the latest news, updates, and</span> <span>exclusive offers from Decent.</span></p><a href="subscribe">Sign Up</a></div></section>
 <div class="side"><nav aria-label="Footer">
 <div><a href="team-store">Team Store</a><a href="hometown-hats">Hometown Hats</a><a href="hat-designer">Customize</a><a href="gallery">Gallery</a></div>
-<div><a href="about">About</a><a href="account">My Account</a><a href="shipping">Shipping</a></div>
+<div><a href="about">About</a><a href="account">My Account</a><a href="shipping">Shipping</a><ul class="social" aria-label="Social media"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" role="img" aria-label="Instagram"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" role="img" aria-label="TikTok"><path d="M13.4 2.2v13.2a4.6 4.6 0 1 1-4.6-4.6M13.4 2.2c.4 3.5 2.8 5.8 6.4 6"/></svg></li></ul></div>
 <div><a href="returns">Returns</a><a href="terms">Terms &amp; Conditions</a><a href="privacy">Privacy Policy</a><span class="copy">&copy; Decent Hockey&nbsp;2026</span></div>
-</nav>
-<ul class="social" aria-label="Social media"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" role="img" aria-label="Instagram"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" role="img" aria-label="TikTok"><path d="M13.4 2.2v13.2a4.6 4.6 0 1 1-4.6-4.6M13.4 2.2c.4 3.5 2.8 5.8 6.4 6"/></svg></li></ul></div>
+</nav></div>
 </div></footer>
 <!-- /footer -->
 <template id="page">
@@ -239,11 +243,12 @@ main .go{font-size:14px!important}
 <sc-if value="{{full}}" hint-placeholder-val="{{ false }}"><div style="width: 100%; max-width: 760px; margin: 0 auto">
 <h1 style="margin: 0 0 22px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(42px, 10vw, 60px); letter-spacing: -0.01em; line-height: 1">Your net</h1>
 <sc-for list="{{hats}}" as="h" hint-placeholder-count="1"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; padding: clamp(28px, 4vw, 42px) 0; border-top: 6px solid #C8102E">
-<sc-if value="{{h.img}}" hint-placeholder-val="{{ false }}"><img src="{{h.img}}" alt="" width="1080" height="994" style="display: block; flex: none; width: 104px; height: auto; background: #E8E8E8"></sc-if><sc-if value="{{h.plain}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" viewBox="-20 -70 1560 1160" style="display: block; flex: none; width: 84px; height: auto"><g stroke="#111111" stroke-width="34" stroke-linejoin="round">
-<path fill="{{h.crown}}" d="M1486 369L1458 307L1402 233L1326 164L1226 105L1170 83L1050 50L894 30L786 43L601 92L525 126L430 190L386 244L344 331L332 418L332 490L346 617L344 644L1116 964L1257 866L1339 847L1426 805L1463 787L1500 722L1507 471L1496 402Z"></path>
-<path fill="{{h.crown}}" d="M940 55L898 30L852 47L751 59L673 78L551 122L495 148L431 190L406 217L359 291L340 351L331 450L346 633L340 657L325 675L351 739L373 768L396 789L457 819L521 838L710 870L808 877L913 878L1147 860L1133 680L1131 453L1108 294L1076 223L1043 170L953 76Z"></path>
-<path fill="{{h.brim}}" d="M13 843L13 863L35 900L59 919L111 948L200 982L312 1013L442 1039L570 1056L684 1063L749 1062L856 1051L944 1032L1005 1013L1116 964L1264 863L1259 848L1135 864L983 876L827 879L699 870L580 852L477 827L400 793L372 768L348 736L324 676L157 737L90 767L40 800L22 821Z"></path>
-<ellipse fill="{{h.brim}}" cx="897" cy="20" rx="115" ry="62"></ellipse>
+<sc-if value="{{h.img}}" hint-placeholder-val="{{ false }}"><img src="{{h.img}}" alt="" width="1080" height="994" style="display: block; flex: none; width: 104px; height: auto; background: #E8E8E8"></sc-if><sc-if value="{{h.plain}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" viewBox="54 154 940 676" style="display: block; flex: none; width: 84px; height: auto"><g stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke="#111111">
+<path vector-effect="non-scaling-stroke" fill="{{h.crown}}" d="M606 190C505 197 420 224 352 270C300 306 276 362 269 430C264 490 268 540 270 590C286 640 342 666 420 682C530 702 650 709 760 698C810 696 862 694 915 676C935 667 950 655 960 643C974 624 980 602 979 560C983 500 982 440 966 395C937 320 862 255 762 220C712 203 652 192 606 190Z"></path>
+<path vector-effect="non-scaling-stroke" fill="{{h.crown}}" d="M606 190C505 197 420 224 352 270C300 306 276 362 269 430C264 490 268 540 270 590C286 640 342 666 420 682C530 702 650 709 760 698C762 600 760 500 746 402C733 318 692 236 630 193Z"></path>
+<path vector-effect="non-scaling-stroke" fill="{{h.brim}}" d="M270 586C196 602 128 627 90 656C64 677 64 702 86 720C152 766 282 807 430 815C562 821 682 800 752 760C790 737 815 713 833 693C808 695 784 696 760 698C650 709 530 702 420 682C342 666 286 640 270 586Z"></path>
+<path vector-effect="non-scaling-stroke" fill="none" stroke-width=".7" d="M76 694C150 742 288 784 434 793C566 799 680 779 756 738M590 206C528 236 474 280 424 328M804 298A13 10 25 1 0 822 311A13 10 25 1 0 804 298"></path>
+<path vector-effect="non-scaling-stroke" fill="{{h.brim}}" d="M566 200C564 176 582 164 607 164C632 164 650 176 648 200C634 212 580 212 566 200Z"></path>
 </g></svg></sc-if>
 <p style="flex: 1 1 200px; margin: 0; font-size: 15px; line-height: 1.4">{{h.name}}</p>
 <div class="row" style="display: flex; align-items: center; gap: 14px">
