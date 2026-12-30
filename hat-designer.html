@@ -399,7 +399,7 @@ const CORD = [['black','#111111','#0A0A0A'],['navy','#253362'],['slate blue','#5
 const CREAM = '#F6EAD7', CREAM_DYE = '#FBF0DC';
 const TWO = [['java','#4E3324','#442412'],['black','#111111','#070707'],['navy','#232025','#110E14'],['slate blue','#606A8C','#59648C'],['hunter','#37462D','#293A1D'],['cactus','#68542C','#624B1C'],['canyon','#BA8D43','#C28D37'],['sun','#E7B323','#F7BA11'],['rust','#893C1E','#892F0B'],['pompeii','#A72F20','#AC1F0E'],['jam','#862C2B','#851C1B'],['moonstone','#AEA1D3','#B4A5DF']].map((b) => ['cream', b[0], CREAM, b[1], CREAM_DYE, b[2]]).concat([['cactus','dune','#7D683A','#A96C4F','#80662D','#AE6745'],['dune','black','#B77C5A','#111111','#C77F55','#070707'],['hunter','navy','#3A4D35','#27242F','#2D4527','#16121F']]);
 const LISTS = { cotton: COTTON, two: TWO, cord: CORD };
-const START = { view: 'front', part: 'cotton', type: 'cotton', cotton: 0, two: 0, cord: 0, word: 'auto', mark: 'auto', qty: 1 };
+const START = { view: 'side', part: 'cotton', type: 'cotton', cotton: 0, two: 0, cord: 0, word: 'auto', mark: 'auto', qty: 1 };
 const hexOf = (c) => HEX[c] || c;
 const nameOf = (c) => HEX[c] ? c : 'custom ' + c;
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
