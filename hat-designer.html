@@ -24,6 +24,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 .menu a{text-transform:uppercase;letter-spacing:.04em;font-size:15px}
 .menu a:hover,.menu a:focus-visible,.menu a:active{background:#71C1FE!important;color:#111111!important;outline:0}
 .ly{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dot::-webkit-color-swatch-wrapper{padding:0}
+.dot::-webkit-color-swatch{border:0;border-radius:50%}
+.dot::-moz-color-swatch{border:0;border-radius:50%}
 .put{align-self:flex-start;width:100%;max-width:360px;min-height:54px;padding:0 24px;border:0;border-radius:0;background:#111111;color:#FFFFFF;font-size:16px;font-weight:500;letter-spacing:.02em;transition:background-color .15s ease,color .15s ease}
 .put:active{background:#71C1FE;color:#111111}
 @media (hover:hover){.put:hover{background:#71C1FE;color:#111111}}
@@ -57,10 +60,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 .logos button>span{width:20px!important;height:20px!important}
 .now{order:2;flex:1 1 0;min-width:0;margin:0!important;font-size:21px!important;line-height:36px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .any{order:3;flex:none;margin:0!important;min-height:36px!important;gap:8px!important;font-size:13px;white-space:nowrap;flex-direction:row-reverse}
-.any input{width:48px!important;height:36px!important}
+.any input{width:36px!important;height:36px!important}
 .sw{order:4;grid-template-columns:repeat(9,minmax(0,1fr))!important;grid-auto-rows:44px;min-height:93px;align-content:start;gap:5px!important;margin:0!important}
 .sw>div>span{display:none}
-.sw button{height:44px!important}
+.sw button{width:min(44px,100%)!important;height:auto!important}
+.sw>div{justify-content:center}
 .sw svg{width:20px!important;height:20px!important}
 .slim{display:inline}
 .hint{order:5;margin:0!important;font-size:13px!important;line-height:17px!important;min-height:17px}
@@ -68,7 +72,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 .clash{order:5;flex:0 0 100%;box-sizing:border-box;min-height:36px;margin:0!important;padding:8px 10px!important;font-size:13px;line-height:20px}
 .opts:has(.clash) .hint{display:none}
 }
-@media (max-width:909px) and (max-height:680px){.opts{gap:6px!important;padding:8px 14px!important;max-height:68%}.types button,.logos button{min-height:39px!important}.sw{grid-auto-rows:39px;min-height:83px}.sw button{height:39px!important}.put{min-height:42px}.now{line-height:32px!important}.any,.any input{min-height:32px!important;height:32px!important}}
+@media (max-width:909px) and (max-height:680px){.opts{gap:6px!important;padding:8px 14px!important;max-height:68%}.types button,.logos button{min-height:39px!important}.sw{grid-auto-rows:39px;min-height:83px}.sw button{width:min(39px,100%)!important}.put{min-height:42px}.now{line-height:32px!important}.any,.any input{min-height:32px!important;height:32px!important}.any input{width:32px!important}}
 @media (max-width:909px) and (max-height:580px){.hint{display:none}.clash{position:absolute;z-index:2;top:4px;left:14px;right:14px;min-height:0;padding:2px 8px!important;font-size:13px;line-height:18px}}
 @media (max-width:359px){.types svg{display:none!important}.tools button{padding:0 8px!important;font-size:13px!important}.tools>button:last-child{padding:0!important}.logos button{font-size:13px!important}.now{font-size:18px!important}.any{font-size:0}}
 @media (max-height:500px) and (min-width:560px){
@@ -116,7 +120,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4F
 .sw{margin-top:8px!important}
 .sw button{height:clamp(40px,calc(40px + (100vh - 900px)*.1),56px)!important}
 .any{position:absolute;top:0;right:0;margin:0!important;min-height:34px!important;gap:8px!important;font-size:14px;flex-direction:row-reverse}
-.any input{width:52px!important;height:34px!important}
+.any input{width:34px!important;height:34px!important}
 .clash{margin:8px 0 0!important;padding:8px 12px!important;font-size:14px;line-height:19px}
 .opts:has(.clash) .hint{display:none}
 .put{flex:none;min-height:50px}
@@ -343,10 +347,10 @@ document.getElementById('join').addEventListener('submit', (e) => {
 <h2 class="now" aria-live="polite" style="margin: 0 0 2px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 31px; letter-spacing: -0.01em; line-height: 1.05">{{colorLine}}</h2>
 <div class="sw" role="group" aria-label="{{swatchLabel}}" style="display: grid; grid-template-columns: repeat(6, minmax(44px, 1fr)); gap: 8px; margin-top: 14px">
 <sc-for list="{{swatches}}" as="w" hint-placeholder-count="18">
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><button type="button" aria-label="{{w.name}}" title="{{w.name}}" aria-pressed="{{w.on}}" onClick="{{w.pick}}" style="width: 100%; height: 50px; padding: 0; border: 1px solid #111111; border-radius: 0; background: {{w.hex}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" viewBox="0 0 24 24" style="width: 26px; height: 26px; opacity: {{w.tick}}"><path d="M4 13L10 19L20 6" fill="none" stroke="{{w.ink}}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><span aria-hidden="true" style="font-size: 13px; line-height: 1.15; text-align: center">{{w.short}}</span></div>
+<div style="min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px"><button type="button" aria-label="{{w.name}}" title="{{w.name}}" aria-pressed="{{w.on}}" onClick="{{w.pick}}" style="width: auto; height: 46px; aspect-ratio: 1; box-sizing: border-box; flex: none; padding: 0; border: 1px solid #111111; border-radius: 50%; background: {{w.hex}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" viewBox="0 0 24 24" style="width: 22px; height: 22px; opacity: {{w.tick}}"><path d="M4 13L10 19L20 6" fill="none" stroke="{{w.ink}}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><span aria-hidden="true" style="font-size: 13px; line-height: 1.15; text-align: center">{{w.short}}</span></div>
 </sc-for>
 </div>
-<sc-if value="{{showPicker}}" hint-placeholder-val="{{ false }}"><label class="any" style="display: flex; align-items: center; gap: 12px; margin-top: 12px; min-height: 46px; font-weight: 500; cursor: pointer"><input type="color" value="{{pickerValue}}" onChange="{{setCustom}}" style="width: 72px; height: 46px; box-sizing: border-box; padding: 4px; border: 1px solid #111111; border-radius: 0; background: #FFFFFF; cursor: pointer">Or pick any color</label></sc-if>
+<sc-if value="{{showPicker}}" hint-placeholder-val="{{ false }}"><label class="any" style="display: flex; align-items: center; gap: 12px; margin-top: 12px; min-height: 46px; font-weight: 500; cursor: pointer"><input type="color" value="{{pickerValue}}" onChange="{{setCustom}}" class="dot" style="width: 46px; height: 46px; box-sizing: border-box; padding: 0; border: 1px solid #111111; border-radius: 50%; background: #FFFFFF; cursor: pointer; overflow: hidden; -webkit-appearance: none; appearance: none">Or pick any color</label></sc-if>
 <sc-if value="{{clash}}" hint-placeholder-val="{{ false }}"><p class="clash" role="status" style="margin: 14px 0 0; padding: 12px 14px; border-radius: 0; background: #FDE9B0; font-weight: 500">{{clashText}}</p></sc-if>
 </div>
 <button type="button" class="put" data-told="{{told}}" aria-live="polite" onClick="{{addToCart}}">{{buy}}</button>
