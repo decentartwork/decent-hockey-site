@@ -160,6 +160,10 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .foot .pitch,.foot form{position:absolute;top:-2px;left:min(120px,calc(100vw - 854px))}
 .foot form{width:346px}
 }
+/* Outlined sign up button: no fill until a pointer or finger is on it. */
+.foot button{box-sizing:border-box;border:1px solid #71C1FE!important;background:transparent!important;color:#FFFFFF!important;transition:background-color .15s ease,color .15s ease}
+.foot button:active{background:#71C1FE!important;color:#111111!important}
+@media (hover:hover){.foot button:hover{background:#71C1FE!important;color:#111111!important}}
 /* end third */
 /* end footshort */
 </style>
