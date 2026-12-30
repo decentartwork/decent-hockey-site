@@ -119,6 +119,10 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .pic .alt.close{inset:0;width:100%!important;height:100%!important;object-fit:cover;transform:none!important}
 .wall a:hover .pic .alt,.wall a:focus-visible .pic .alt{opacity:1}
 }
+/* Size and price under the name: on hover with a mouse, always on touch screens. The space is held so nothing jumps. */
+.wall small{display:flex;flex-wrap:wrap;gap:0 12px;margin-top:4px;font-size:14px;line-height:1.4}
+@media (min-width:910px){.wall small{font-size:15px}}
+@media (hover:hover){.wall small{opacity:0}.wall a:hover small,.wall a:focus-visible small{opacity:1}.wall a:hover b{text-decoration-thickness:1px}}
 /* end hover */
 </style>
 </head>
@@ -283,8 +287,8 @@ document.getElementById('join').addEventListener('submit', (e) => {
 <main class="shop">
 <h1>Team Store</h1>
 <div class="wall">
-<a href="team-hat"><span class="pic"><img src="assets/team/official-thumb-68146f.webp" alt="" width="1080" height="994"><img class="alt side" loading="lazy" src="assets/team/official-side-clean-1ca2e6.webp" alt="" width="1080" height="994"></span><b>Official Decent team hat</b></a>
-<a href="team-tee"><span class="pic tee"><img src="assets/team/tee-thumb-40b8cb.webp" alt="" width="1440" height="1326"><img class="alt close" loading="lazy" src="assets/team/tee-close-9e1eae.webp" alt="" width="1800" height="1657"></span><b>Decent Hockey tee</b></a>
+<a href="team-hat"><span class="pic"><img src="assets/team/official-thumb-68146f.webp" alt="" width="1080" height="994"><img class="alt side" loading="lazy" src="assets/team/official-side-clean-1ca2e6.webp" alt="" width="1080" height="994"></span><b>Official Decent team hat</b><small class="buy"><span>Snapback</span><span>$40.00 USD</span></small></a>
+<a href="team-tee"><span class="pic tee"><img src="assets/team/tee-thumb-40b8cb.webp" alt="" width="1440" height="1326"><img class="alt close" loading="lazy" src="assets/team/tee-close-9e1eae.webp" alt="" width="1800" height="1657"></span><b>Decent Hockey tee</b><small class="buy"><span>S-XXXL</span><span>$38.00 USD</span></small></a>
 </div>
 </main>
 <div class="ticker"><i>Intermission. Ordering opens soon.</i><div aria-hidden="true"><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b></div></div>
