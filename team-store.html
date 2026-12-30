@@ -106,16 +106,19 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .pucks{width:calc(100cqw - 99.6px - var(--rw) - 16.25px - 2*var(--side))}
 @media (min-width:910px) and (min-height:501px){.top{--rw:76px}.region{margin-left:12px}.region>button svg{display:block}.region>div button{padding:0 28px}.pucks{width:calc(100cqw - 101.4px - var(--rw) - 22.25px - 2*var(--side))}}
 /* end region */
-/* Hover: another shot of the item fades in. Touch screens never load it. */
+/* Hover: the photo swaps to another shot of the item, with no motion. Touch screens never load it. */
 .pic{position:relative}
 .pic .alt{display:none}
 @media (hover:hover){
-.pic .alt{display:block;position:absolute;opacity:0;transition:opacity .3s ease,transform .5s cubic-bezier(.2,.9,.25,1.15)}
-.pic .alt.side{top:50%;left:50%;width:71%!important;transform:translate(-50%,-50%)!important}
+.pic .alt{display:block;position:absolute;opacity:0}
+.pic img{transition:none!important}
+.wall a:hover .pic img,.wall a:active .pic img{transform:translate(1.5%,1%)!important}
+.wall a:hover .pic.tee img,.wall a:active .pic.tee img{transform:none!important}
+@media (max-width:909px){.wall a:hover .pic img,.wall a:active .pic img{transform:none!important}}
+.wall a .pic .alt.side,.wall a:hover .pic .alt.side,.wall a:active .pic .alt.side{top:50%;left:50%;width:71%!important;transform:translate(-50%,-50%)!important}
 .pic .alt.close{inset:0;width:100%!important;height:100%!important;object-fit:cover;transform:none!important}
 .wall a:hover .pic .alt,.wall a:focus-visible .pic .alt{opacity:1}
 }
-@media (prefers-reduced-motion:reduce){.pic .alt{transition:none}}
 /* end hover */
 </style>
 </head>
