@@ -174,6 +174,68 @@ document.getElementById('join').addEventListener('submit', (e) => {
 });
 </script>
 <!-- /footer -->
+<!-- roster -->
+<style>
+.roster{position:fixed;left:0;right:0;bottom:var(--lift,0px);z-index:8;box-sizing:border-box;padding:16px 28px;background:#FFFFFF;color:#111111;border-top:1px solid #111111;font-family:Syne,'Helvetica Neue',Arial,sans-serif;font-weight:500;visibility:hidden;transform:translateY(calc(100% + var(--lift,0px)));transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+.roster[hidden]{display:none}
+.roster.up{visibility:visible;transform:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.roster .in{display:flex;align-items:center;justify-content:center;gap:16px 56px;padding:0 48px}
+.roster h2{margin:0;font:400 28px/1.05 'Instrument Serif',Georgia,serif;letter-spacing:-.01em}
+.roster p{margin:4px 0 0;font-size:14px;line-height:1.35}
+.roster form{flex:0 1 360px;margin:0}
+.roster .line{display:flex}
+.roster input{flex:1 1 0;min-width:0;height:44px;box-sizing:border-box;padding:0 14px;border:1px solid #111111;border-right:0;border-radius:0;background:#FFFFFF;color:#111111;font:500 16px Syne,'Helvetica Neue',Arial,sans-serif}
+.roster input::placeholder{color:#5C6166;opacity:1}
+.roster button{border:0;border-radius:0;cursor:pointer}
+.roster .go{flex:none;display:grid;place-items:center;width:52px;height:44px;padding:0;background:#111111;color:#FFFFFF;transition:background-color .15s ease,color .15s ease}
+.roster .go:active{background:#45ADFF;color:#111111}
+@media (hover:hover){.roster .go:hover{background:#45ADFF;color:#111111}}
+.roster .say:empty{display:none}
+.roster .x{position:absolute;top:50%;right:16px;width:44px;height:44px;margin-top:-22px;padding:14px;background:none;color:#111111}
+.roster .x svg{display:block;width:16px;height:16px}
+.roster input:focus-visible,.roster button:focus-visible{outline:3px solid #45ADFF;outline-offset:2px}
+@media (max-width:760px){
+.roster{padding:16px 20px calc(18px + env(safe-area-inset-bottom))}
+.roster .in{display:block;padding:0}.roster h2{padding-right:40px;font-size:26px}.roster form{margin-top:12px}
+.roster .x{top:4px;right:6px;margin:0}
+}
+@media (prefers-reduced-motion:reduce){.roster,.roster.up{transition:none}}
+</style>
+<!-- The words in the email bar. -->
+<section class="roster" aria-label="Email sign up" hidden>
+<div class="in"><div><h2>Get on the roster</h2><p>First word on new hats and when ordering opens.</p></div>
+<form novalidate><div class="line"><input type="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="email address"><button class="go" type="submit" aria-label="Sign up"><svg aria-hidden="true" width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7H19M13 1L19 7L13 13"></path></svg></button></div><p class="say" role="status"></p></form></div>
+<button class="x" type="button" aria-label="Close email sign up"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M1 1L17 17M17 1L1 17" fill="none" stroke="currentColor" stroke-width="2"></path></svg></button>
+</section>
+<script>
+// Slides up once the page settles. Closing it keeps it closed on every page. It steps aside at the footer, which has the same form.
+(() => {
+  const bar = document.querySelector('.roster'), key = 'decent-roster';
+  try { if (localStorage.getItem(key)) return; } catch (e) {}
+  let closed = false, foot = false;
+  const place = () => {
+    const t = document.querySelector('.ticker');
+    // Rests on top of the yellow banner while that is at the bottom of the screen, then settles down as it scrolls away.
+    const h = t ? t.offsetHeight : 0, off = t ? Math.abs(document.documentElement.clientHeight - t.getBoundingClientRect().bottom) : 0;
+    bar.style.setProperty('--lift', Math.max(0, h - off) + 'px');
+    bar.classList.toggle('up', !closed && (!foot || bar.contains(document.activeElement)));
+  };
+  setTimeout(() => {
+    bar.hidden = false; bar.offsetHeight; place(); addEventListener('resize', place); addEventListener('scroll', place, { passive: true });
+    new IntersectionObserver((es) => { foot = es[es.length - 1].isIntersecting; place(); }).observe(document.querySelector('#join'));
+  }, 2500);
+  const close = () => { closed = true; place(); try { localStorage.setItem(key, 'closed'); } catch (e) {} };
+  bar.querySelector('.x').addEventListener('click', close);
+  bar.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  // There is no mailing list behind this yet, so it says so and never pretends an address was saved.
+  bar.querySelector('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const ok = /^\S+@\S+\.\S+$/.test(bar.querySelector('input').value.trim());
+    bar.querySelector('.say').textContent = ok ? 'Sign ups open soon. Your email was not saved, so check back.' : 'Enter a full email, like you@email.com.';
+  });
+})();
+</script>
+<!-- /roster -->
 <template id="page">
 <div style="min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #FFFFFF; color: #111111; font-family: Syne, 'Helvetica Neue', Arial, sans-serif; font-weight: 500; font-size: 16px">
 <header class="top" style="position: relative; z-index: 10; background: #111111; color: #FFFFFF; border-bottom: 17px solid #45ADFF; padding: 26px 26.75px 26px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; font-size: 20px; line-height: 1.1">
