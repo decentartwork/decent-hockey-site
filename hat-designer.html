@@ -616,6 +616,15 @@ app.componentDidMount();
 .promo-x{position:absolute;top:6px;right:6px;width:44px;height:44px;padding:13px;box-sizing:border-box;border:0;background:none;color:#FFFFFF}
 .promo-x:hover,.promo-x:active{color:#FFFFFF}.promo-x:focus-visible{outline-color:#FFFFFF;outline-offset:-4px}
 .promo-x svg{display:block;width:18px;height:18px}
+/* Phones: 30% smaller all round. */
+@media (max-width:760px) and (min-height:461px){
+.promo{width:min(294px,calc((100vw - 40px)*.7))}
+.promo-top{height:104px;border-bottom-width:4px}.promo-top svg{height:57px}
+.promo h2{padding:20px 16px 0;font-size:31px}
+.promo p{margin-top:8px;padding:0 14px;font-size:13px;line-height:1.4}
+.promo-go{width:calc(100% - 32px);min-height:44px;margin:16px 16px 18px;font-size:14px}
+.promo-x{top:0;right:0}.promo-x svg{width:14px;height:14px}.promo-x{padding:15px}
+}
 @media (max-height:460px){.promo-top{height:76px}.promo-top svg{height:46px}.promo h2{padding-top:18px;font-size:32px}.promo p{margin-top:8px}.promo-go{margin:16px 24px 18px;min-height:46px}}
 </style>
 <!-- The offer: heading, sentence and button. -->
