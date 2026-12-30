@@ -292,7 +292,7 @@ class Component extends DCLogic {
       menuKey: (e) => { if (e.key === 'Escape') set({ menu: false }); },
       cartHas: count > 0, pucks: Array(Math.min(count, 120)).fill(0), cartCount: count, cartLabel: count === 0 ? 'empty' : count === 1 ? '1 item' : count + ' items',
       empty: count === 0, full: count > 0,
-      hats: items.map((h, i) => ({ ...h, img: /official-front/.test(h.img || '') ? 'assets/team/official-front-clean-blue-0069a8.webp' : /tee-front/.test(h.img || '') ? 'assets/team/tee-front-clean-blue-a1495c.webp' : /assets\/team\/|^data:image\/jpeg/.test(h.img || '') ? h.img : '', plain: !/assets\/team\/|^data:image\/jpeg/.test(h.img || ''), less: () => qty(i, -1), more: () => qty(i, 1), remove: () => keep(items.filter((_, k) => k !== i)) }))
+      hats: items.map((h, i) => ({ ...h, img: /official-front/.test(h.img || '') ? 'assets/team/official-front-clean-blue-0069a8.webp' : /tee-front/.test(h.img || '') ? 'assets/team/tee-front-big-41e834.webp' : /assets\/team\/|^data:image\/jpeg/.test(h.img || '') ? h.img : '', plain: !/assets\/team\/|^data:image\/jpeg/.test(h.img || ''), less: () => qty(i, -1), more: () => qty(i, 1), remove: () => keep(items.filter((_, k) => k !== i)) }))
     };
   }
 }
