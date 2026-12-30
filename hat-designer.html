@@ -543,7 +543,7 @@ const TWO = [['java','#4E3324','#442412'],['black','#111111','#070707'],['navy',
 // Corduroy is hidden for now. Change false to true to bring it back everywhere.
 const SHOW_CORDUROY = false;
 const LISTS = { cotton: COTTON, two: TWO, cord: CORD };
-const START = { view: 'side', part: 'cotton', type: 'cotton', cotton: 0, two: 0, cord: 0, word: 'auto', mark: 'auto', qty: 1 };
+const START = { view: 'front', part: 'cotton', type: 'cotton', cotton: 0, two: 0, cord: 0, word: 'auto', mark: 'auto', qty: 1 };
 const hexOf = (c) => HEX[c] || c;
 const nameOf = (c) => HEX[c] ? c : 'custom ' + c;
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
