@@ -13,7 +13,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/decent-text.woff2?2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/decent-text.woff2?3" as="font" type="font/woff2" crossorigin>
 <style>
 /* Black below the banner, so Safari's bars blend with the header. */
 body{margin:0;background:#280E10}
@@ -147,7 +147,7 @@ main .go{font-size:14px!important}
 <!-- end button caps -->
 <style>
 /* Copy font: Padauk. The ascent and descent center its letters in buttons and rows. */
-@font-face{font-family:Padauk;font-style:normal;font-weight:400;font-display:swap;ascent-override:96%;descent-override:26%;line-gap-override:0%;src:url(assets/fonts/decent-text.woff2?2) format('woff2')}@font-face{font-family:Padauk;font-style:normal;font-weight:700;font-display:swap;ascent-override:96%;descent-override:26%;line-gap-override:0%;src:url(assets/fonts/decent-text-bold.woff2?2) format('woff2')}
+@font-face{font-family:Padauk;font-style:normal;font-weight:400;font-display:swap;ascent-override:96%;descent-override:26%;line-gap-override:0%;src:url(assets/fonts/decent-text.woff2?3) format('woff2')}@font-face{font-family:Padauk;font-style:normal;font-weight:700;font-display:swap;ascent-override:96%;descent-override:26%;line-gap-override:0%;src:url(assets/fonts/decent-text-bold.woff2?3) format('woff2')}
 /* Button and link case. For capitals, change capitalize and none here to uppercase. */
 .menu a,main button,.put,.buy,.cta,.go,.wip-go,.promo-go,.tools button,.see,.foot,.foot button{text-transform:none!important;letter-spacing:0!important}
 @media (max-width:389px){.views button{min-width:44px!important;padding:0 8px!important}}
@@ -193,6 +193,21 @@ nav.menu{display:none!important}
 .region>button{justify-content:flex-start!important}
 .region>div{left:-14px!important;right:auto!important;top:calc(100% + 16.5px)!important;width:calc(100% + 20px)!important;padding:0!important}
 .region>div button{gap:6px!important;padding:0 14px!important;min-height:46px}.region>div button[aria-pressed="true"]{display:none!important}
+</style>
+<style id="middle">
+/* menu in title case, bold */
+:is(.across a,.menu a,#_#_#_#_#_){text-transform:none!important;letter-spacing:.01em!important;font-size:15px!important;font-weight:700!important}
+:is(.region>button,.region>div button,#_#_#_#_#_){letter-spacing:.02em!important;font-size:14px!important}
+/* words dead center in every button: whole pixel line heights up and down, and the space after the last letter balanced on the left */
+:is(.tools button,.types button,.logos button,.views button,.cta,.put,.buy,.go,.wip-go,.promo-go,#sub button,.lbar a,.roster button,#_#_#_#_#_){text-indent:.05em!important}
+.views button{line-height:17px!important}
+@media(min-width:910px){.cta,.wip-go{line-height:14px!important}}
+@media(max-width:909px){.tools button,.types button,.logos button{line-height:14px!important}}
+/* no arrow on the country picker */
+:is(.region>button svg,#_#_#_#_#_){display:none!important}
+@media (min-width:910px) and (min-height:501px){.top{--rw:58px!important}}
+.logos button{padding-inline:12px!important}
+@media(max-width:909px){:is(.cta,.buy,.put,.wip-go,.promo-go,#_#_#_#_#_){font-size:13px!important}.logos button{padding-inline:6px!important}}
 </style>
 </head>
 <body>
@@ -427,7 +442,7 @@ nav.menu{display:none!important}
 <p>Snapback. One size fits most, about 22.8 in (58 cm) around. The snap at the back adjusts the fit.</p></div>
 </div>
 </main>
-<div class="ticker"><i>Intermission. Ordering opens soon.</i><div aria-hidden="true"><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b></div></div>
+<div class="ticker"><i>Off the ice. Ordering opens soon.</i><div aria-hidden="true"><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b></div></div>
 </div>
 </template>
 <script>

@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Decent HQ">
 <link rel="manifest" href="hq.webmanifest">
 <style>
-@font-face{font-family:Padauk;font-weight:400;font-display:swap;ascent-override:96%;descent-override:26%;line-gap-override:0%;src:url(assets/fonts/decent-text.woff2?2) format('woff2')}@font-face{font-family:Padauk;font-weight:700;font-display:swap;ascent-override:96%;descent-override:26%;line-gap-override:0%;src:url(assets/fonts/decent-text-bold.woff2?2) format('woff2')}
+@font-face{font-family:Padauk;font-weight:400;font-display:swap;ascent-override:96%;descent-override:26%;line-gap-override:0%;src:url(assets/fonts/decent-text.woff2?3) format('woff2')}@font-face{font-family:Padauk;font-weight:700;font-display:swap;ascent-override:96%;descent-override:26%;line-gap-override:0%;src:url(assets/fonts/decent-text-bold.woff2?3) format('woff2')}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#280E10;color:#F5F5F5;font:500 16px/1.5 Padauk,'Helvetica Neue',Arial,sans-serif}
 header{height:72px;padding:0 28px;display:flex;align-items:center;border-bottom:11px solid #71C1FE}
@@ -49,6 +49,21 @@ a:focus-visible{outline:3px solid #F5F5F5;outline-offset:3px}
 input,.go{border-radius:7px!important}.go{min-height:44px!important}
 :is(button:not(.t):not(.menu button):not(.sw button),.cta,.buy,.put,.go,.wip-go,.promo-go,#_#_#_#_){text-transform:uppercase!important;letter-spacing:.05em!important}
 :is(.buy,.cta,.put,.wip-go,.promo-go,main .go,#sub button,#_#_#_#_){font-size:13px!important}
+</style>
+<style id="middle">
+/* menu in title case, bold */
+:is(.across a,.menu a,#_#_#_#_#_){text-transform:none!important;letter-spacing:.01em!important;font-size:15px!important;font-weight:700!important}
+:is(.region>button,.region>div button,#_#_#_#_#_){letter-spacing:.02em!important;font-size:14px!important}
+/* words dead center in every button: whole pixel line heights up and down, and the space after the last letter balanced on the left */
+:is(.tools button,.types button,.logos button,.views button,.cta,.put,.buy,.go,.wip-go,.promo-go,#sub button,.lbar a,.roster button,#_#_#_#_#_){text-indent:.05em!important}
+.views button{line-height:17px!important}
+@media(min-width:910px){.cta,.wip-go{line-height:14px!important}}
+@media(max-width:909px){.tools button,.types button,.logos button{line-height:14px!important}}
+/* no arrow on the country picker */
+:is(.region>button svg,#_#_#_#_#_){display:none!important}
+@media (min-width:910px) and (min-height:501px){.top{--rw:58px!important}}
+.logos button{padding-inline:12px!important}
+@media(max-width:909px){:is(.cta,.buy,.put,.wip-go,.promo-go,#_#_#_#_#_){font-size:13px!important}.logos button{padding-inline:6px!important}}
 </style>
 </head>
 <body>
