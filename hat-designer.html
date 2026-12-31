@@ -252,8 +252,8 @@ dialog.promo{border-radius:7px!important;overflow:hidden!important}
 </style>
 <style>.foot .lead{display:flex!important;align-items:center;gap:14px;text-decoration:none}.foot .yr{font-size:clamp(9.5px,2.6vw,12px);line-height:1;white-space:nowrap}@media(min-width:910px){.foot .yr{font-size:11.5px}.foot .lead{height:40px;margin-top:0!important}.foot .side nav{align-content:center}.foot .pitch{left:120px!important}}</style>
 <style id="topnav">
-/* computers: the links run across the header. Phones keep the menu button. The hairline in the header color thins the letters, since this font has no light weight. */
-.across a,.menu a{font-weight:400!important;-webkit-text-stroke:.35px #280E10}.menu a:is(:hover,:active){-webkit-text-stroke:0}
+/* computers: the links run across the header. Phones keep the menu button. */
+.across a,.menu a{font-weight:700!important}
 .across{display:none}
 @media(min-width:910px){
 nav.menu{display:none!important}
@@ -266,11 +266,10 @@ nav.menu{display:none!important}
 <style id="country">
 /* the country picker matches the menu links. It opens to just the other country, lined up under this one. */
 .region{position:relative!important}
-:is(.region>button,.region>div button,#_#_#_#_){font-weight:400!important;font-size:13px!important;letter-spacing:.05em!important;-webkit-text-stroke:.35px #280E10}
+:is(.region>button,.region>div button,#_#_#_#_){font-weight:700!important;font-size:13px!important;letter-spacing:.05em!important}
 .region>button{justify-content:flex-start!important}
 .region>div{left:-14px!important;right:auto!important;top:calc(100% + 16.5px)!important;width:calc(100% + 20px)!important;padding:0!important}
 .region>div button{gap:6px!important;padding:0 14px!important;min-height:46px}.region>div button[aria-pressed="true"]{display:none!important}
-.region>div button:is(:hover,:focus-visible,:active){-webkit-text-stroke:0}
 </style>
 </head>
 <body>
