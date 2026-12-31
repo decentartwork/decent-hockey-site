@@ -77,6 +77,13 @@ main .go{font-size:14px!important}
 :is(h1,h2,h3,.wall b,.name,.sizes,.wip-h1,.wip-lead,.size-top b,.rows a,#_#_#_){font-size:17px!important;line-height:1.4!important;letter-spacing:0!important}
 @media(min-width:761px){dialog.promo p{font-size:17px!important}}
 </style>
+<style id="center">
+/* the words sit in the exact middle of the screen. The photo doesn't move. */
+.wip-main{height:calc(100*var(--v));padding:0 24px!important;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.wip .wip-lead{margin:6px 0 0}.wip .wip-go{margin-top:18px;min-height:44px!important;padding:0 22px!important;font-size:15px}
+@media(min-aspect-ratio:1001/1000){.wip .wip-go{min-height:40px!important}}
+@media(max-width:379px){:is(.wip-lead,#_#_#_#_){font-size:15px!important}.wip .wip-go{padding:0 18px!important;font-size:14px}}
+</style>
 </head>
 <body>
 <div class="wip" style="position: relative; min-height: 100vh; overflow: hidden; background: #E8E8E8; color: #280E10; font-weight: 700; font-family: Padauk,'Helvetica Neue',Arial,sans-serif">
