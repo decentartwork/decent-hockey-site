@@ -14,7 +14,6 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/decent-text.woff2?2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap">
 <style>
 /* Black below the banner, so Safari's bars blend with the header. */
 body{margin:0;background:#280E10}
@@ -119,6 +118,11 @@ main .go{font-size:14px!important}
 /* end one button */
 </style>
 <!-- end epilogue -->
+<style id="heads">
+/* every headline is the same size as the text, just bold */
+:is(h1,h2,h3,.wall b,.name,.sizes,.wip-h1,.wip-lead,.size-top b,.rows a,#_#_#_){font-size:17px!important;line-height:1.4!important;letter-spacing:0!important}
+@media(min-width:761px){dialog.promo p{font-size:17px!important}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -126,7 +130,7 @@ main .go{font-size:14px!important}
 <style>
 .foot{box-sizing:border-box;padding:52px 20px calc(40px + env(safe-area-inset-bottom));background:#280E10;color:#F5F5F5;font-family:Padauk,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:17px;line-height:1.4}
 .foot .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
-.foot h2{margin:0;font:400 36px/1.08 'Instrument Serif',Georgia,serif;letter-spacing:-.01em}
+.foot h2{margin:0;font:700 17px/1.4 Padauk,'Helvetica Neue',Arial,sans-serif;letter-spacing:0}
 .foot form{margin-top:20px}
 .foot label{display:block;margin-bottom:8px;font-size:15px}
 .foot .line{display:flex;max-width:460px}
@@ -265,7 +269,7 @@ main .go{font-size:14px!important}
 .roster[hidden]{display:none}
 .roster.up{visibility:visible;transform:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .roster .in{display:flex;align-items:center;justify-content:center;gap:16px 56px;padding:0 48px}
-.roster h2{margin:0;font:400 28px/1.05 'Instrument Serif',Georgia,serif;letter-spacing:-.01em}
+.roster h2{margin:0;font:700 17px/1.4 Padauk,'Helvetica Neue',Arial,sans-serif;letter-spacing:0}
 .roster p{margin:4px 0 0;font-size:14px;line-height:1.35}
 .roster form{flex:0 1 360px;margin:0}
 .roster .line{display:flex}
@@ -339,8 +343,8 @@ main .go{font-size:14px!important}
 </header>
 <main style="flex: 1 0 auto; display: flex; flex-direction: column; box-sizing: border-box; padding: 48px 28px 60px">
 <div style="margin: auto; max-width: 560px; text-align: center">
-<h1 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(36px, 11vw, 76px); letter-spacing: -0.01em; line-height: 1.02; white-space: nowrap">Privacy Policy</h1>
-<p style="margin: 20px 0 0; font-size: clamp(17px, 4.5vw, 20px); line-height: 1.55; white-space: nowrap">Coming before ordering opens.</p>
+<h1 style="margin: 0; font-family: Padauk,'Helvetica Neue',Arial,sans-serif; font-weight: 700; font-size: 17px; letter-spacing:0; line-height: 1.4; white-space: nowrap">Privacy Policy</h1>
+<p style="margin: 20px 0 0; font-size: 17px; line-height: 1.55; white-space: nowrap">Coming before ordering opens.</p>
 </div>
 </main>
 <div class="ticker"><i>Intermission. Ordering opens soon.</i><div aria-hidden="true"><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b></div></div>

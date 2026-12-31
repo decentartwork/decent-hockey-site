@@ -14,7 +14,6 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/decent-text.woff2?2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap">
 <style>
 /* Black below the banner, so Safari's bars blend with the header. */
 body{margin:0;background:#280E10}
@@ -64,7 +63,7 @@ header a:focus-visible,header button:focus-visible{outline-color:#F5F5F5}
 .down svg{width:26px;height:14px;animation:nod 2.4s ease-in-out infinite}
 @keyframes nod{50%{transform:translateY(5px)}}
 .store{scroll-margin-top:72px;padding:clamp(56px,14vw,104px) 20px;text-align:center}
-.store h1,.make h2{margin:0;font:400 clamp(46px,12.6vw,88px)/1 'Instrument Serif',Georgia,serif;letter-spacing:-.01em}
+.store h1,.make h2{margin:0;font:700 17px/1.4 Padauk,'Helvetica Neue',Arial,sans-serif;letter-spacing:0}
 @media (min-width:910px){.store h1,.make h2{font-size:66px!important}}
 .store h1{font-size:clamp(33px,10.4vw,88px);text-wrap:balance}
 .store p,.make p{margin:14px 0 26px;font-size:17px;line-height:1.4}
@@ -153,6 +152,11 @@ main .go{font-size:14px!important}
 </style>
 <!-- end epilogue -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://decenthockey.com/#website", "name": "Decent Hockey", "url": "https://decenthockey.com/"}, {"@type": "Organization", "@id": "https://decenthockey.com/#organization", "name": "Decent Hockey", "url": "https://decenthockey.com/", "logo": "https://decenthockey.com/icon-512.png", "sameAs": ["https://www.instagram.com/decenthockey_/"]}]}</script>
+<style id="heads">
+/* every headline is the same size as the text, just bold */
+:is(h1,h2,h3,.wall b,.name,.sizes,.wip-h1,.wip-lead,.size-top b,.rows a,#_#_#_){font-size:17px!important;line-height:1.4!important;letter-spacing:0!important}
+@media(min-width:761px){dialog.promo p{font-size:17px!important}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -160,7 +164,7 @@ main .go{font-size:14px!important}
 <style>
 .foot{box-sizing:border-box;padding:52px 20px calc(40px + env(safe-area-inset-bottom));background:#280E10;color:#F5F5F5;font-family:Padauk,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:17px;line-height:1.4}
 .foot .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
-.foot h2{margin:0;font:400 36px/1.08 'Instrument Serif',Georgia,serif;letter-spacing:-.01em}
+.foot h2{margin:0;font:700 17px/1.4 Padauk,'Helvetica Neue',Arial,sans-serif;letter-spacing:0}
 .foot form{margin-top:20px}
 .foot label{display:block;margin-bottom:8px;font-size:15px}
 .foot .line{display:flex;max-width:460px}
@@ -299,7 +303,7 @@ main .go{font-size:14px!important}
 .roster[hidden]{display:none}
 .roster.up{visibility:visible;transform:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .roster .in{display:flex;align-items:center;justify-content:center;gap:16px 56px;padding:0 48px}
-.roster h2{margin:0;font:400 28px/1.05 'Instrument Serif',Georgia,serif;letter-spacing:-.01em}
+.roster h2{margin:0;font:700 17px/1.4 Padauk,'Helvetica Neue',Arial,sans-serif;letter-spacing:0}
 .roster p{margin:4px 0 0;font-size:14px;line-height:1.35}
 .roster form{flex:0 1 360px;margin:0}
 .roster .line{display:flex}

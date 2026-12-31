@@ -14,7 +14,6 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/decent-text.woff2?2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap">
 <style>
 /* Black below the banner, so Safari's bars blend with the header. */
 body{margin:0;background:#280E10}
@@ -126,7 +125,7 @@ main .go{font-size:14px!important}
 .rows a{display:flex;align-items:center;min-height:44px;color:#280E10;font-size:20px;text-decoration:none}
 .rows a[aria-current]{text-decoration:underline;text-decoration-color:#71C1FE;text-decoration-thickness:2px;text-underline-offset:7px}
 .col{max-width:823px;margin:44px 0 0 clamp(0px,20.2vw,400px)}
-.col h1{margin:0;font:400 38px/1.12 'Instrument Serif',Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+.col h1{margin:0;font:700 17px/1.4 Padauk,'Helvetica Neue',Arial,sans-serif;letter-spacing:0;text-wrap:balance}
 #sub{display:flex;flex-direction:column;gap:14px;margin-top:44px}
 #sub input{height:50px;box-sizing:border-box;padding:0 18px;border:1px solid #280E10;border-radius:0;background:#F5F5F5;color:#280E10;font:500 16px Padauk,'Helvetica Neue',Arial,sans-serif;-webkit-appearance:none;appearance:none}
 #sub input::placeholder{color:#280E10AD;opacity:1}
@@ -137,6 +136,11 @@ main .go{font-size:14px!important}
 #sub p{min-height:22px;margin:0;font-size:15px;line-height:1.4}
 @media (max-width:909px){.sub{padding:18px 20px 64px}.rows{gap:0 20px}.rows a{font-size:16px}.col{margin:26px 0 0}.col h1{font-size:32px}#sub{margin-top:26px}}
 </style>
+<style id="heads">
+/* every headline is the same size as the text, just bold */
+:is(h1,h2,h3,.wall b,.name,.sizes,.wip-h1,.wip-lead,.size-top b,.rows a,#_#_#_){font-size:17px!important;line-height:1.4!important;letter-spacing:0!important}
+@media(min-width:761px){dialog.promo p{font-size:17px!important}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -144,7 +148,7 @@ main .go{font-size:14px!important}
 <style>
 .foot{box-sizing:border-box;padding:52px 20px calc(40px + env(safe-area-inset-bottom));background:#280E10;color:#F5F5F5;font-family:Padauk,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:17px;line-height:1.4}
 .foot .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
-.foot h2{margin:0;font:400 36px/1.08 'Instrument Serif',Georgia,serif;letter-spacing:-.01em}
+.foot h2{margin:0;font:700 17px/1.4 Padauk,'Helvetica Neue',Arial,sans-serif;letter-spacing:0}
 .foot form{margin-top:20px}
 .foot label{display:block;margin-bottom:8px;font-size:15px}
 .foot .line{display:flex;max-width:460px}

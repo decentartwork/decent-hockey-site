@@ -13,7 +13,6 @@
 <link rel="apple-touch-icon" sizes="180x180" href="hq-icon-180.png?v=2">
 <meta name="apple-mobile-web-app-title" content="Decent HQ">
 <link rel="manifest" href="hq.webmanifest">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap">
 <style>
 @font-face{font-family:Padauk;font-weight:400;font-display:swap;ascent-override:96%;descent-override:26%;line-gap-override:0%;src:url(assets/fonts/decent-text.woff2?2) format('woff2')}@font-face{font-family:Padauk;font-weight:700;font-display:swap;ascent-override:96%;descent-override:26%;line-gap-override:0%;src:url(assets/fonts/decent-text-bold.woff2?2) format('woff2')}
 *{box-sizing:border-box}
@@ -21,7 +20,7 @@ body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:col
 header{height:72px;padding:0 28px;display:flex;align-items:center;border-bottom:11px solid #71C1FE}
 header a{color:#F5F5F5;display:block}header svg{display:block;height:29.8px;width:auto}
 main{flex:1;display:grid;place-items:center;padding:40px 28px}
-#box{width:100%;max-width:520px}form{display:grid;gap:16px}label{display:block;font-size:17px;font-weight:600}label span{display:block;margin-bottom:7px}input{width:100%;min-height:54px;padding:10px 14px;font:inherit;color:#F5F5F5;background:#1C090B;border:1px solid #8F7475;border-radius:0}input:focus-visible,button:focus-visible{outline:3px solid #F5F5F5;outline-offset:2px}#s{display:block;margin:14px auto 0;padding:12px 18px;border:0;background:none;color:#F5F5F5;font:600 15px Padauk,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}button.go:disabled{background:#573437!important;color:#B79FA0;cursor:default}button.go{border:0;font-family:inherit;cursor:pointer;width:100%}#e{color:#E28B8B;margin:0;min-height:24px;font-weight:600}[hidden]{display:none!important}:root{--gser:'Instrument Serif',Georgia,serif}
+#box{width:100%;max-width:520px}form{display:grid;gap:16px}label{display:block;font-size:17px;font-weight:600}label span{display:block;margin-bottom:7px}input{width:100%;min-height:54px;padding:10px 14px;font:inherit;color:#F5F5F5;background:#1C090B;border:1px solid #8F7475;border-radius:0}input:focus-visible,button:focus-visible{outline:3px solid #F5F5F5;outline-offset:2px}#s{display:block;margin:14px auto 0;padding:12px 18px;border:0;background:none;color:#F5F5F5;font:600 15px Padauk,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}button.go:disabled{background:#573437!important;color:#B79FA0;cursor:default}button.go{border:0;font-family:inherit;cursor:pointer;width:100%}#e{color:#E28B8B;margin:0;min-height:24px;font-weight:600}[hidden]{display:none!important}:root{--gser:Padauk,'Helvetica Neue',Arial,sans-serif}
 .ice{position:relative;height:min(540px,66vh);user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .gnet{position:absolute;left:50%;top:0;width:calc(var(--u,1px)*200);height:auto;margin-left:calc(var(--u,1px)*-88);pointer-events:none}.gnet.hit{animation:gnet .5s ease}@keyframes gnet{20%{transform:translateY(-9px) scale(1.04)}55%{transform:translateY(3px)}}
 .gcone{position:absolute;width:calc(var(--u,1px)*50);margin:calc(var(--u,1px)*-43) 0 0 calc(var(--u,1px)*-25);z-index:1;pointer-events:none;transform-origin:50% 90%}.gcone svg{display:block;width:100%;height:auto}.gcone.bump{animation:gbump .32s ease}@keyframes gbump{30%{transform:rotate(-9deg)}65%{transform:rotate(7deg)}}
@@ -31,12 +30,17 @@ main{flex:1;display:grid;place-items:center;padding:40px 28px}
 .gcone{transition:opacity .2s}.ice:has(.won) .gcone{opacity:0}
 .gpk,.gnet,.gcone{transition:opacity .25s}.ice.no{cursor:default}.ice.no :is(.gpk,.gnet,.gcone){opacity:.18}.ice.no .gmsg{bottom:46%;font-size:19px;color:#F5F5F5;z-index:3}
 
-h1{font:400 clamp(56px,14vw,84px)/.95 'Instrument Serif',Georgia,serif;letter-spacing:-.02em;margin:0 0 28px}
+h1{font:700 17px/1.4 Padauk,'Helvetica Neue',Arial,sans-serif;letter-spacing:0;margin:0 0 28px}
 .go{display:flex;align-items:center;justify-content:center;min-height:58px;background:#71C1FE;color:#280E10;text-decoration:none;font-size:17px;font-weight:600}
 .go:hover,.go:active{background:#F5F5F5}
 p{margin:18px 0 0;color:#b9bec3;font-size:15px}
 a:focus-visible{outline:3px solid #F5F5F5;outline-offset:3px}
 @media(max-width:909px){header{padding:0 20px}main{padding:32px 20px}}
+</style>
+<style id="heads">
+/* every headline is the same size as the text, just bold */
+:is(h1,h2,h3,.wall b,.name,.sizes,.wip-h1,.wip-lead,.size-top b,.rows a,#_#_#_){font-size:17px!important;line-height:1.4!important;letter-spacing:0!important}
+@media(min-width:761px){dialog.promo p{font-size:17px!important}}
 </style>
 </head>
 <body>

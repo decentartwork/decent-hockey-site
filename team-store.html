@@ -14,7 +14,6 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/decent-text.woff2?2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;display=swap">
 <style>
 /* Black below the banner, so Safari's bars blend with the header. */
 body{margin:0;background:#280E10}
@@ -36,7 +35,7 @@ header a:focus-visible,header button:focus-visible{outline-color:#F5F5F5}
 .menu a{padding-left:20px!important}
 }
 .shop{flex:1 0 auto;padding:22px 20px 34px}
-.shop h1{margin:0 0 16px;font:400 clamp(38px,10.4vw,64px)/1.02 'Instrument Serif',Georgia,serif;letter-spacing:-.01em}
+.shop h1{margin:0 0 16px;font:700 17px/1.4 Padauk,'Helvetica Neue',Arial,sans-serif;letter-spacing:0}
 .wall{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .wall a{display:block;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .pic{display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;background:#E8E8E8;overflow:hidden}
@@ -128,7 +127,7 @@ header a:focus-visible,header button:focus-visible{outline-color:#F5F5F5}
 .wall a:hover .pic .alt,.wall a:focus-visible .pic .alt{opacity:1}
 }
 /* Name and price always show. Under a mouse the name changes to the sizes. */
-.wall b{display:grid;margin-top:12px;font:400 clamp(18px,5.05vw,25px)/1.15 'Instrument Serif',Georgia,serif;letter-spacing:-.005em}
+.wall b{display:grid;margin-top:12px;font:700 17px/1.4 Padauk,'Helvetica Neue',Arial,sans-serif;letter-spacing:0}
 .wall b span{grid-area:1/1;justify-self:start}
 .wall{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .wall .sizes{display:none;opacity:0;letter-spacing:.01em;word-spacing:.18em;white-space:nowrap}
@@ -185,6 +184,11 @@ main .go{font-size:14px!important}
 /* end one button */
 </style>
 <!-- end epilogue -->
+<style id="heads">
+/* every headline is the same size as the text, just bold */
+:is(h1,h2,h3,.wall b,.name,.sizes,.wip-h1,.wip-lead,.size-top b,.rows a,#_#_#_){font-size:17px!important;line-height:1.4!important;letter-spacing:0!important}
+@media(min-width:761px){dialog.promo p{font-size:17px!important}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -192,7 +196,7 @@ main .go{font-size:14px!important}
 <style>
 .foot{box-sizing:border-box;padding:52px 20px calc(40px + env(safe-area-inset-bottom));background:#280E10;color:#F5F5F5;font-family:Padauk,'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:17px;line-height:1.4}
 .foot .in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
-.foot h2{margin:0;font:400 36px/1.08 'Instrument Serif',Georgia,serif;letter-spacing:-.01em}
+.foot h2{margin:0;font:700 17px/1.4 Padauk,'Helvetica Neue',Arial,sans-serif;letter-spacing:0}
 .foot form{margin-top:20px}
 .foot label{display:block;margin-bottom:8px;font-size:15px}
 .foot .line{display:flex;max-width:460px}
@@ -331,7 +335,7 @@ main .go{font-size:14px!important}
 .roster[hidden]{display:none}
 .roster.up{visibility:visible;transform:none;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .roster .in{display:flex;align-items:center;justify-content:center;gap:16px 56px;padding:0 48px}
-.roster h2{margin:0;font:400 28px/1.05 'Instrument Serif',Georgia,serif;letter-spacing:-.01em}
+.roster h2{margin:0;font:700 17px/1.4 Padauk,'Helvetica Neue',Arial,sans-serif;letter-spacing:0}
 .roster p{margin:4px 0 0;font-size:14px;line-height:1.35}
 .roster form{flex:0 1 360px;margin:0}
 .roster .line{display:flex}
