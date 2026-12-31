@@ -218,6 +218,12 @@ nav.menu{display:none!important}
 :is(.top .region .flag,#_#_#_#_#_#_#_){margin:0!important;flex:none}
 /* phones: logo on the left; country, stick menu, then the net on the right. The menu opens under them. */
 @media(max-width:909px){:is(.top,#_#_#_#_#_#_#_){gap:0 16px!important}.top>div:last-of-type{display:contents!important}:is(.top .mark,#_#_#_#_#_#_#_){margin-right:auto!important}:is(.top .region,#_#_#_#_#_#_#_){order:1;margin:0!important}:is(.top nav.menu,#_#_#_#_#_#_#_){order:2;margin:0!important}:is(.top .goal,#_#_#_#_#_#_#_){order:3;margin:-8px -8px!important}:is(.top .menu>button,#_#_#_#_#_#_#_){margin:0!important;width:32px!important;align-items:center!important}:is(.top .menu>div,#_#_#_#_#_#_#_){left:auto!important;right:0!important}}
+/* phones: the menu drops down as one row under the header, same look as on computers, no box. Pages with something right under the header make room. */
+@media(max-width:909px){:is(.top .menu>div,#_#_#_#_#_#_#_){left:20px!important;right:20px!important;min-width:0!important;top:calc(var(--hh) - 4px)!important;display:flex;justify-content:space-between;padding:0!important;background:none!important;animation:drop .32s cubic-bezier(.2,.75,.25,1)}@keyframes drop{from{opacity:0;transform:translateY(-10px)}}
+:is(.top .menu>div a,#_#_#_#_#_#_#_){min-height:40px!important;padding:0!important;background:none!important;color:#111111!important;font-size:clamp(9px,2.65vw,12px)!important;white-space:nowrap}:is(.top .menu>div a:active,#_#_#_#_#_#_#_){color:#266DAB!important}:is(.top .menu>div a[aria-current],#_#_#_#_#_#_#_){text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:6px!important}
+.item .pic,.stage,main[style*="20px 64px"],.sub{transition:border-width .32s cubic-bezier(.2,.75,.25,1),padding .32s cubic-bezier(.2,.75,.25,1)}
+body:has(.menu>div) .item .pic{border-top-width:104px}body:has(.menu>div) .stage{padding-top:100px!important}:is(body:has(.menu>div) :is(main[style*="20px 64px"],.sub),#_#_#_#_#_#_#_){padding-top:124px!important}}
+@media(prefers-reduced-motion:reduce){:is(.top .menu>div,#_#_#_#_#_#_#_){animation:none}}
 /* over the dark tee close-up, the logo and menu turn white */
 @media(min-width:1120px){:is(body:has(.pic img[src*="tee-close"]) .top :is(.mark,.across a),#_#_#_#_#_#_#_){color:#F5F5F5!important}}
 @media(min-width:910px) and (max-width:1119px){.item:has(.pic img[src*="tee-close"]) .pic{border-top:84px solid #E8E8E8}}
