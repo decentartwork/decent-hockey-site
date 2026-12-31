@@ -244,6 +244,11 @@ html[data-look="1"] .l1,html[data-look="2"] .l2{opacity:1;transform:none}
 /* the yellow line runs along the bottom, so the hat and the button sit above it. The crease gets the same room. */
 :is(.duo .store,.duo .make,#_#_#_#_#_){padding-bottom:60px!important}.duo .peek{bottom:60px}
 @media(min-width:910px){:is(.duo .store,.duo .make,#_#_#_#_#_){padding-bottom:68px!important}.duo .peek{bottom:68px}}</style>
+<style id="looks">/* each product in the rotation opens its own page. Only the one showing can be tapped. */
+.look{-webkit-touch-callout:none;outline:0}.look:focus-visible{outline:3px solid #111111;outline-offset:8px;border-radius:7px}
+.l1,.l2,html[data-look="1"] .l0,html[data-look="2"] .l0{pointer-events:none;visibility:hidden;transition:opacity .7s ease,transform 1.1s cubic-bezier(.2,.7,.2,1),visibility 0s .7s}
+html[data-look="1"] .l1,html[data-look="2"] .l2{pointer-events:auto;visibility:visible;transition:opacity .7s ease,transform 1.1s cubic-bezier(.2,.7,.2,1),visibility 0s}</style>
+<style id="notap">/* no gray flash when something is tapped */html,a,button,input,label{-webkit-tap-highlight-color:transparent}</style>
 <style id="clear">/* The header floats over the page: the full logo in black, no bar behind it. */
 .top{--hh:84px}
 :is(.top,#_#_#_#_#_#_#_){position:absolute!important;top:0!important;left:0;right:0;height:var(--hh)!important;background:none!important;border:0!important;color:#111111!important;padding:0 28px!important}
@@ -261,17 +266,16 @@ html[data-look="1"] .l1,html[data-look="2"] .l2{opacity:1;transform:none}
 :is(main[style*="20px 64px"],.sub,#_#_#_#_#_#_#_){padding-top:108px!important}
 :is(.top .goal .count text,#_#_#_#_#_#_#_){fill:#111111!important;stroke:#F5F5F5!important}
 @media(max-width:909px){.item .pic{border-top:66px solid #E8E8E8}.top{--hh:72px}:is(.top,#_#_#_#_#_#_#_){padding:0 20px!important}:is(.top .mark svg,#_#_#_#_#_#_#_){height:44px!important}:is(main[style*="20px 64px"],.sub,#_#_#_#_#_#_#_){padding-top:88px!important}.stage{padding-top:64px!important}}
+/* the other country sits right under the current one, lined up with it, no box */
+:is(.top .region>div,#_#_#_#_#_#_#_){left:0!important;right:auto!important;width:100%!important;top:calc(100% - 8px)!important;padding:0!important;background:none!important}:is(.top .region>div button,#_#_#_#_#_#_#_){width:100%!important;min-height:36px!important;height:36px;padding:0!important;gap:6px!important;justify-content:flex-start!important;background:none!important}:is(.top .region>button,#_#_#_#_#_#_#_){justify-content:flex-start!important;gap:6px!important}
+@media(hover:hover){:is(.top .region>div button:hover,#_#_#_#_#_#_#_){background:none!important;color:#266DAB!important}}
+:is(.top .region .flag,#_#_#_#_#_#_#_){margin:0!important;flex:none}
 /* phones: logo on the left; country, stick menu, then the net on the right. The menu opens under them. */
-@media(max-width:909px){:is(.top,#_#_#_#_#_#_#_){gap:0 16px!important}.top>div:last-of-type{display:contents!important}:is(.top .mark,#_#_#_#_#_#_#_){margin-right:auto!important}:is(.top .region,#_#_#_#_#_#_#_){order:1;margin:0!important}:is(.top nav.menu,#_#_#_#_#_#_#_){order:2;margin:0!important}:is(.top .goal,#_#_#_#_#_#_#_){order:3;margin:-8px -8px!important}:is(.top .menu>button,#_#_#_#_#_#_#_){margin:0!important;width:32px!important;align-items:center!important}:is(.top .menu>div,#_#_#_#_#_#_#_){left:auto!important;right:0!important}:is(.top .region>button,#_#_#_#_#_#_#_){justify-content:flex-end!important}}
+@media(max-width:909px){:is(.top,#_#_#_#_#_#_#_){gap:0 16px!important}.top>div:last-of-type{display:contents!important}:is(.top .mark,#_#_#_#_#_#_#_){margin-right:auto!important}:is(.top .region,#_#_#_#_#_#_#_){order:1;margin:0!important}:is(.top nav.menu,#_#_#_#_#_#_#_){order:2;margin:0!important}:is(.top .goal,#_#_#_#_#_#_#_){order:3;margin:-8px -8px!important}:is(.top .menu>button,#_#_#_#_#_#_#_){margin:0!important;width:32px!important;align-items:center!important}:is(.top .menu>div,#_#_#_#_#_#_#_){left:auto!important;right:0!important}}
 /* over the dark tee close-up, the logo and menu turn white */
 @media(min-width:1120px){:is(body:has(.pic img[src*="tee-close"]) .top :is(.mark,.across a),#_#_#_#_#_#_#_){color:#F5F5F5!important}}
 @media(min-width:910px) and (max-width:1119px){.item:has(.pic img[src*="tee-close"]) .pic{border-top:84px solid #E8E8E8}}
 </style>
-<style id="looks">/* each product in the rotation opens its own page. Only the one showing can be tapped. */
-.look{-webkit-touch-callout:none;outline:0}.look:focus-visible{outline:3px solid #111111;outline-offset:8px;border-radius:7px}
-.l1,.l2,html[data-look="1"] .l0,html[data-look="2"] .l0{pointer-events:none;visibility:hidden;transition:opacity .7s ease,transform 1.1s cubic-bezier(.2,.7,.2,1),visibility 0s .7s}
-html[data-look="1"] .l1,html[data-look="2"] .l2{pointer-events:auto;visibility:visible;transition:opacity .7s ease,transform 1.1s cubic-bezier(.2,.7,.2,1),visibility 0s}</style>
-<style id="notap">/* no gray flash when something is tapped */html,a,button,input,label{-webkit-tap-highlight-color:transparent}</style>
 </head>
 <body>
 <div id="app"></div>
