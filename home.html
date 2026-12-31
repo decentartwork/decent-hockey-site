@@ -227,6 +227,11 @@ html[data-look="1"] .l1,html[data-look="2"] .l2{opacity:1;transform:none}
 .peek img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}@media(hover:hover){.peek:hover img{transform:scale(1.05)}}.peek:focus-visible{outline:3px solid #111111;outline-offset:6px;border-radius:7px}
 .duo section{position:relative}.peek{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;outline:0;position:absolute;bottom:28px;left:min(77%,100% - 113px);width:170px;height:auto;transform:translateX(-50%)}.make .peek{width:150px}
 @media(max-width:909px){.peek{left:auto;right:20px;bottom:20px;width:112px;transform:none}.make .peek{width:99px;right:20px}}</style>
+<style id="rink">/* the blocks read like the ice: a blue line across the store, the top of the crease on the custom side */
+:is(.duo .blueline,#_#_#_#_#_){position:absolute!important;z-index:0;top:56px;bottom:auto;left:0;right:0;padding:0;background:#71C1FE}.blueline div{animation-direction:reverse}
+.crease{position:absolute;top:0;left:50%;width:min(56%,300px);height:auto;transform:translateX(-50%);stroke-width:5px;pointer-events:none}
+.duo .peek,.duo h1,.duo h2,.duo .cta{z-index:1}
+@media(max-width:909px){:is(.duo .blueline,#_#_#_#_#_){top:26px}:is(.duo .store,.duo .make,#_#_#_#_#_){min-height:250px}.crease{width:210px;stroke-width:4px}}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -449,12 +454,14 @@ html[data-look="1"] .l1,html[data-look="2"] .l2{opacity:1;transform:none}
 <div class="ticker"><i>Off the ice. Ordering opens soon.</i><div aria-hidden="true"><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b></div></div>
 <div class="duo">
 <section class="store" id="store">
+<div class="ticker blueline" aria-hidden="true"><div><b>Team hat<u></u>Tee<u></u>Foam puck</b><b>Team hat<u></u>Tee<u></u>Foam puck</b><b>Team hat<u></u>Tee<u></u>Foam puck</b><b>Team hat<u></u>Tee<u></u>Foam puck</b><b>Team hat<u></u>Tee<u></u>Foam puck</b><b>Team hat<u></u>Tee<u></u>Foam puck</b><b>Team hat<u></u>Tee<u></u>Foam puck</b><b>Team hat<u></u>Tee<u></u>Foam puck</b><b>Team hat<u></u>Tee<u></u>Foam puck</b><b>Team hat<u></u>Tee<u></u>Foam puck</b><b>Team hat<u></u>Tee<u></u>Foam puck</b><b>Team hat<u></u>Tee<u></u>Foam puck</b><b>Team hat<u></u>Tee<u></u>Foam puck</b><b>Team hat<u></u>Tee<u></u>Foam puck</b><b>Team hat<u></u>Tee<u></u>Foam puck</b><b>Team hat<u></u>Tee<u></u>Foam puck</b></div></div>
 <a class="peek" href="team-hat" aria-label="Official Decent team hat"><img src="assets/home/hat-side-cut.webp" alt="" width="720" height="506" loading="lazy"></a>
 <h1>Official Decent team hat</h1>
 
 <a class="cta" href="team-store">Team Store</a>
 </section>
 <section class="make">
+<svg class="crease" viewBox="0 0 280 112" fill="none" stroke="#C41717" aria-hidden="true"><path d="M2 -4V4A138 105 0 0 0 278 4V-4" vector-effect="non-scaling-stroke"></path></svg>
 <a class="peek" href="hat-designer?hat=cream-java" aria-label="Open this hat in the customizer"><img src="assets/home/hats/cream-java.webp" alt="" width="426" height="391" loading="lazy"></a>
 <div><h2>Make it yours</h2>
 
