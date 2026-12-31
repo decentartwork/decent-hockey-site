@@ -81,16 +81,16 @@ main .go{font-size:14px!important}
 .lbar{display:none}
 @media(min-width:910px) and (min-aspect-ratio:1301/1000){
 .wip{transition:height .5s cubic-bezier(.2,.8,.2,1)}
-.lbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:40px;height:124px;box-sizing:border-box;padding:0 28px;background:#280E10;color:#F5F5F5;border-top:11px solid #71C1FE;font:400 11.5px/1.577 Padauk,'Helvetica Neue',Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;transform:translateY(100%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
+.lbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:40px;height:112px;box-sizing:border-box;padding:0 28px;background:#FFC500;color:#280E10;font:400 11.5px/1.577 Padauk,'Helvetica Neue',Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;transform:translateY(100%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
 .lbar p{margin:0}.lbar span{display:block}
-.lbar a{display:flex;align-items:center;height:40px;box-sizing:border-box;padding:0 32px;border:1px solid #71C1FE;border-radius:7px;color:#F5F5F5!important;font-size:12px;text-decoration:none;white-space:nowrap;transition:background-color .15s ease,color .15s ease}
-.lbar a:active{background:#71C1FE;color:#280E10!important}
-.lbar button{margin-left:auto;margin-right:-14px;width:44px;height:44px;padding:14px;border:0;background:none;color:#F5F5F5;cursor:pointer}
+.lbar a{display:flex;align-items:center;height:40px;box-sizing:border-box;padding:0 32px;border:1px solid #280E10;border-radius:7px;color:#280E10!important;font-size:12px;text-decoration:none;white-space:nowrap;transition:background-color .15s ease,color .15s ease}
+.lbar a:active{background:#280E10;color:#F5F5F5!important}
+.lbar button{margin-left:auto;margin-right:-14px;width:44px;height:44px;padding:14px;border:0;background:none;color:#280E10;cursor:pointer}
 .lbar svg{display:block;width:16px;height:16px}
-.lbar :is(a,button):focus-visible{outline:3px solid #F5F5F5;outline-offset:3px}
+.lbar :is(a,button):focus-visible{outline:3px solid #280E10;outline-offset:3px}
 .bar-up .lbar{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.bar-up .wip{height:calc(100vh - 124px);height:calc(100svh - 124px)}
-@media(hover:hover){.lbar a:hover{background:#71C1FE;color:#280E10!important}.lbar button:hover{color:#71C1FE}}
+.bar-up .wip{height:calc(100vh - 112px);height:calc(100svh - 112px)}
+@media(hover:hover){.lbar a:hover{background:#280E10;color:#F5F5F5!important}.lbar button:hover{opacity:.6}}
 }
 @media(prefers-reduced-motion:reduce){.wip,.lbar,.bar-up .lbar{transition:none!important}}
 </style>
