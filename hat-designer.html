@@ -353,6 +353,10 @@ nav.menu{display:none!important}
 @media(min-width:1120px){:is(body:has(.pic img[src*="tee-close"]) .top :is(.mark,.across a),#_#_#_#_#_#_#_){color:#F5F5F5!important}}
 @media(min-width:910px) and (max-width:1119px){.item:has(.pic img[src*="tee-close"]) .pic{border-top:84px solid #E8E8E8}}
 </style>
+<style id="swipe">/* swipe the hat to see the next side */
+.room{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.room *{-webkit-tap-highlight-color:transparent}
+.swiping .cap>div{transition:none!important}
+.room .cap{translate:var(--sx,0px) 0;opacity:var(--so,1);transition:translate var(--st,0s) cubic-bezier(.2,.75,.25,1),opacity var(--st,0s) ease}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -903,5 +907,41 @@ app.componentDidMount();
 })();
 </script>
 <!-- /promo -->
+<script id="swiper">
+// Swipe the hat with a finger: it follows, then glides to the next side. Left goes front, side, back. Right goes the other way.
+(() => {
+  const root = document.documentElement, set = (x, o, t) => { root.style.setProperty('--sx', x + 'px'); root.style.setProperty('--so', o); root.style.setProperty('--st', t + 's'); };
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let s = null, busy = false, block = 0;
+  const views = () => [...document.querySelectorAll('.tools [aria-label="View"] button')];
+  const go = (dir) => {
+    const v = views(), now = v.findIndex((b) => b.getAttribute('aria-pressed') === '1' || b.getAttribute('aria-pressed') === 'true'), next = v[(now + dir + v.length) % v.length];
+    if (still.matches) { set(0, 1, 0); next.click(); return; }
+    busy = true; const w = Math.min(innerWidth * 0.45, 220);
+    set(-dir * w, 0, 0.17);
+    setTimeout(() => { block = 0; root.classList.add('swiping'); next.click(); set(dir * w, 0, 0); root.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => { set(0, 1, 0.38); setTimeout(() => { busy = false; root.classList.remove('swiping'); }, 200); })); }, 170);
+  };
+  document.addEventListener('pointerdown', (e) => {
+    if (busy || !e.isPrimary || e.pointerType === 'mouse' || !e.target.closest('.room')) return;
+    s = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, on: false, dx: 0 };
+  });
+  document.addEventListener('pointermove', (e) => {
+    if (!s || e.pointerId !== s.id) return;
+    const dx = e.clientX - s.x, dy = e.clientY - s.y;
+    if (!s.on) { if (Math.abs(dx) < 8) return; if (Math.abs(dy) > Math.abs(dx)) { s = null; return; } s.on = true; }
+    s.dx = dx; set(dx * 0.85, 1 - Math.min(0.55, Math.abs(dx) / innerWidth), 0);
+  });
+  const end = (e) => {
+    if (!s || e.pointerId !== s.id) return;
+    const g = s; s = null; if (!g.on) return;
+    block = Date.now() + 350;
+    const fast = Math.abs(g.dx) / Math.max(1, e.timeStamp - g.t) > 0.35;
+    if (e.type === 'pointerup' && (Math.abs(g.dx) > 60 || (fast && Math.abs(g.dx) > 24))) go(g.dx < 0 ? 1 : -1); else set(0, 1, 0.3);
+  };
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+  // The tap that ends a swipe should not also pick a part of the hat.
+  document.addEventListener('click', (e) => { if (e.isTrusted && Date.now() < block && e.target.closest('.room')) { e.stopPropagation(); e.preventDefault(); } }, true);
+})();
+</script>
 </body>
 </html>
