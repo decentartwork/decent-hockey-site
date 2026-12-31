@@ -254,6 +254,8 @@ nav.menu{display:none!important}
 :is(main[style*="20px 64px"],.sub,#_#_#_#_#_#_#_){padding-top:108px!important}
 :is(.top .goal .count text,#_#_#_#_#_#_#_){fill:#111111!important;stroke:#F5F5F5!important}
 @media(max-width:909px){.item .pic{border-top:66px solid #E8E8E8}.top{--hh:72px}:is(.top,#_#_#_#_#_#_#_){padding:0 20px!important}:is(.top .mark svg,#_#_#_#_#_#_#_){height:44px!important}:is(main[style*="20px 64px"],.sub,#_#_#_#_#_#_#_){padding-top:88px!important}.stage{padding-top:64px!important}}
+/* phones: logo on the left; country, stick menu, then the net on the right. The menu opens under them. */
+@media(max-width:909px){:is(.top,#_#_#_#_#_#_#_){gap:0 16px!important}.top>div:last-of-type{display:contents!important}:is(.top .mark,#_#_#_#_#_#_#_){margin-right:auto!important}:is(.top .region,#_#_#_#_#_#_#_){order:1;margin:0!important}:is(.top nav.menu,#_#_#_#_#_#_#_){order:2;margin:0!important}:is(.top .goal,#_#_#_#_#_#_#_){order:3;margin:-8px -8px!important}:is(.top .menu>button,#_#_#_#_#_#_#_){margin:0!important;width:32px!important;align-items:center!important}:is(.top .menu>div,#_#_#_#_#_#_#_){left:auto!important;right:0!important}:is(.top .region>button,#_#_#_#_#_#_#_){justify-content:flex-end!important}}
 /* over the dark tee close-up, the logo and menu turn white */
 @media(min-width:1120px){:is(body:has(.pic img[src*="tee-close"]) .top :is(.mark,.across a),#_#_#_#_#_#_#_){color:#F5F5F5!important}}
 @media(min-width:910px) and (max-width:1119px){.item:has(.pic img[src*="tee-close"]) .pic{border-top:84px solid #E8E8E8}}
