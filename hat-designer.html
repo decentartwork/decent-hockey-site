@@ -233,6 +233,13 @@ dialog.promo{border-radius:7px!important;overflow:hidden!important}
 :is(button:not(.t):not(.menu button):not(.sw button),.cta,.buy,.put,.go,.wip-go,.promo-go,#_#_#_#_){text-transform:uppercase!important;letter-spacing:.05em!important}
 :is(.buy,.cta,.put,.wip-go,.promo-go,main .go,#sub button,#_#_#_#_){font-size:13px!important}
 </style>
+<style id="tiny">
+/* the hat type buttons show the real hat photo, in the colors picked */
+.types canvas{display:block;width:132px;height:auto;flex:none}
+.types button{padding:12px 2px 11px!important;gap:6px!important}
+@media(max-width:909px){.types canvas{width:42px}.types button{padding:0 4px!important;gap:9px!important}}
+@media(max-width:389px){.types canvas{width:36px}.types button{gap:7px!important}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -425,7 +432,7 @@ dialog.promo{border-radius:7px!important;overflow:hidden!important}
 <div role="group" aria-label="View" style="display: flex; gap: 8px">
 <sc-for list="{{views}}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="min-height: 48px; padding: 0 18px; border: 1px solid {{o.line}}; border-radius: 0; background: {{o.bg}}; font-size: 15px; font-weight: 500">{{o.label}}</button></sc-for>
 </div>
-<button type="button" onClick="{{shuffle}}" style="min-height: 48px; padding: 0 22px; border: 1px solid #280E10; border-radius: 0; background: #F5F5F5; font-size: 15px; font-weight: 500">Shuffle<span class="wide">&nbsp;colors</span></button>
+<button type="button" onClick="{{shuffle}}" style="min-height: 48px; padding: 0 22px; border: 1px solid #280E10; border-radius: 0; background: #F5F5F5; font-size: 15px; font-weight: 500">Shuffle</button>
 <button type="button" onClick="{{reset}}" style="min-height: 48px; padding: 0 22px; border: 1px solid #E8E8E8; border-radius: 0; background: #E8E8E8; font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px">Start over</button>
 </div>
 </section>
@@ -436,15 +443,7 @@ dialog.promo{border-radius:7px!important;overflow:hidden!important}
 <h2 style="margin: 0 0 12px; font-family: Padauk,'Helvetica Neue',Arial,sans-serif; font-weight: 700; font-size: 17px; letter-spacing:0; line-height: 1.4">Hat</h2>
 <div class="types" role="group" aria-label="Hat type" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(86px, 1fr)); gap: 8px">
 <sc-for list="{{hatParts}}" as="p" hint-placeholder-count="3">
-<button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; padding: 26px 2px 10px; border: 1px solid {{p.line}}; border-radius: 0; background: {{p.bg}}; font-size: 14.5px; font-weight: 500; line-height: 1.2"><svg aria-hidden="true" viewBox="54 154 940 676" style="display: block; width: 96px; height: auto"><g stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke="{{p.ink}}">
-<path vector-effect="non-scaling-stroke" fill="{{p.fB}}" d="M606 190C505 197 420 224 352 270C300 306 276 362 269 430C264 490 268 540 270 590C286 640 342 666 420 682C530 702 650 709 760 698C810 696 862 694 915 676C935 667 950 655 960 643C974 624 980 602 979 560C983 500 982 440 966 395C937 320 862 255 762 220C712 203 652 192 606 190Z"></path>
-<path vector-effect="non-scaling-stroke" fill="{{p.fA}}" d="M606 190C505 197 420 224 352 270C300 306 276 362 269 430C264 490 268 540 270 590C286 640 342 666 420 682C530 702 650 709 760 698C762 600 760 500 746 402C733 318 692 236 630 193Z"></path>
-<path vector-effect="non-scaling-stroke" d="M313 322Q301 477 317 632M374 271Q358 464 377 657M434 243Q418 456 435 670M492 224Q480 451 492 678M549 212Q543 448 549 684M605 206Q608 446 606 687M662 212Q676 450 662 688M718 223Q738 454 717 686M810 255Q831 468 806 681M866 288Q885 482 859 675M924 340Q936 502 912 663M972 429Q973 530 959 631" fill="none" stroke="#F5F5F5" stroke-width=".9" style="opacity: {{p.ribs}}"></path>
-<path vector-effect="non-scaling-stroke" fill="none" d="M606 190C505 197 420 224 352 270C300 306 276 362 269 430C264 490 268 540 270 590C286 640 342 666 420 682C530 702 650 709 760 698C810 696 862 694 915 676C935 667 950 655 960 643C974 624 980 602 979 560C983 500 982 440 966 395C937 320 862 255 762 220C712 203 652 192 606 190Z"></path><path vector-effect="non-scaling-stroke" fill="none" d="M606 190C505 197 420 224 352 270C300 306 276 362 269 430C264 490 268 540 270 590C286 640 342 666 420 682C530 702 650 709 760 698C762 600 760 500 746 402C733 318 692 236 630 193Z"></path>
-<path vector-effect="non-scaling-stroke" fill="{{p.fC}}" d="M270 586C196 602 128 627 90 656C64 677 64 702 86 720C152 766 282 807 430 815C562 821 682 800 752 760C790 737 815 713 833 693C808 695 784 696 760 698C650 709 530 702 420 682C342 666 286 640 270 586Z"></path>
-<path vector-effect="non-scaling-stroke" fill="none" stroke-width=".7" d="M76 694C150 742 288 784 434 793C566 799 680 779 756 738M590 206C528 236 474 280 424 328M804 298A13 10 25 1 0 822 311A13 10 25 1 0 804 298"></path>
-<path vector-effect="non-scaling-stroke" fill="{{p.fD}}" d="M566 200C564 176 582 164 607 164C632 164 650 176 648 200C634 212 580 212 566 200Z"></path>
-</g></svg>{{p.label}}<span aria-hidden="true" style="position: absolute; top: 6px; right: 6px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 1px solid #280E10; background: {{p.color}}"></span></button>
+<button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; padding: 26px 2px 10px; border: 1px solid {{p.line}}; border-radius: 0; background: {{p.bg}}; font-size: 14.5px; font-weight: 500; line-height: 1.2"><canvas class="tiny" aria-hidden="true" width="396" height="340" data-colors="{{p.dyes}}"></canvas>{{p.label}}</button>
 </sc-for>
 </div>
 <p class="hint" style="margin: 10px 0 0; font-size: 14.5px; line-height: 1.4"><span aria-live="polite" style="font-weight: 500"><span class="wide">{{partHint}}</span><span class="slim">{{partShort}}</span></span></p>
@@ -578,13 +577,27 @@ function hats(force) {
     }).catch(() => { if (c._want === want) c._want = null; });
   });
 }
-window.addEventListener('pageshow', () => hats(true));
-document.addEventListener('visibilitychange', () => { if (!document.hidden) hats(true); });
+// The small hats on the hat type buttons: the same photo, painted once per choice.
+function tinies(force) {
+  document.querySelectorAll('canvas.tiny').forEach((c) => {
+    const want = c.dataset.colors;
+    if (c._want === want && !force) return;
+    c._want = want;
+    viewPics('f').then(([p, q]) => {
+      if (c._want !== want) return;
+      const big = document.createElement('canvas'); big.width = 792; big.height = 680; big.dataset.view = 'f';
+      paintHat(big, p, q, want.split(' ').map((w) => w[0] === '#' ? parts(w) : [+w]));
+      const x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(big, 0, 0, c.width, c.height);
+    }).catch(() => { if (c._want === want) c._want = null; });
+  });
+}
+window.addEventListener('pageshow', () => { hats(true); tinies(true); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { hats(true); tinies(true); } });
 function draw() {
   const next = document.createElement('div');
   document.getElementById('page').content.childNodes.forEach((c) => build(c, app.renderVals(), next));
   patch(document.getElementById('app'), next);
-  hats();
+  hats(); tinies();
 }
 
 const COLORS = [['navy','#14275A'],['royal','#1F4FC4'],['sky','#7DB7E8'],['teal','#0F7C80'],['forest','#14603D'],['olive','#7A683F'],['black','#111111'],['charcoal','#4A4E55'],['gray','#A3ABB5'],['white','#FFFFFF'],['cream','#EFE3C6'],['tan','#C4A376'],['red','#C51D2C'],['maroon','#6E1526'],['orange','#F26A1B'],['gold','#F7C325'],['purple','#54308F'],['pink','#F08DB2']];
@@ -650,9 +663,12 @@ class Component extends DCLogic {
     const split = (h) => 'linear-gradient(to bottom, ' + h[2] + ' 58%, ' + h[3] + ' 58%)';
     const look = (on) => ({ on: on, line: on ? '#71C1FE' : '#280E1033', bg: on ? '#DAEFFF' : '#F5F5F5' });
     const paint = (k, h) => k === 'two' ? split(h) : h[1];
-    // The little hats wear the color picked for that kind of hat. Very dark hats get gray lines, so their shape still shows.
-    const tileInk = (k, c) => { const a = k === 'two' ? c[2] : c[1], b = k === 'two' ? c[3] : c[1]; return { fA: a, fB: a, fC: b, fD: b, ink: lum(a) < 48 ? '#8C939B' : '#280E10' }; };
-    const hatTile = (k, label) => ({ label: label, color: paint(k, LISTS[k][s[k]]), ...look(part === k), ribs: k === 'cord' ? 0.75 : 0, ...tileInk(k, LISTS[k][s[k]]), pick: () => set({ part: k, type: k }) });
+    const strapOf = (c) => { const l = lum(c) < 45 ? 0.24 : 0.1; return '#' + rgb(c).map((v, i) => Math.round(v * (1 - l) + [132, 124, 112][i] * l).toString(16).padStart(2, '0')).join(''); };
+    // The little hats wear the color picked for that kind of hat, with the logo colors picked too.
+    const tileDyes = (k, h) => { const two = k === 'two', t = two ? h[2] : h[1], c = two ? h[4] : h[2];
+      const w = raw.word === 'auto' ? (lum(t) > 170 ? 'black' : 'white') : raw.word, m = raw.mark === 'auto' ? (near(HEX['light blue'], t) ? 'navy' : 'light blue') : raw.mark;
+      return [c, two ? h[5] : c, hexOf(w), hexOf(m), strapOf(c), k === 'cord' ? 1 : 0].join(' '); };
+    const hatTile = (k, label) => ({ label: label, color: paint(k, LISTS[k][s[k]]), ...look(part === k), dyes: tileDyes(k, LISTS[k][s[k]]), pick: () => set({ part: k, type: k }) });
     const hatParts = [hatTile('cotton', 'One color'), hatTile('two', 'Two tone'), ...(SHOW_CORDUROY ? [hatTile('cord', 'Corduroy')] : [])];
     const logoParts = [['word', 'Lettering'], ['mark', 'Star & stick']];
     const HINTS = { cotton: 'One color all over, in smooth brushed cotton. ' + (hat[3] === 'flat' ? 'This color has a flat brim, as shown.' : 'This color has a curved brim, shown flat here.'), two: 'The brim and top button are a second color, in brushed cotton. The brim is curved, shown flat here.', cord: 'One color all over, in ribbed corduroy.' };
