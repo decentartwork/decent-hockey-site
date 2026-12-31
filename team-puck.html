@@ -38,11 +38,11 @@ header a:focus-visible,header button:focus-visible{outline-color:#F5F5F5}
 .item{flex:1 0 auto;display:flex;flex-direction:column}
 /* Product photos: the same size on every product page, with their thumbnails in a row underneath. */
 .show{display:flex;flex-direction:column}
-.pic{position:relative;aspect-ratio:5/4;background:#D6D6D6;display:flex;align-items:center;justify-content:center;container-type:size;overflow:hidden}
+.pic{position:relative;aspect-ratio:5/4;background:#E8E8E8;display:flex;align-items:center;justify-content:center;container-type:size;overflow:hidden}
 .pic img{display:block;width:min(92cqw,104cqh);height:auto}
 .pic img.full{width:100%;height:100%;object-fit:cover}
 .shots{display:flex;gap:6px;padding:10px 20px 0}
-.shots button{flex:0 1 56px;aspect-ratio:1/1;min-width:0;padding:0;border:1px solid #C3D3DF;border-radius:0;background:#D6D6D6;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.shots button{flex:0 1 56px;aspect-ratio:1/1;min-width:0;padding:0;border:1px solid #C3D3DF;border-radius:0;background:#E8E8E8;overflow:hidden;-webkit-tap-highlight-color:transparent}
 .shots button[aria-pressed="true"]{border-color:#71C1FE;box-shadow:0 0 0 1px #71C1FE}
 .shots img{display:block;width:100%;height:100%;object-fit:cover}
 .info{padding:16px 20px 22px}
@@ -447,11 +447,11 @@ const readCart = () => { try { return JSON.parse(localStorage.getItem('decent-ca
 const saveCart = (items) => { try { localStorage.setItem('decent-cart', JSON.stringify(items)); } catch (e) {} };
 
 const SHOTS = [
-  { label: 'Angle', img: 'assets/team/puck-angle-9c9e42-84.webp', small: 'assets/team/puck-small-angle-49727a-84.webp', shape: '', alt: 'Foam puck, at an angle, showing the d star' },
-  { label: 'The d star', img: 'assets/team/puck-star-799170-84.webp', small: 'assets/team/puck-small-star-d3c511-84.webp', shape: '', alt: 'Foam puck, d star side' },
-  { label: 'Full logo', img: 'assets/team/puck-logo-e2a85e-84.webp', small: 'assets/team/puck-small-logo-c81bbc-84.webp', shape: '', alt: 'Foam puck, full logo side' },
-  { label: 'Edge', img: 'assets/team/puck-edge-c8e2c9-84.webp', small: 'assets/team/puck-small-edge-5ed893-84.webp', shape: '', alt: 'Foam puck, standing on its edge, showing the grip around the side' },
-  { label: 'Grip', img: 'assets/team/puck-grip-e9a463-84.webp', small: 'assets/team/puck-small-grip-3d07aa-84.webp', shape: '', alt: 'Foam puck, from below, showing the full logo side and the grip' }
+  { label: 'Angle', img: 'assets/team/puck-angle-9c9e42.webp', small: 'assets/team/puck-small-angle-49727a.webp', shape: '', alt: 'Foam puck, at an angle, showing the d star' },
+  { label: 'The d star', img: 'assets/team/puck-star-799170.webp', small: 'assets/team/puck-small-star-d3c511.webp', shape: '', alt: 'Foam puck, d star side' },
+  { label: 'Full logo', img: 'assets/team/puck-logo-e2a85e.webp', small: 'assets/team/puck-small-logo-c81bbc.webp', shape: '', alt: 'Foam puck, full logo side' },
+  { label: 'Edge', img: 'assets/team/puck-edge-c8e2c9.webp', small: 'assets/team/puck-small-edge-5ed893.webp', shape: '', alt: 'Foam puck, standing on its edge, showing the grip around the side' },
+  { label: 'Grip', img: 'assets/team/puck-grip-e9a463.webp', small: 'assets/team/puck-small-grip-3d07aa.webp', shape: '', alt: 'Foam puck, from below, showing the full logo side and the grip' }
 ];
 const HAT = { name: 'Foam puck', crown: '#111111', brim: '#111111', img: SHOTS[0].img };
 
