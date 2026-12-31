@@ -217,32 +217,6 @@ nav.menu{display:none!important}
 .region>div{left:-14px!important;right:auto!important;top:calc(100% + 16.5px)!important;width:calc(100% + 20px)!important;padding:0!important}
 .region>div button{gap:6px!important;padding:0 14px!important;min-height:46px}.region>div button[aria-pressed="true"]{display:none!important}
 </style>
-<style id="reel">
-/* The store as a photo gallery: each product is a pair of tall photos, close together, with open space before the next one. Any photo fills its frame, so lifestyle shots can drop straight in: give the frame the class "full". */
-:is(.shop,#_#_#_#_){padding:28px 28px 120px!important}
-:is(.shop h1,#_#_#_#_){position:absolute;width:1px!important;height:1px;margin:0!important;overflow:hidden;clip-path:inset(50%)}
-.reel{--h:clamp(420px,calc(100svh - 230px),860px);display:grid;gap:112px}
-.reel a{display:grid;grid-template-columns:3fr 2fr;gap:0 8px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
-.reel a:nth-child(even){grid-template-columns:2fr 3fr}.reel a:nth-child(even) .fr:first-child{order:1}
-.fr{display:grid;place-items:center;height:var(--h);overflow:hidden;background:#E8E8E8}
-.fr img{display:block;width:auto;height:auto;max-width:none;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.fr.hat img{width:min(74%,calc(var(--h)*.8))}.fr.tee img{width:min(90%,calc(var(--h)*.95))}.fr.side img{width:min(82%,calc(var(--h)*.86))}.fr.full img{width:100%;height:100%;object-fit:cover}
-.reel b,.reel small{order:2;margin-top:18px;font:700 17px/1.4 Padauk,'Helvetica Neue',Arial,sans-serif}.reel small{grid-column:2;justify-self:end;font-weight:400}.reel b{grid-column:1}
-.reel b{display:grid;justify-items:start}.reel b span{grid-area:1/1;transition:opacity .15s ease}.reel .sizes{opacity:0;word-spacing:.18em}
-@media(hover:hover){.fr:hover img{transform:scale(1.05)}.reel a:has(.sizes):hover .name{opacity:0}.reel a:hover .sizes{opacity:1}}
-.reel a:has(.sizes):focus-visible .name{opacity:0}.reel a:focus-visible .sizes{opacity:1}
-.reel a:focus-visible{outline:3px solid #71C1FE;outline-offset:8px}
-@media(max-width:909px){
-:is(.shop,#_#_#_#_){padding:0 0 72px!important}
-.reel{gap:64px}.reel a,.reel a:nth-child(even){grid-template-columns:1fr auto;gap:6px 0}.reel a:nth-child(even) .fr:first-child{order:0}
-.fr{grid-column:1/-1;height:auto;aspect-ratio:4/5}.fr+.fr{aspect-ratio:1/1}
-.fr.hat img{width:78%}.fr.tee img{width:92%}.fr.side img{width:80%}
-.reel b,.reel small{margin-top:8px}.reel b{padding-left:20px}.reel small{padding-right:20px}
-}
-/* photos ease up to size as they scroll into view */
-@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.fr img{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 45%}@keyframes rise{from{scale:.86}to{scale:1}}.fr.full img{animation-name:settle}@keyframes settle{from{scale:1.16}to{scale:1}}}}
-@media(prefers-reduced-motion:reduce){.fr img{transition:none}}
-</style>
 <style id="middle">
 /* menu and country picker match the footer links */
 :is(.across a,.menu a,.region>button,.region>div button,#_#_#_#_#_){text-transform:uppercase!important;letter-spacing:.04em!important;font-size:11.5px!important;font-weight:500!important}
@@ -258,6 +232,31 @@ nav.menu{display:none!important}
 @media (min-width:910px) and (min-height:501px){.top{--rw:58px!important}}
 .logos button{padding-inline:12px!important}
 @media(max-width:909px){:is(.cta,.buy,.put,.wip-go,.promo-go,#_#_#_#_#_){font-size:13px!important}.logos button{padding-inline:6px!important}}
+</style>
+<style id="reel">
+/* One photo per product, three across, each small in the middle of a tall quiet frame. A lifestyle photo fills its frame if the frame has the class "full". */
+:is(.shop,#_#_#_#_){padding:28px 28px 120px!important}
+:is(.shop h1,#_#_#_#_){position:absolute;width:1px!important;height:1px;margin:0!important;overflow:hidden;clip-path:inset(50%)}
+.reel{--h:clamp(400px,calc(100svh - 230px),820px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px 28px}
+.reel a{display:grid;grid-template-columns:1fr auto;align-content:start;gap:0 12px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.fr{grid-column:1/-1;display:grid;place-items:center;height:var(--h);overflow:hidden;background:#E8E8E8}
+.fr img{display:block;width:auto;height:auto;max-width:none;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.fr.hat img{width:min(54%,calc(var(--h)*.6))}.fr.tee img{width:min(66%,calc(var(--h)*.73))}.fr.full img{width:100%;height:100%;object-fit:cover}
+.reel b,.reel small{order:2;margin-top:18px;font:700 17px/1.4 Padauk,'Helvetica Neue',Arial,sans-serif}.reel small{grid-column:2;justify-self:end;font-weight:400}.reel b{grid-column:1}
+.reel b{display:grid;justify-items:start}.reel b span{grid-area:1/1;transition:opacity .15s ease}.reel .sizes{opacity:0;word-spacing:.18em}
+@media(hover:hover){.fr:hover img{transform:scale(1.05)}.reel a:has(.sizes):hover .name{opacity:0}.reel a:hover .sizes{opacity:1}}
+.reel a:has(.sizes):focus-visible .name{opacity:0}.reel a:focus-visible .sizes{opacity:1}
+.reel a:focus-visible{outline:3px solid #71C1FE;outline-offset:8px}
+@media(max-width:909px){
+:is(.shop,#_#_#_#_){padding:0 0 72px!important}
+.reel{grid-template-columns:minmax(0,1fr);gap:40px}
+.fr{height:auto;aspect-ratio:1/1}
+.fr.hat img{width:54%}.fr.tee img{width:66%}
+.reel b,.reel small{margin-top:8px}.reel b{padding-left:20px}.reel small{padding-right:20px}
+}
+/* photos ease up to size as they scroll into view */
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.fr img{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 45%}@keyframes rise{from{scale:.86}to{scale:1}}.fr.full img{animation-name:settle}@keyframes settle{from{scale:1.16}to{scale:1}}}}
+@media(prefers-reduced-motion:reduce){.fr img{transition:none}}
 </style>
 </head>
 <body>
@@ -479,9 +478,9 @@ nav.menu{display:none!important}
 <main class="shop">
 <h1>Team Store</h1>
 <div class="reel">
-<a href="team-hat"><span class="fr hat"><img src="assets/team/official-thumb-blue-d544c9.webp" alt="" width="1080" height="994"></span><span class="fr side"><img src="assets/team/official-side-clean-blue-ab3158.webp" alt="" width="1080" height="994"></span><b><span class="name">Official Decent team hat</span><span class="sizes">Snapback - OSFA</span></b><small>$40.00 USD</small></a>
-<a href="team-tee"><span class="fr tee"><img src="assets/team/tee-thumb-big-57eb5e.webp" alt="" width="1440" height="1326" loading="lazy"></span><span class="fr full"><img src="assets/team/tee-close-left-fc3ae2.webp" alt="" width="1468" height="1468" loading="lazy"></span><b><span class="name">Decent Hockey tee</span><span class="sizes">S M L XL XXL XXXL</span></b><small>$38.00 USD</small></a>
-<a href="team-puck"><span class="fr hat"><img src="assets/team/puck-logo-e2a85e.webp" alt="" width="1080" height="994" loading="lazy"></span><span class="fr side"><img src="assets/team/puck-angle-9c9e42.webp" alt="" width="1080" height="994" loading="lazy"></span><b><span class="name">Foam puck</span></b><small>$5.00 USD</small></a>
+<a href="team-hat"><span class="fr hat"><img src="assets/team/official-thumb-blue-d544c9.webp" alt="" width="1080" height="994"></span><b><span class="name">Official Decent team hat</span><span class="sizes">Snapback - OSFA</span></b><small>$40.00 USD</small></a>
+<a href="team-tee"><span class="fr tee"><img src="assets/team/tee-thumb-big-57eb5e.webp" alt="" width="1440" height="1326" loading="lazy"></span><b><span class="name">Decent Hockey tee</span><span class="sizes">S M L XL XXL XXXL</span></b><small>$38.00 USD</small></a>
+<a href="team-puck"><span class="fr hat"><img src="assets/team/puck-logo-e2a85e.webp" alt="" width="1080" height="994" loading="lazy"></span><b><span class="name">Foam puck</span></b><small>$5.00 USD</small></a>
 </div>
 </main>
 <div class="ticker"><i>Off the ice. Ordering opens soon.</i><div aria-hidden="true"><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b></div></div>
