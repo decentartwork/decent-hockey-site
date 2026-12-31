@@ -27,7 +27,7 @@ header a:focus-visible,header button:focus-visible{outline-color:#F5F5F5}
 .go{transition:background-color .15s ease,color .15s ease}
 .go:hover,.go:active{background:#71C1FE!important;color:#111111!important}
 @media (max-width:909px),(max-height:500px){
-.top{height:52px;box-sizing:border-box;padding:0 18.75px 0 20px!important;border-bottom-width:8px!important;flex-wrap:nowrap!important}
+.top{height:48px;box-sizing:border-box;padding:0 18.75px 0 20px!important;border-bottom-width:8px!important;flex-wrap:nowrap!important}
 .menu{margin-left:-12px!important}
 .mark svg{height:29.3px!important}
 .goal{margin-right:-6px!important}
@@ -43,7 +43,7 @@ header a:focus-visible,header button:focus-visible{outline-color:#F5F5F5}
 @keyframes appear{from{opacity:0}}
 /* end settle */
 /* The yellow banner along the bottom. It pauses under a pointer or finger, and stays still for people who turn motion off. */
-.ticker{--h:44px;flex:none;position:sticky;bottom:0;z-index:5;box-sizing:content-box;height:var(--h);padding-bottom:env(safe-area-inset-bottom);overflow:hidden;background:#FFC500;color:#111111;font-size:13px;line-height:var(--h);white-space:nowrap}
+.ticker{--h:40px;flex:none;position:sticky;bottom:0;z-index:5;box-sizing:content-box;height:var(--h);padding-bottom:env(safe-area-inset-bottom);overflow:hidden;background:#FFC500;color:#111111;font-size:13px;line-height:var(--h);white-space:nowrap}
 .ticker div{display:flex;width:max-content;animation:ticker 77s linear infinite}
 
 .ticker b{flex:none;position:relative;padding:0 34px;font-weight:500;text-align:center}
@@ -55,14 +55,14 @@ header a:focus-visible,header button:focus-visible{outline-color:#F5F5F5}
 @media (prefers-reduced-motion:reduce){.ticker div{animation:none}}
 @media (max-width:909px),(max-height:500px){.top{position:sticky!important;top:0}.ticker{position:relative}}
 /* First screen: the hat on the ice, with the banner right under it. */
-.hero{position:relative;display:flex;align-items:center;justify-content:center;height:calc(100vh - 96px);height:calc(100svh - 96px);min-height:300px;overflow:hidden;background:#E8E8E8;container-type:size}
+.hero{position:relative;display:flex;align-items:center;justify-content:center;height:calc(100vh - 88px);height:calc(100svh - 88px);min-height:300px;overflow:hidden;background:#E8E8E8;container-type:size}
 .hero .ice{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sink{position:relative;width:min(55cqw,70cqh);margin-top:calc(-3cqh - 10px)}
 .hero .cap{display:block;width:100%;height:auto}
 .down{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:grid;place-items:center;width:56px;height:48px;color:#111111}
 .down svg{width:26px;height:14px;animation:nod 2.4s ease-in-out infinite}
 @keyframes nod{50%{transform:translateY(5px)}}
-.store{scroll-margin-top:52px;padding:clamp(56px,14vw,104px) 20px;text-align:center}
+.store{scroll-margin-top:48px;padding:clamp(56px,14vw,104px) 20px;text-align:center}
 .store h1,.make h2{margin:0;font:700 17px/1.4 Padauk,'Helvetica Neue',Arial,sans-serif;letter-spacing:0}
 @media (min-width:910px){.store h1,.make h2{font-size:66px!important}}
 .store h1{font-size:clamp(33px,10.4vw,88px);text-wrap:balance}
@@ -74,7 +74,7 @@ header a:focus-visible,header button:focus-visible{outline-color:#F5F5F5}
 @media (hover:hover){.cta:hover{background:#71C1FE;color:#111111}.make .cta:hover{background:#71C1FE;color:#111111}}
 /* deep plum, our grown-up color: the words and button here */
 .make .cta{background:#111111}
-@media (min-width:910px) and (min-height:501px){.hero{height:calc(100vh - 96px);height:calc(100svh - 96px);min-height:420px}.sink{width:min(55cqw,52cqh)}}
+@media (min-width:910px) and (min-height:501px){.hero{height:calc(100vh - 88px);height:calc(100svh - 88px);min-height:420px}.sink{width:min(55cqw,52cqh)}}
 @media (prefers-reduced-motion:reduce){.down svg{animation:none}}
 /* Not pinned: Safari colors its toolbar after anything pinned to the bottom, and it should not turn yellow. */
 .ticker{position:relative!important}
@@ -232,6 +232,15 @@ html[data-look="1"] .l1,html[data-look="2"] .l2{opacity:1;transform:none}
 .make{overflow:hidden}.crease{position:absolute;top:-1rem;left:50%;width:min(56%,300px);height:auto;transform:translateX(-50%);stroke-width:5px;pointer-events:none}
 .duo .peek,.duo h1,.duo h2,.duo .cta{z-index:1}
 @media(max-width:909px){:is(.duo .blueline,#_#_#_#_#_){top:26px}:is(.duo .store,.duo .make,#_#_#_#_#_){min-height:250px}.crease{width:210px;stroke-width:4px}}</style>
+<style id="slim">/* 40px bars, with everything inside them about a tenth smaller */
+:is(.mark svg,body>header svg,#_#_#_#_#_){height:27px!important}
+.top{padding-top:0!important;padding-bottom:0!important}:is(.top .region>button,.top .menu>button,#_#_#_#_#_){height:40px!important;margin-top:0!important;margin-bottom:0!important}
+:is(.top .across,.top .across a,#_#_#_#_#_){height:40px!important;min-height:0!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important}.top>*{max-height:40px}
+.top .menu>button svg{width:22px!important;height:13.2px!important}.top .flag,.top a[href$="cart"] svg{zoom:.92}
+:is(.across a,.top .menu a,.region>button,.region>div button,#_#_#_#_#_#_){font-size:10.5px!important}
+.ticker{font-size:13.5px}.ticker b::before{zoom:.92}.ticker u{zoom:.92}
+@media(max-width:909px){:is(.across a,.top .menu a,.region>button,.region>div button,#_#_#_#_#_#_){font-size:11px!important}.ticker{font-size:12px}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -275,7 +284,7 @@ html[data-look="1"] .l1,html[data-look="2"] .l2{opacity:1;transform:none}
 /* The d star above the email box, twice the size of the one in the yellow banner. */
 .foot .lead{display:block;width:max-content;margin:0 0 30px;color:#F5F5F5}
 .foot .lead svg{display:block;height:44px;width:auto;overflow:visible}
-@media (min-width:910px){.foot .lead{margin-bottom:34px}.foot .lead svg{height:52px}}
+@media (min-width:910px){.foot .lead{margin-bottom:34px}.foot .lead svg{height:48px}}
 /* end footd */
 /* Desktop: a shorter footer. The icons sit under the email box, across from the copyright, and the edges line up with the header. */
 @media (min-width:910px){
@@ -324,7 +333,7 @@ html[data-look="1"] .l1,html[data-look="2"] .l2{opacity:1;transform:none}
 .foot .pitch{align-items:stretch!important;min-height:0!important}
 .foot .pitch p{line-height:1.5!important;margin:-.275em 0 -.4em!important}
 .foot .pitch a{height:auto!important}
-@media (min-width:910px){.foot .pitch{top:0!important;height:52px}.foot .pitch p{line-height:1.577!important;margin:-.315em 0 -.45em!important}}
+@media (min-width:910px){.foot .pitch{top:0!important;height:48px}.foot .pitch p{line-height:1.577!important;margin:-.315em 0 -.45em!important}}
 /* end optical */
 /* The links set the height of the footer. */
 @media (min-width:910px){.foot .in>section{padding-bottom:0!important}.foot .lead{margin-bottom:0!important}}

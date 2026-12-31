@@ -27,7 +27,7 @@ header a:focus-visible,header button:focus-visible{outline-color:#F5F5F5}
 .go{transition:background-color .15s ease,color .15s ease}
 .go:hover,.go:active{background:#71C1FE!important;color:#111111!important}
 @media (max-width:909px),(max-height:500px){
-.top{height:52px;box-sizing:border-box;padding:0 18.75px 0 20px!important;border-bottom-width:8px!important;flex-wrap:nowrap!important}
+.top{height:48px;box-sizing:border-box;padding:0 18.75px 0 20px!important;border-bottom-width:8px!important;flex-wrap:nowrap!important}
 .menu{margin-left:-12px!important}
 .mark svg{height:29.3px!important}
 .goal{margin-right:-6px!important}
@@ -61,7 +61,7 @@ header a:focus-visible,header button:focus-visible{outline-color:#F5F5F5}
 @media (prefers-reduced-motion:reduce){.pic img{transition:none}}
 /* end store */
 /* The yellow banner along the bottom. It pauses under a pointer or finger, and stays still for people who turn motion off. */
-.ticker{--h:44px;flex:none;position:sticky;bottom:0;z-index:5;box-sizing:content-box;height:var(--h);padding-bottom:env(safe-area-inset-bottom);overflow:hidden;background:#FFC500;color:#111111;font-size:13px;line-height:var(--h);white-space:nowrap}
+.ticker{--h:40px;flex:none;position:sticky;bottom:0;z-index:5;box-sizing:content-box;height:var(--h);padding-bottom:env(safe-area-inset-bottom);overflow:hidden;background:#FFC500;color:#111111;font-size:13px;line-height:var(--h);white-space:nowrap}
 .ticker div{display:flex;width:max-content;animation:ticker 77s linear infinite}
 
 .ticker b{flex:none;position:relative;padding:0 34px;font-weight:500;text-align:center}
@@ -235,7 +235,7 @@ nav.menu{display:none!important}
 </style>
 <style id="reel">
 /* One small photo per product, three across, in the middle of an open white page. Hovering swaps to the second photo and the name to the sizes. A photo with the class "full" fills its frame. */
-:is(.shop,#_#_#_#_){display:grid!important;align-content:center;box-sizing:border-box;min-height:calc(100svh - 96px);padding:88px 28px 104px!important}
+:is(.shop,#_#_#_#_){display:grid!important;align-content:center;box-sizing:border-box;min-height:calc(100svh - 88px);padding:88px 28px 104px!important}
 :is(.shop h1,#_#_#_#_){position:absolute;width:1px!important;height:1px;margin:0!important;overflow:hidden;clip-path:inset(50%)}
 .reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px .25rem;width:min(1016px,calc(80% - 104px));margin:0 auto}
 .reel a{display:grid;grid-template-columns:1fr auto;align-content:start;gap:0 12px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
@@ -258,6 +258,15 @@ nav.menu{display:none!important}
 @media(max-width:699px){:is(.shop,#_#_#_#_){padding:24px 12px!important}.fr{aspect-ratio:9/16}.fr img{width:80%}.fr img.tee{width:94%}.fr img.side{width:86%}.fr img:not(.full){translate:0 -14px}
 :is(.reel b,.reel b span,.reel small,#_#_#_#_#_#_){font-size:clamp(10.5px,2.85vw,14px)!important;line-height:1.18!important}:is(.reel b,.reel small,#_#_#_#_#_){left:clamp(8px,2.4vw,14px)}:is(.reel b,#_#_#_#_#_){right:4px;bottom:calc(clamp(8px,2.4vw,14px) + 1.18*clamp(10.5px,2.85vw,14px));align-items:end;text-wrap:balance}:is(.reel small,#_#_#_#_#_){bottom:clamp(8px,2.4vw,14px)}}
 @media(prefers-reduced-motion:reduce){.fr img{transition:none}}
+</style>
+<style id="slim">/* 40px bars, with everything inside them about a tenth smaller */
+:is(.mark svg,body>header svg,#_#_#_#_#_){height:27px!important}
+.top{padding-top:0!important;padding-bottom:0!important}:is(.top .region>button,.top .menu>button,#_#_#_#_#_){height:40px!important;margin-top:0!important;margin-bottom:0!important}
+:is(.top .across,.top .across a,#_#_#_#_#_){height:40px!important;min-height:0!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important}.top>*{max-height:40px}
+.top .menu>button svg{width:22px!important;height:13.2px!important}.top .flag,.top a[href$="cart"] svg{zoom:.92}
+:is(.across a,.top .menu a,.region>button,.region>div button,#_#_#_#_#_#_){font-size:10.5px!important}
+.ticker{font-size:13.5px}.ticker b::before{zoom:.92}.ticker u{zoom:.92}
+@media(max-width:909px){:is(.across a,.top .menu a,.region>button,.region>div button,#_#_#_#_#_#_){font-size:11px!important}.ticker{font-size:12px}}
 </style>
 </head>
 <body>
@@ -302,7 +311,7 @@ nav.menu{display:none!important}
 /* The d star above the email box, twice the size of the one in the yellow banner. */
 .foot .lead{display:block;width:max-content;margin:0 0 30px;color:#F5F5F5}
 .foot .lead svg{display:block;height:44px;width:auto;overflow:visible}
-@media (min-width:910px){.foot .lead{margin-bottom:34px}.foot .lead svg{height:52px}}
+@media (min-width:910px){.foot .lead{margin-bottom:34px}.foot .lead svg{height:48px}}
 /* end footd */
 /* Desktop: a shorter footer. The icons sit under the email box, across from the copyright, and the edges line up with the header. */
 @media (min-width:910px){
@@ -351,7 +360,7 @@ nav.menu{display:none!important}
 .foot .pitch{align-items:stretch!important;min-height:0!important}
 .foot .pitch p{line-height:1.5!important;margin:-.275em 0 -.4em!important}
 .foot .pitch a{height:auto!important}
-@media (min-width:910px){.foot .pitch{top:0!important;height:52px}.foot .pitch p{line-height:1.577!important;margin:-.315em 0 -.45em!important}}
+@media (min-width:910px){.foot .pitch{top:0!important;height:48px}.foot .pitch p{line-height:1.577!important;margin:-.315em 0 -.45em!important}}
 /* end optical */
 /* The links set the height of the footer. */
 @media (min-width:910px){.foot .in>section{padding-bottom:0!important}.foot .lead{margin-bottom:0!important}}
