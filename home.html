@@ -224,8 +224,8 @@ html[data-look="1"] .l1,html[data-look="2"] .l2{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.look{transition:none}}
 </style>
 <style id="peek">/* a small hat in each block */
-.duo section{position:relative}.peek{position:absolute;top:50%;left:min(77%,100% - 143px);width:230px;height:auto;transform:translate(-50%,-50%)}.make .peek{width:205px}
-@media(max-width:909px){.peek{left:auto;right:20px;width:min(38vw,170px);transform:translateY(-50%)}.make .peek{width:min(34vw,152px);right:calc(20px + min(2vw,9px))}}</style>
+.duo section{position:relative}.peek{position:absolute;top:50%;left:min(77%,100% - 113px);width:170px;height:auto;transform:translate(-50%,-50%)}.make .peek{width:150px}
+@media(max-width:909px){.peek{left:auto;right:28px;width:112px;transform:translateY(-50%)}.make .peek{width:99px;right:34px}}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -454,7 +454,7 @@ html[data-look="1"] .l1,html[data-look="2"] .l2{opacity:1;transform:none}
 <a class="cta" href="team-store">Team Store</a>
 </section>
 <section class="make">
-<img class="peek" src="assets/home/hat-cream-java.webp" alt="" width="682" height="625" loading="lazy">
+<img class="peek" src="assets/home/hats/cream-java.webp" alt="" width="426" height="391" loading="lazy">
 <div><h2>Make it yours</h2>
 
 <a class="cta" href="hat-designer">Customize</a></div>
@@ -463,6 +463,18 @@ html[data-look="1"] .l1,html[data-look="2"] .l2{opacity:1;transform:none}
 </main>
 </div>
 </template>
+<script id="pick">
+// A different custom hat on every visit. The last few seen are skipped, so it never repeats right away.
+(() => {
+  const hats = 'cactus-dune cactus canyon cream-black cream-cactus cream-canyon cream-hunter cream-jam cream-java cream-moonstone cream-navy cream-rust cream-slateblue cream-sun dune-black dune heavyseas hunter-navy hunter jam java moonstone pompeii rust sun'.split(' ');
+  let seen = []; try { seen = JSON.parse(localStorage.getItem('decent-hats')) || []; } catch (e) {}
+  if (!Array.isArray(seen)) seen = [];
+  const left = hats.filter((h) => !seen.includes(h)), pick = left[Math.floor(Math.random() * left.length)] || hats[0];
+  try { localStorage.setItem('decent-hats', JSON.stringify([pick, ...seen].slice(0, 10))); } catch (e) {}
+  const img = document.getElementById('page').content.querySelector('.make .peek');
+  if (img) img.setAttribute('src', img.getAttribute('src').replace('cream-java', pick));
+})();
+</script>
 <script>
 // Draws the page from its template and redraws it when a choice changes.
 class DCLogic {
