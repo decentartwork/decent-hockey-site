@@ -236,13 +236,13 @@ html[data-look="1"] .l1,html[data-look="2"] .l2{opacity:1;transform:none}
 .ticker{font-size:13.5px}.ticker b::before{zoom:.92}.ticker u{zoom:.92}
 @media(max-width:909px){:is(.across a,.top .menu a,.region>button,.region>div button,#_#_#_#_#_#_){font-size:11px!important}.ticker{font-size:12px}}
 </style>
-<style id="rink">/* the blocks read like the ice: a plain blue line across the store, the top of the crease on the custom side */
+<style id="rink">/* the blocks read like the ice: a plain blue line across the store, the crease along the bottom of the custom side */
 :is(.duo .blueline,#_#_#_#_#_){position:absolute!important;z-index:0;top:auto;bottom:0;left:0;right:0;padding:0;background:#266DAB}
-.make{overflow:hidden}.crease{position:absolute;top:-4rem;left:50%;width:min(56%,300px);height:auto;transform:translateX(-50%);stroke-width:5px;pointer-events:none}
+.make{overflow:hidden}.crease{position:absolute;bottom:-4rem;left:50%;width:min(56%,300px);height:auto;transform:translateX(-50%) scaleY(-1);stroke-width:5px;pointer-events:none}
 .duo .peek,.duo h1,.duo h2,.duo .cta{z-index:1}
-@media(max-width:909px){:is(.duo .store,.duo .make,#_#_#_#_#_){min-height:250px}.crease{width:210px;stroke-width:4px;top:-2.8rem}}
-/* the blue line runs along the bottom, so the hat and the button sit above it. Side by side, both blocks lift together. */
-:is(.duo .store,#_#_#_#_#_){padding-bottom:60px!important}.store .peek{bottom:60px}
+@media(max-width:909px){:is(.duo .store,.duo .make,#_#_#_#_#_){min-height:250px}.crease{width:210px;stroke-width:4px;bottom:-2.8rem}}
+/* the blue line runs along the bottom, so the hat and the button sit above it. The crease gets the same room. */
+:is(.duo .store,.duo .make,#_#_#_#_#_){padding-bottom:60px!important}.duo .peek{bottom:60px}
 @media(min-width:910px){:is(.duo .store,.duo .make,#_#_#_#_#_){padding-bottom:68px!important}.duo .peek{bottom:68px}}</style>
 </head>
 <body>
