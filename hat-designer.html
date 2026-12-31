@@ -237,10 +237,10 @@ dialog.promo{border-radius:7px!important;overflow:hidden!important}
 </style>
 <style id="tiny">
 /* the hat type buttons show the real hat photo, in the colors picked */
-.types canvas{display:block;width:132px;height:auto;flex:none}
+.types canvas{display:block;width:136px;height:auto;flex:none}
 .types button{padding:12px 2px 11px!important;gap:6px!important}
-@media(max-width:909px){.types canvas{width:42px}.types button{padding:0 4px!important;gap:9px!important}}
-@media(max-width:389px){.types canvas{width:36px}.types button{gap:7px!important}}
+@media(max-width:909px){.types canvas{width:50px}.types button{padding:0 4px!important;gap:9px!important}}
+@media(max-width:389px){.types canvas{width:42px}.types button{gap:7px!important}}
 </style>
 </head>
 <body>
@@ -445,7 +445,7 @@ dialog.promo{border-radius:7px!important;overflow:hidden!important}
 <h2 style="margin: 0 0 12px; font-family: Padauk,'Helvetica Neue',Arial,sans-serif; font-weight: 700; font-size: 17px; letter-spacing:0; line-height: 1.4">Hat</h2>
 <div class="types" role="group" aria-label="Hat type" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(86px, 1fr)); gap: 8px">
 <sc-for list="{{hatParts}}" as="p" hint-placeholder-count="3">
-<button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; padding: 26px 2px 10px; border: 1px solid {{p.line}}; border-radius: 0; background: {{p.bg}}; font-size: 14.5px; font-weight: 500; line-height: 1.2"><canvas class="tiny" aria-hidden="true" width="396" height="340" data-colors="{{p.dyes}}"></canvas>{{p.label}}</button>
+<button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; padding: 26px 2px 10px; border: 1px solid {{p.line}}; border-radius: 0; background: {{p.bg}}; font-size: 14.5px; font-weight: 500; line-height: 1.2"><canvas class="tiny" aria-hidden="true" width="410" height="269" data-colors="{{p.dyes}}"></canvas>{{p.label}}</button>
 </sc-for>
 </div>
 <p class="hint" style="margin: 10px 0 0; font-size: 14.5px; line-height: 1.4"><span aria-live="polite" style="font-weight: 500"><span class="wide">{{partHint}}</span><span class="slim">{{partShort}}</span></span></p>
@@ -546,7 +546,7 @@ function paintHat(c, p, q, look) {
   if (p.strap) dye(x, p.strap, look[4]);
   put(x, p.shade, 'multiply'); put(x, p.shine);
   if (look[5][0] > 0) { x.globalAlpha = look[5][0]; put(x, p.cord); x.globalAlpha = 1; }
-  if (v.at) {
+  if (v.at && !c.dataset.plain) {
     const l = sheet('logo', v.logoSize[0], v.logoSize[1]);
     dye(l, q.word, look[2]); dye(l, q.sub, look[2]); dye(l, q.mark, look[3]);
     put(l, q.shade, 'multiply'); put(l, q.shine); put(l, q.emb, 'destination-in'); put(l, q.shadow, 'destination-over');
@@ -579,15 +579,15 @@ function hats(force) {
     }).catch(() => { if (c._want === want) c._want = null; });
   });
 }
-// The small hats on the hat type buttons: the same photo, painted once per choice.
+// The small hats on the hat type buttons: the side photo with no logo, painted once per choice.
 function tinies(force) {
   document.querySelectorAll('canvas.tiny').forEach((c) => {
     const want = c.dataset.colors;
     if (c._want === want && !force) return;
     c._want = want;
-    viewPics('f').then(([p, q]) => {
+    viewPics('s').then(([p, q]) => {
       if (c._want !== want) return;
-      const big = document.createElement('canvas'); big.width = 792; big.height = 680; big.dataset.view = 'f';
+      const big = document.createElement('canvas'); big.width = 820; big.height = 538; big.dataset.view = 's'; big.dataset.plain = '1';
       paintHat(big, p, q, want.split(' ').map((w) => w[0] === '#' ? parts(w) : [+w]));
       const x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(big, 0, 0, c.width, c.height);
     }).catch(() => { if (c._want === want) c._want = null; });
