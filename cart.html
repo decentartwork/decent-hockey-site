@@ -263,7 +263,7 @@ main .go{font-size:14px!important}
 </div></sc-if>
 <sc-if value="{{full}}" hint-placeholder-val="{{ false }}"><div style="width: 100%; max-width: 760px; margin: 0 auto">
 <h1 style="margin: 0 0 22px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(42px, 10vw, 60px); letter-spacing: -0.01em; line-height: 1">Your net</h1>
-<sc-for list="{{hats}}" as="h" hint-placeholder-count="1"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; padding: clamp(28px, 4vw, 42px) 0; border-top: 3px solid #C8102E">
+<sc-for list="{{hats}}" as="h" hint-placeholder-count="1"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; padding: clamp(28px, 4vw, 42px) 0; border-top: 3px solid #C41717">
 <sc-if value="{{h.img}}" hint-placeholder-val="{{ false }}"><img src="{{h.img}}" alt="" width="1080" height="994" style="display: block; flex: none; width: 104px; height: auto; background: #E8E8E8"></sc-if><sc-if value="{{h.plain}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" viewBox="54 154 940 676" style="display: block; flex: none; width: 84px; height: auto"><g stroke-linejoin="round" stroke-linecap="round" stroke-width="1" stroke="#111111">
 <path vector-effect="non-scaling-stroke" fill="{{h.crown}}" d="M606 190C505 197 420 224 352 270C300 306 276 362 269 430C264 490 268 540 270 590C286 640 342 666 420 682C530 702 650 709 760 698C810 696 862 694 915 676C935 667 950 655 960 643C974 624 980 602 979 560C983 500 982 440 966 395C937 320 862 255 762 220C712 203 652 192 606 190Z"></path>
 <path vector-effect="non-scaling-stroke" fill="{{h.crown}}" d="M606 190C505 197 420 224 352 270C300 306 276 362 269 430C264 490 268 540 270 590C286 640 342 666 420 682C530 702 650 709 760 698C762 600 760 500 746 402C733 318 692 236 630 193Z"></path>
@@ -278,10 +278,10 @@ main .go{font-size:14px!important}
 <span aria-live="polite" style="min-width: 28px; text-align: center; font-weight: 500">{{h.qty}}</span>
 <button type="button" aria-label="One more" onClick="{{h.more}}" style="width: 44px; height: 44px; padding: 0; border: 0; background: transparent; font-size: 20px">+</button>
 </div>
-<button type="button" onClick="{{h.remove}}" style="color: #C8102E; min-height: 44px; padding: 0 4px; border: 0; background: transparent; font-size: 14.5px; text-decoration: underline; text-underline-offset: 4px">Remove</button>
+<button type="button" onClick="{{h.remove}}" style="color: #C41717; min-height: 44px; padding: 0 4px; border: 0; background: transparent; font-size: 14.5px; text-decoration: underline; text-underline-offset: 4px">Remove</button>
 </div>
 </div></sc-for>
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 30px; border-top: 3px solid #C8102E">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 30px; border-top: 3px solid #C41717">
 <p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 31px; line-height: 1.05">Ordering opens soon</p>
 <a href="hat-designer" style="display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px">Design Another Hat</a>
 </div>
