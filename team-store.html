@@ -248,16 +248,15 @@ nav.menu{display:none!important}
 .reel a:has(.sizes):focus-visible .name{opacity:0}.reel a:focus-visible .sizes{opacity:1}
 .reel a:focus-visible{outline:3px solid #71C1FE;outline-offset:8px}
 :is(.reel b,.reel small,#_#_#_#_){grid-column:1/-1!important;justify-self:start!important;line-height:24px!important}:is(.reel b span,#_#_#_#_){line-height:24px!important}:is(.reel small,#_#_#_#_){margin-top:0!important}
-@media(max-width:909px){
-:is(.shop,#_#_#_#_){min-height:0;padding:44px 52px 72px!important}
-.reel{grid-template-columns:minmax(0,1fr);gap:52px;width:100%}
-.reel b{margin-top:12px}
-}
 /* the words sit on the photo, bottom left. They turn white while the dark close-up is showing. */
 .reel a{position:relative}:is(.reel b,.reel small,#_#_#_#_#_){position:absolute;left:20px;margin:0!important;padding:0!important;transition:color .2s ease;pointer-events:none}:is(.reel b,#_#_#_#_#_){bottom:44px}:is(.reel small,#_#_#_#_#_){bottom:20px}
 .fr img:not(.full){translate:0 -16px}
 @media(min-width:910px) and (max-width:1140px){:is(.reel b,.reel b span,.reel small,#_#_#_#_#_){font-size:15px!important;white-space:nowrap}:is(.reel b,.reel small,#_#_#_#_#_){left:14px}:is(.reel b,#_#_#_#_#_){bottom:38px}:is(.reel small,#_#_#_#_#_){bottom:14px}}
 @media(hover:hover){.reel a:has(.two.full):hover :is(b,small){color:#F5F5F5}}
+@media(max-width:909px){:is(.shop,#_#_#_#_){padding:40px 28px!important}.reel{width:100%}:is(.reel b,.reel b span,.reel small,#_#_#_#_#_){font-size:15px!important}:is(.reel b,.reel small,#_#_#_#_#_){left:14px}:is(.reel b,#_#_#_#_#_){bottom:38px}:is(.reel small,#_#_#_#_#_){bottom:14px}}
+/* phones: still three across, in tall slim frames with smaller words */
+@media(max-width:699px){:is(.shop,#_#_#_#_){padding:24px 12px!important}.fr{aspect-ratio:9/16}.fr img{width:80%}.fr img.tee{width:94%}.fr img.side{width:86%}.fr img:not(.full){translate:0 -14px}
+:is(.reel b,.reel b span,.reel small,#_#_#_#_#_){font-size:clamp(10.5px,2.85vw,14px)!important;line-height:1.35!important}:is(.reel b,.reel small,#_#_#_#_#_){left:clamp(8px,2.4vw,14px)}:is(.reel b,#_#_#_#_#_){right:4px;bottom:calc(clamp(8px,2.4vw,14px) + 1.35*clamp(10.5px,2.85vw,14px));align-items:end;text-wrap:balance}:is(.reel small,#_#_#_#_#_){bottom:clamp(8px,2.4vw,14px)}}
 @media(prefers-reduced-motion:reduce){.fr img{transition:none}}
 </style>
 </head>
