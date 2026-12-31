@@ -211,6 +211,18 @@ nav.menu{display:none!important}
 .logos button{padding-inline:12px!important}
 @media(max-width:909px){:is(.cta,.buy,.put,.wip-go,.promo-go,#_#_#_#_#_){font-size:13px!important}.logos button{padding-inline:6px!important}}
 </style>
+<style id="cycle">
+/* the hat, the tee and the puck take turns on the ice */
+.sink{margin-top:calc(-3cqh - 58px)}
+.look{display:block;transition:opacity .7s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}.l1,.l2{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(.94)}
+.look:not(.l0) img{display:block;width:100%;height:auto}
+html[data-look="1"] .l0,html[data-look="2"] .l0{opacity:0;transform:scale(1.04)}
+html[data-look="1"] .l1,html[data-look="2"] .l2{opacity:1;transform:none}
+:is(.hero .shop-go,#_#_#_#_#_){position:absolute;left:50%;bottom:72px;transform:translateX(-50%);width:auto!important;min-width:0!important;margin:0!important;padding:0 32px!important;background:transparent!important;color:#111111!important;border:1px solid #111111!important;font-size:12px!important;letter-spacing:.04em!important;white-space:nowrap}
+:is(.hero .shop-go:active,#_#_#_#_#_){background:#111111!important;color:#F5F5F5!important}
+@media(hover:hover){:is(.hero .shop-go:hover,#_#_#_#_#_){background:#111111!important;color:#F5F5F5!important}}
+@media(prefers-reduced-motion:reduce){.look{transition:none}}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -429,7 +441,7 @@ nav.menu{display:none!important}
 <div style="display: flex; align-items: center; gap: 10.25px"><div class="region" onKeyDown="{{regKey}}"><button type="button" aria-label="Shopping in {{regName}}. Change country" aria-expanded="{{regOpen}}" onClick="{{regToggle}}"><span class="flag" aria-hidden="true" data-f="{{reg}}"></span>{{reg}}<svg aria-hidden="true" viewBox="0 0 9 6" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1L4.5 4.5L8 1"></path></svg></button><sc-if value="{{regOpen}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Country"><button type="button" aria-pressed="{{regUS}}" onClick="{{pickUS}}"><span class="flag" aria-hidden="true" data-f="USA"></span>USA</button><button type="button" aria-pressed="{{regCA}}" onClick="{{pickCA}}"><span class="flag" aria-hidden="true" data-f="CAN"></span>CAN</button></div></sc-if></div><a class="goal" href="cart" aria-label="Cart, {{cartLabel}}" style="position: relative; display: block; margin: -8px -6.1px -8px -8px; padding: 8px; color: #F5F5F5"><svg aria-hidden="true" viewBox="1.5 5.5 24.5 18" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="display: block; overflow: visible; width: auto; height: 24.8px"><path vector-effect="non-scaling-stroke" stroke-width="0.6" d="M6 5.5V20.5M9.9 5.5V20.5M13.75 5.5V20.5M17.6 5.5V20.5M21.5 5.5V20.5M1.5 9.25H26M1.5 13H26M1.5 16.75H26"></path><path vector-effect="non-scaling-stroke" d="M1.5 23.5L6 20.5H21.5L26 23.5"></path><path vector-effect="non-scaling-stroke" stroke-width="1.3" d="M1.5 23.5V8.5A3 3 0 0 1 4.5 5.5H23A3 3 0 0 1 26 8.5V23.5"></path></svg><sc-if value="{{cartHas}}" hint-placeholder-val="{{ false }}"><span class="pucks" aria-hidden="true"><sc-for list="{{pucks}}" as="k" hint-placeholder-count="1"><span></span></sc-for></span><svg class="count" aria-hidden="true" viewBox="1.5 5.5 24.5 18" style="display: block; overflow: visible; width: auto; height: 24.8px"><text x="13.75" y="17.65" text-anchor="middle">{{cartCount}}</text></svg></sc-if></a></div>
 </header>
 <main style="flex: 1 0 auto">
-<div class="hero"><picture><source media="(min-aspect-ratio: 1/1)" srcset="assets/home/ice-wide-2b898a.webp"><img class="ice" src="assets/home/ice-phone-df4509.webp" alt=""></picture><div class="sink"><img class="cap" src="assets/home/hat-clean-blue-9f7ad5.webp" alt="The Official Decent team hat: black, with white letters and a light blue star and stick" width="1676" height="1588" fetchpriority="high"></div><a class="down" href="#store" aria-label="Scroll to the Team Store"><svg aria-hidden="true" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5L13 12.5L24.5 1.5"></path></svg></a></div>
+<div class="hero"><picture><source media="(min-aspect-ratio: 1/1)" srcset="assets/home/ice-wide-2b898a.webp"><img class="ice" src="assets/home/ice-phone-df4509.webp" alt=""></picture><div class="sink"><span class="look l0"><img class="cap" src="assets/home/hat-clean-blue-9f7ad5.webp" alt="The Official Decent team hat: black, with white letters and a light blue star and stick" width="1676" height="1588" fetchpriority="high"></span><span class="look l1"><img src="assets/home/tee-cut.webp" alt="The Decent Hockey tee: black, with Property of Decent Hockey on the chest" width="1400" height="1326"></span><span class="look l2"><img src="assets/home/puck-cut.webp" alt="The foam puck: black, with the star d" width="1400" height="1326"></span></div><a class="cta shop-go" href="team-store">Shop the store</a><a class="down" href="#store" aria-label="Scroll to the Team Store"><svg aria-hidden="true" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5L13 12.5L24.5 1.5"></path></svg></a></div>
 <div class="ticker"><i>Off the ice. Ordering opens soon.</i><div aria-hidden="true"><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b></div></div>
 <div class="duo">
 <section class="store" id="store">
@@ -549,6 +561,19 @@ app.componentDidMount();
   const go = () => document.documentElement.classList.add('hat-in'), hat = document.querySelector('.hero .cap');
   setTimeout(go, 2500);
   if (hat && hat.decode) hat.decode().then(() => requestAnimationFrame(go), go); else go();
+})();
+</script>
+<script id="cyc">
+// The hero takes turns: hat, tee, puck. Waits for the photos, and rests while the page is in the background.
+(() => {
+  const root = document.documentElement; let n = 0;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const next = () => {
+    if (document.hidden) return;
+    const k = (n + 1) % 3, img = document.querySelector('.l' + k + ' img');
+    if (img && img.complete && img.naturalWidth) root.dataset.look = n = k;
+  };
+  setTimeout(() => { next(); setInterval(next, 3600); }, 4600);
 })();
 </script>
 </body>
