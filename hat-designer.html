@@ -23,7 +23,7 @@ a{color:#F5F5F5}a:hover{color:#71C1FE}header a:hover,header a:active{color:#71C1
 @media (hover:hover){.tools>button:not(:last-child):hover{background:#71C1FE!important}}
 button,input{font-family:inherit;color:inherit}
 button{cursor:pointer}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1F4FC4;outline-offset:3px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #111111;outline-offset:3px}
 .bar button:focus-visible,header a:focus-visible,header button:focus-visible{outline-color:#F5F5F5}
 .menu a{text-transform:uppercase;letter-spacing:.04em;font-size:16px}
 .menu a:hover,.menu a:focus-visible,.menu a:active{background:#71C1FE!important;color:#111111!important;outline:0}
@@ -221,7 +221,7 @@ main .go{font-size:14px!important}
 .foot label{display:block;margin-bottom:8px;font-size:15px}
 .foot .line{display:flex;max-width:460px}
 .foot input{flex:1 1 0;min-width:0;height:54px;box-sizing:border-box;padding:0 16px;border:1px solid #F5F5F5;border-right:0;border-radius:0;background:transparent;color:#F5F5F5;font:500 16px Epilogue,'Helvetica Neue',Arial,sans-serif;-webkit-appearance:none;appearance:none}
-.foot input::placeholder{color:#B4B9BE;opacity:1}
+.foot input::placeholder{color:#F5F5F5B3;opacity:1}
 .foot button{flex:none;height:54px;padding:0 24px;border:0;border-radius:0;background:#F5F5F5;color:#111111;font-size:16px;font-weight:500;transition:background-color .15s ease}
 .foot button:active{background:#71C1FE}
 .foot .say{min-height:22px;margin:10px 0 0;font-size:15px}
@@ -434,13 +434,13 @@ main .go{font-size:14px!important}
 </sc-for>
 </div>
 <sc-if value="{{showPicker}}" hint-placeholder-val="{{ false }}"><label class="any" style="display: flex; align-items: center; gap: 12px; margin-top: 12px; min-height: 46px; font-weight: 500; cursor: pointer"><input type="color" value="{{pickerValue}}" onChange="{{setCustom}}" class="dot" style="width: 46px; height: 46px; box-sizing: border-box; padding: 0; border: 1px solid #111111; border-radius: 50%; background: #F5F5F5; cursor: pointer; overflow: hidden; -webkit-appearance: none; appearance: none">Or pick any color</label></sc-if>
-<sc-if value="{{clash}}" hint-placeholder-val="{{ false }}"><p class="clash" role="status" style="margin: 14px 0 0; padding: 12px 14px; border-radius: 0; background: #FDE9B0; font-weight: 500">{{clashText}}</p></sc-if>
+<sc-if value="{{clash}}" hint-placeholder-val="{{ false }}"><p class="clash" role="status" style="margin: 14px 0 0; padding: 12px 14px; border-radius: 0; background: #FFC500; font-weight: 500">{{clashText}}</p></sc-if>
 </div>
 <button type="button" class="put" data-told="{{told}}" aria-live="polite" onClick="{{addToCart}}">{{buy}}</button>
 </section>
 </main>
 
-<div class="bar" style="background: #111111; color: #F5F5F5; border-top: 20px solid #F7C325; padding: 28px clamp(20px, 5vw, 72px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px">
+<div class="bar" style="background: #111111; color: #F5F5F5; border-top: 20px solid #FFC500; padding: 28px clamp(20px, 5vw, 72px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 48px">
 <p style="margin: 0; flex: 1 1 320px; max-width: 620px; font-size: 17px; line-height: 1.45">{{summary}}</p>
 </div>
 <div class="ticker"><i>Intermission. Ordering opens soon.</i><div aria-hidden="true"><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b></div></div>
@@ -614,7 +614,7 @@ class Component extends DCLogic {
     const strap = '#' + rgb(crown).map((v, i) => Math.round(v * (1 - lift) + [132, 124, 112][i] * lift).toString(16).padStart(2, '0')).join('');
     const hatName = isTwo ? hat[0] + ' and ' + hat[1] : hat[0];
     const split = (h) => 'linear-gradient(to bottom, ' + h[2] + ' 58%, ' + h[3] + ' 58%)';
-    const look = (on) => ({ on: on, line: on ? '#71C1FE' : '#C3D3DF', bg: on ? '#DAEFFF' : '#F5F5F5' });
+    const look = (on) => ({ on: on, line: on ? '#71C1FE' : '#11111133', bg: on ? '#DAEFFF' : '#F5F5F5' });
     const paint = (k, h) => k === 'two' ? split(h) : h[1];
     // The little hats wear the color picked for that kind of hat. Very dark hats get gray lines, so their shape still shows.
     const tileInk = (k, c) => { const a = k === 'two' ? c[2] : c[1], b = k === 'two' ? c[3] : c[1]; return { fA: a, fB: a, fC: b, fD: b, ink: lum(a) < 48 ? '#8C939B' : '#111111' }; };
