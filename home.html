@@ -166,7 +166,8 @@ main .go{font-size:14px!important}
 </style>
 <style>.foot .lead{display:flex!important;align-items:center;gap:14px;text-decoration:none}.foot .yr{font-size:clamp(9.5px,2.6vw,12px);line-height:1;white-space:nowrap}@media(min-width:910px){.foot .yr{font-size:11.5px}.foot .lead{height:40px;margin-top:0!important}.foot .side nav{align-content:center}.foot .pitch{left:120px!important}}</style>
 <style id="topnav">
-/* computers: the links run across the header. Phones keep the menu button. */
+/* computers: the links run across the header. Phones keep the menu button. The hairline in the header color thins the letters, since this font has no light weight. */
+.across a,.menu a{font-weight:400!important;-webkit-text-stroke:.35px #280E10}.menu a:is(:hover,:active){-webkit-text-stroke:0}
 .across{display:none}
 @media(min-width:910px){
 nav.menu{display:none!important}
@@ -175,6 +176,16 @@ nav.menu{display:none!important}
 .across a[aria-current]{color:#71C1FE}.across a:focus-visible{outline:3px solid #71C1FE;outline-offset:2px}
 }
 @media(min-width:910px) and (hover:hover){.across a:hover{color:#71C1FE}}
+</style>
+<style id="duo">
+/* the two blocks sit side by side, with the words set like the landing page: small capitals, bottom left, outlined button */
+:is(.duo .store,.duo .make){display:flex;flex-direction:column;justify-content:flex-end;box-sizing:border-box;min-height:230px;padding:20px!important;text-align:left!important}
+.duo section>div{display:flex;flex-direction:column;align-items:flex-start}.duo section{align-items:flex-start}
+:is(.duo h1,.duo h2,#_#_#_#_#_){font-size:clamp(9.5px,2.6vw,12px)!important;line-height:1.577!important;letter-spacing:.04em!important;text-transform:uppercase;margin:0 0 14px!important}
+:is(.duo .cta,#_#_#_#_#_){width:auto!important;min-width:0!important;margin:0!important;padding:0 clamp(18px,6.6vw,30px)!important;background:transparent!important;color:#280E10!important;border:1px solid #280E10!important;font-size:clamp(12px,3vw,13.5px)!important;letter-spacing:.04em!important}
+:is(.duo .cta:active,#_#_#_#_#_){background:#280E10!important;color:#F5F5F5!important}
+@media(hover:hover){:is(.duo .cta:hover,#_#_#_#_#_){background:#280E10!important;color:#F5F5F5!important}}
+@media(min-width:910px){.duo{display:grid;grid-template-columns:1fr 1fr}:is(.duo .store,.duo .make){min-height:380px;padding:28px!important}:is(.duo h1,.duo h2,#_#_#_#_#_){font-size:11.5px!important}:is(.duo .cta,#_#_#_#_#_){font-size:12px!important;padding:0 32px!important}}
 </style>
 </head>
 <body>
@@ -397,6 +408,7 @@ nav.menu{display:none!important}
 <main style="flex: 1 0 auto">
 <div class="hero"><picture><source media="(min-aspect-ratio: 1/1)" srcset="assets/home/ice-wide-2b898a.webp"><img class="ice" src="assets/home/ice-phone-df4509.webp" alt=""></picture><div class="sink"><img class="cap" src="assets/home/hat-clean-blue-9f7ad5.webp" alt="The Official Decent team hat: black, with white letters and a light blue star and stick" width="1676" height="1588" fetchpriority="high"></div><a class="down" href="#store" aria-label="Scroll to the Team Store"><svg aria-hidden="true" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 1.5L13 12.5L24.5 1.5"></path></svg></a></div>
 <div class="ticker"><i>Intermission. Ordering opens soon.</i><div aria-hidden="true"><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b><b>Intermission<u></u>Ordering opens soon</b></div></div>
+<div class="duo">
 <section class="store" id="store">
 <h1>Official Decent team hat</h1>
 
@@ -407,6 +419,7 @@ nav.menu{display:none!important}
 
 <a class="cta" href="hat-designer">Customize</a></div>
 </section>
+</div>
 </main>
 </div>
 </template>

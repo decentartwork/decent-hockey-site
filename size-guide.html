@@ -175,7 +175,8 @@ main .go{font-size:14px!important}
 </style>
 <style>.foot .lead{display:flex!important;align-items:center;gap:14px;text-decoration:none}.foot .yr{font-size:clamp(9.5px,2.6vw,12px);line-height:1;white-space:nowrap}@media(min-width:910px){.foot .yr{font-size:11.5px}.foot .lead{height:40px;margin-top:0!important}.foot .side nav{align-content:center}.foot .pitch{left:120px!important}}</style>
 <style id="topnav">
-/* computers: the links run across the header. Phones keep the menu button. */
+/* computers: the links run across the header. Phones keep the menu button. The hairline in the header color thins the letters, since this font has no light weight. */
+.across a,.menu a{font-weight:400!important;-webkit-text-stroke:.35px #280E10}.menu a:is(:hover,:active){-webkit-text-stroke:0}
 .across{display:none}
 @media(min-width:910px){
 nav.menu{display:none!important}
