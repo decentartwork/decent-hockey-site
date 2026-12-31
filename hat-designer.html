@@ -36,13 +36,13 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1111
 .slim{display:none}
 /* Phones: the hat, its parts and every color share one screen, so nothing scrolls out of sight. */
 @media (max-width:909px),(max-height:500px){
-.top{height:69px;box-sizing:border-box;padding:0 18.75px 0 20px!important;border-bottom-width:8px!important;flex-wrap:nowrap!important}
+.top{height:52px;box-sizing:border-box;padding:0 18.75px 0 20px!important;border-bottom-width:8px!important;flex-wrap:nowrap!important}
 .menu{margin-left:-12px!important}
 .mark svg{height:29.3px!important}
 .goal{margin-right:-6px!important}
 .goal svg{height:18.6px!important}
 .menu a{padding-left:20px!important}
-.work{flex:none!important;flex-flow:column nowrap!important;position:relative;height:calc(100vh - 130px);height:calc(100svh - 130px)}
+.work{flex:none!important;flex-flow:column nowrap!important;position:relative;height:calc(100vh - 96px);height:calc(100svh - 96px)}
 .stage{flex:1 1 0!important;min-height:0;padding:6px 14px 8px!important}
 .room{min-height:0;padding:0!important;container-type:size}
 .cap{width:min(82cqw,102cqh)!important}
@@ -86,7 +86,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1111
 .hit{fill:transparent;pointer-events:all;cursor:pointer}
 @media (max-width:909px),(max-height:500px){.bar{display:none!important}}
 /* The yellow banner along the bottom. It pauses under a pointer or finger, and stays still for people who turn motion off. */
-.ticker{--h:61px;flex:none;position:sticky;bottom:0;z-index:5;box-sizing:content-box;height:var(--h);padding-bottom:env(safe-area-inset-bottom);overflow:hidden;background:#FFC500;color:#111111;font-size:13px;line-height:var(--h);white-space:nowrap}
+.ticker{--h:44px;flex:none;position:sticky;bottom:0;z-index:5;box-sizing:content-box;height:var(--h);padding-bottom:env(safe-area-inset-bottom);overflow:hidden;background:#FFC500;color:#111111;font-size:13px;line-height:var(--h);white-space:nowrap}
 .ticker div{display:flex;width:max-content;animation:ticker 77s linear infinite}
 
 .ticker b{flex:none;position:relative;padding:0 34px;font-weight:500;text-align:center}
@@ -108,7 +108,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1111
 /* Computers: the hat, its parts, every color and the button share one screen too. Shorter screens get tighter rows. */
 @media (min-width:910px) and (min-height:501px){
 .bar{display:none!important}
-.work{flex:none!important;flex-wrap:nowrap!important;height:calc(100vh - 130px)}
+.work{flex:none!important;flex-wrap:nowrap!important;height:calc(100vh - 96px)}
 .stage{padding:20px clamp(20px,3vw,48px) 22px!important}
 .room{min-height:0;padding:0 0 14px!important;container-type:size}
 .cap{width:min(80cqw,100cqh,688px)!important;max-width:none!important}
@@ -153,7 +153,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1111
 .put[data-told="1"]{background:#DAEFFF!important;color:#111111!important;cursor:default;transition:none!important}
 /* Computers: header icons at 80%. */
 @media (min-width:910px) and (min-height:501px){
-.top{padding-top:8.5px!important;padding-bottom:8.5px!important;border-bottom-width:8px!important}
+.top{padding-top:0!important;padding-bottom:0!important;border-bottom-width:8px!important}
 .mark svg{height:29.8px!important}
 .menu>button{margin-left:-16.4px!important}
 .menu>button svg{width:24px!important;height:14.4px!important}
@@ -268,7 +268,7 @@ nav.menu{display:none!important}
 .region{position:relative!important}
 :is(.region>button,.region>div button,#_#_#_#_){font-weight:700!important;font-size:13px!important;letter-spacing:.05em!important}
 .region>button{justify-content:flex-start!important}
-.region>div{left:-14px!important;right:auto!important;top:calc(100% + 16.5px)!important;width:calc(100% + 20px)!important;padding:0!important}
+.region>div{left:-14px!important;right:auto!important;top:calc(100% + 8px)!important;width:calc(100% + 20px)!important;padding:0!important}
 .region>div button{gap:6px!important;padding:0 14px!important;min-height:46px}.region>div button[aria-pressed="true"]{display:none!important}
 </style>
 <style id="airy">
