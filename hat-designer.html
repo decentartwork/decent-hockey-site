@@ -271,6 +271,19 @@ nav.menu{display:none!important}
 .region>div{left:-14px!important;right:auto!important;top:calc(100% + 16.5px)!important;width:calc(100% + 20px)!important;padding:0!important}
 .region>div button{gap:6px!important;padding:0 14px!important;min-height:46px}.region>div button[aria-pressed="true"]{display:none!important}
 </style>
+<style id="airy">
+/* phones: swatches a quarter smaller with real space around them, and the color name in the same size as the buttons. Each swatch still takes a tap a little past its edge. */
+@media (max-width:909px){
+:is(.opts h2.now,#_#_#_#_){font-size:13px!important;line-height:28px!important;letter-spacing:.01em!important}
+.opts h2.now,.any{margin-top:5px!important}
+.any,.any input{min-height:28px!important;height:28px!important}.any input{width:28px!important}
+.sw{--d:32px;grid-template-columns:repeat(9,var(--d))!important;grid-auto-rows:var(--d)!important;justify-content:space-between;gap:13px 0!important;min-height:calc(var(--d)*2 + 13px)!important;margin-bottom:9px!important}
+.sw button{position:relative;width:var(--d)!important}.sw button::after{content:"";position:absolute;inset:-6px}
+.sw svg{width:15px!important;height:15px!important}
+}
+@media (max-width:909px) and (max-height:680px){.sw{--d:29px;gap:10px 0!important;min-height:68px!important;margin-bottom:5px!important}.opts h2.now,.any{margin-top:2px!important}}
+@media (max-width:419px){:is(.tools button:not(:last-child),#_#_#_#_){padding-inline:9px!important}}
+</style>
 </head>
 <body>
 <div id="app"></div>
