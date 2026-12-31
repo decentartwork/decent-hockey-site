@@ -51,9 +51,10 @@ input,.go{border-radius:7px!important}.go{min-height:44px!important}
 :is(.buy,.cta,.put,.wip-go,.promo-go,main .go,#sub button,#_#_#_#_){font-size:13px!important}
 </style>
 <style id="middle">
-/* menu in title case, bold */
-:is(.across a,.menu a,#_#_#_#_#_){text-transform:none!important;letter-spacing:.01em!important;font-size:15px!important;font-weight:700!important}
-:is(.region>button,.region>div button,#_#_#_#_#_){letter-spacing:.02em!important;font-size:14px!important}
+/* menu and country picker match the footer links */
+:is(.across a,.menu a,.region>button,.region>div button,#_#_#_#_#_){text-transform:uppercase!important;letter-spacing:.04em!important;font-size:11.5px!important;font-weight:500!important}
+@media(max-width:909px){:is(.across a,.menu a,.region>button,.region>div button,#_#_#_#_#_){font-size:12.1px!important}}
+:is(.across a,#_#_#_#_#_){transform:translateY(1px)}
 /* words dead center in every button: whole pixel line heights up and down, and the space after the last letter balanced on the left */
 :is(.tools button,.types button,.logos button,.views button,.cta,.put,.buy,.go,.wip-go,.promo-go,#sub button,.lbar a,.roster button,#_#_#_#_#_){text-indent:.05em!important}
 .views button{line-height:17px!important}

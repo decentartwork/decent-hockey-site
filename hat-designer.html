@@ -284,21 +284,6 @@ nav.menu{display:none!important}
 @media (max-width:909px) and (max-height:680px){.sw{--d:29px;gap:10px 0!important;min-height:68px!important;margin-bottom:5px!important}.opts h2.now,.any{margin-top:2px!important}}
 @media (max-width:419px){:is(.tools button:not(:last-child),#_#_#_#_){padding-inline:9px!important}}
 </style>
-<style id="middle">
-/* menu in title case, bold */
-:is(.across a,.menu a,#_#_#_#_#_){text-transform:none!important;letter-spacing:.01em!important;font-size:15px!important;font-weight:700!important}
-:is(.region>button,.region>div button,#_#_#_#_#_){letter-spacing:.02em!important;font-size:14px!important}
-/* words dead center in every button: whole pixel line heights up and down, and the space after the last letter balanced on the left */
-:is(.tools button,.types button,.logos button,.views button,.cta,.put,.buy,.go,.wip-go,.promo-go,#sub button,.lbar a,.roster button,#_#_#_#_#_){text-indent:.05em!important}
-.views button{line-height:17px!important}
-@media(min-width:910px){.cta,.wip-go{line-height:14px!important}}
-@media(max-width:909px){.tools button,.types button,.logos button{line-height:14px!important}}
-/* no arrow on the country picker */
-:is(.region>button svg,#_#_#_#_#_){display:none!important}
-@media (min-width:910px) and (min-height:501px){.top{--rw:58px!important}}
-.logos button{padding-inline:12px!important}
-@media(max-width:909px){:is(.cta,.buy,.put,.wip-go,.promo-go,#_#_#_#_#_){font-size:13px!important}.logos button{padding-inline:6px!important}}
-</style>
 <style id="centered">
 /* computers: two equal halves, each with its group sitting dead center on the same line. Colors are plain circles, and the name shows above them. */
 @media (min-width:910px) and (min-height:501px){
@@ -319,6 +304,22 @@ nav.menu{display:none!important}
 :is(.sw>div>span,#_#_#_#_){display:none!important}:is(.sw button,#_#_#_#_){width:38px!important;height:38px!important}
 }
 @media (min-width:910px) and (min-height:501px) and (max-height:719px){.types canvas{width:88px!important}:is(.types button,#_#_#_#_){padding:8px 4px!important;gap:4px!important}:is(.opts,#_#_#_#_){gap:20px!important}:is(.logos,#_#_#_#_){margin-top:-10px}:is(.sw,#_#_#_#_){gap:10px 0!important}}
+</style>
+<style id="middle">
+/* menu and country picker match the footer links */
+:is(.across a,.menu a,.region>button,.region>div button,#_#_#_#_#_){text-transform:uppercase!important;letter-spacing:.04em!important;font-size:11.5px!important;font-weight:500!important}
+@media(max-width:909px){:is(.across a,.menu a,.region>button,.region>div button,#_#_#_#_#_){font-size:12.1px!important}}
+:is(.across a,#_#_#_#_#_){transform:translateY(1px)}
+/* words dead center in every button: whole pixel line heights up and down, and the space after the last letter balanced on the left */
+:is(.tools button,.types button,.logos button,.views button,.cta,.put,.buy,.go,.wip-go,.promo-go,#sub button,.lbar a,.roster button,#_#_#_#_#_){text-indent:.05em!important}
+.views button{line-height:17px!important}
+@media(min-width:910px){.cta,.wip-go{line-height:14px!important}}
+@media(max-width:909px){.tools button,.types button,.logos button{line-height:14px!important}}
+/* no arrow on the country picker */
+:is(.region>button svg,#_#_#_#_#_){display:none!important}
+@media (min-width:910px) and (min-height:501px){.top{--rw:58px!important}}
+.logos button{padding-inline:12px!important}
+@media(max-width:909px){:is(.cta,.buy,.put,.wip-go,.promo-go,#_#_#_#_#_){font-size:13px!important}.logos button{padding-inline:6px!important}}
 </style>
 </head>
 <body>
