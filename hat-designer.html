@@ -716,8 +716,15 @@ async function photo(root, W) {
   return c.toDataURL('image/jpeg', 0.85);
 }
 
+// A link can open a hat already picked, such as hat-designer?hat=cream-java or ?hat=sun.
+const fromLink = () => {
+  const want = (new URLSearchParams(location.search).get('hat') || '').toLowerCase(), slug = (t) => t.toLowerCase().replace(/ /g, '');
+  for (const type of ['cotton', 'two']) { const i = LISTS[type].findIndex((h) => want && (type === 'two' ? slug(h[0]) + '-' + slug(h[1]) : slug(h[0])) === want); if (i >= 0) return { type: type, part: type, [type]: i }; }
+  return {};
+};
+
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { ...START, items: readCart(), region: readRegion(), menu: false }; }
+  constructor(props) { super(props); this.state = { ...START, ...fromLink(), items: readCart(), region: readRegion(), menu: false }; }
   componentDidMount() {
     this.away = (e) => { if (this.state.regOpen && !e.composedPath().some((n) => n.classList && n.classList.contains('region'))) this.setState({ regOpen: false }); if (this.state.menu && !e.composedPath().some((n) => n.classList && n.classList.contains('menu'))) this.setState({ menu: false }); };
     document.addEventListener('pointerdown', this.away);

@@ -223,7 +223,8 @@ html[data-look="1"] .l1,html[data-look="2"] .l2{opacity:1;transform:none}
 @media(hover:hover){:is(.hero .shop-go:hover,#_#_#_#_#_){background:#111111!important;color:#F5F5F5!important}}
 @media(prefers-reduced-motion:reduce){.look{transition:none}}
 </style>
-<style id="peek">/* a small hat in each block */
+<style id="peek">/* a small hat in each block. The team hat opens its page, the custom one opens in the customizer. */
+.peek img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}@media(hover:hover){.peek:hover img{transform:scale(1.05)}}.peek:focus-visible{outline:3px solid #111111;outline-offset:6px;border-radius:7px}
 .duo section{position:relative}.peek{position:absolute;bottom:28px;left:min(77%,100% - 113px);width:170px;height:auto;transform:translateX(-50%)}.make .peek{width:150px}
 @media(max-width:909px){.peek{left:auto;right:20px;bottom:20px;width:112px;transform:none}.make .peek{width:99px;right:20px}}</style>
 </head>
@@ -448,13 +449,13 @@ html[data-look="1"] .l1,html[data-look="2"] .l2{opacity:1;transform:none}
 <div class="ticker"><i>Off the ice. Ordering opens soon.</i><div aria-hidden="true"><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b><b>Off the ice<u></u>Ordering opens soon</b></div></div>
 <div class="duo">
 <section class="store" id="store">
-<img class="peek" src="assets/home/hat-side-cut.webp" alt="" width="720" height="506" loading="lazy">
+<a class="peek" href="team-hat" aria-label="Official Decent team hat"><img src="assets/home/hat-side-cut.webp" alt="" width="720" height="506" loading="lazy"></a>
 <h1>Official Decent team hat</h1>
 
 <a class="cta" href="team-store">Team Store</a>
 </section>
 <section class="make">
-<img class="peek" src="assets/home/hats/cream-java.webp" alt="" width="426" height="391" loading="lazy">
+<a class="peek" href="hat-designer?hat=cream-java" aria-label="Open this hat in the customizer"><img src="assets/home/hats/cream-java.webp" alt="" width="426" height="391" loading="lazy"></a>
 <div><h2>Make it yours</h2>
 
 <a class="cta" href="hat-designer">Customize</a></div>
@@ -471,8 +472,8 @@ html[data-look="1"] .l1,html[data-look="2"] .l2{opacity:1;transform:none}
   if (!Array.isArray(seen)) seen = [];
   const left = hats.filter((h) => !seen.includes(h)), pick = left[Math.floor(Math.random() * left.length)] || hats[0];
   try { localStorage.setItem('decent-hats', JSON.stringify([pick, ...seen].slice(0, 10))); } catch (e) {}
-  const img = document.getElementById('page').content.querySelector('.make .peek');
-  if (img) img.setAttribute('src', img.getAttribute('src').replace('cream-java', pick));
+  const link = document.getElementById('page').content.querySelector('.make .peek'), img = link && link.querySelector('img');
+  if (img) { img.setAttribute('src', img.getAttribute('src').replace('cream-java', pick)); link.setAttribute('href', link.getAttribute('href').replace('cream-java', pick)); }
 })();
 </script>
 <script>
