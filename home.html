@@ -573,7 +573,7 @@ app.componentDidMount();
     const k = (n + 1) % 3, img = document.querySelector('.l' + k + ' img');
     if (img && img.complete && img.naturalWidth) root.dataset.look = n = k;
   };
-  setTimeout(() => { next(); setInterval(next, 3600); }, 4600);
+  setTimeout(() => { next(); setInterval(next, 3200); }, 3200);
 })();
 </script>
 </body>
