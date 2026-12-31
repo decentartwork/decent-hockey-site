@@ -38,11 +38,11 @@ header a:focus-visible,header button:focus-visible{outline-color:#F5F5F5}
 .item{flex:1 0 auto;display:flex;flex-direction:column}
 /* Product photos: the same size on every product page, with their thumbnails in a row underneath. */
 .show{display:flex;flex-direction:column}
-.pic{position:relative;aspect-ratio:5/4;background:#BFBFBF;display:flex;align-items:center;justify-content:center;container-type:size;overflow:hidden}
+.pic{position:relative;aspect-ratio:5/4;background:#D6D6D6;display:flex;align-items:center;justify-content:center;container-type:size;overflow:hidden}
 .pic img{display:block;width:min(92cqw,104cqh);height:auto}
 .pic img.full{width:100%;height:100%;object-fit:cover}
 .shots{display:flex;gap:6px;padding:10px 20px 0}
-.shots button{flex:0 1 56px;aspect-ratio:1/1;min-width:0;padding:0;border:1px solid #C3D3DF;border-radius:0;background:#BFBFBF;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.shots button{flex:0 1 56px;aspect-ratio:1/1;min-width:0;padding:0;border:1px solid #C3D3DF;border-radius:0;background:#D6D6D6;overflow:hidden;-webkit-tap-highlight-color:transparent}
 .shots button[aria-pressed="true"]{border-color:#71C1FE;box-shadow:0 0 0 1px #71C1FE}
 .shots img{display:block;width:100%;height:100%;object-fit:cover}
 .info{padding:16px 20px 22px}
@@ -463,9 +463,9 @@ const readCart = () => { try { return JSON.parse(localStorage.getItem('decent-ca
 const saveCart = (items) => { try { localStorage.setItem('decent-cart', JSON.stringify(items)); } catch (e) {} };
 
 const SIZES = ['S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
-const PIC = 'assets/team/tee-front-big-41e834-75.webp';
+const PIC = 'assets/team/tee-front-big-41e834-84.webp';
 const SHOTS = [
-  { label: 'Front', img: PIC, small: 'assets/team/tee-small-big-b7b546-75.webp', shape: '', alt: 'Black Decent Hockey tee with Property of Decent Hockey on the chest' },
+  { label: 'Front', img: PIC, small: 'assets/team/tee-small-big-b7b546-84.webp', shape: '', alt: 'Black Decent Hockey tee with Property of Decent Hockey on the chest' },
   { label: 'Close up of the print', img: 'assets/team/tee-close-blue-0fb1e3.webp', small: 'assets/team/tee-close-small-blue-9156df.webp', shape: 'full', alt: 'Close up of the print: white letters and a blue pill with decent cut out of it, on black cotton' }
 ];
 
