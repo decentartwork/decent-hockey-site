@@ -253,6 +253,11 @@ nav.menu{display:none!important}
 .reel{grid-template-columns:minmax(0,1fr);gap:52px;width:100%}
 .reel b{margin-top:12px}
 }
+/* the words sit on the photo, bottom left. They turn white while the dark close-up is showing. */
+.reel a{position:relative}:is(.reel b,.reel small,#_#_#_#_#_){position:absolute;left:20px;margin:0!important;padding:0!important;transition:color .2s ease;pointer-events:none}:is(.reel b,#_#_#_#_#_){bottom:44px}:is(.reel small,#_#_#_#_#_){bottom:20px}
+.fr img:not(.full){translate:0 -16px}
+@media(min-width:910px) and (max-width:1140px){:is(.reel b,.reel b span,.reel small,#_#_#_#_#_){font-size:15px!important;white-space:nowrap}:is(.reel b,.reel small,#_#_#_#_#_){left:14px}:is(.reel b,#_#_#_#_#_){bottom:38px}:is(.reel small,#_#_#_#_#_){bottom:14px}}
+@media(hover:hover){.reel a:has(.two.full):hover :is(b,small){color:#F5F5F5}}
 @media(prefers-reduced-motion:reduce){.fr img{transition:none}}
 </style>
 </head>
@@ -476,7 +481,7 @@ nav.menu{display:none!important}
 <h1>Team Store</h1>
 <div class="reel">
 <a href="team-hat"><span class="fr"><img class="one hat" src="assets/team/official-thumb-blue-d544c9.webp" alt="" width="1080" height="994"><img class="two side" src="assets/team/official-side-clean-blue-ab3158.webp" alt="" width="1080" height="994"></span><b><span class="name">Official Decent team hat</span><span class="sizes">Snapback - OSFA</span></b><small>$40.00 USD</small></a>
-<a href="team-tee"><span class="fr"><img class="one tee" src="assets/team/tee-thumb-big-57eb5e.webp" alt="" width="1440" height="1326"><img class="two full" src="assets/team/tee-close-left-fc3ae2.webp" alt="" width="1468" height="1468"></span><b><span class="name">Decent Hockey tee</span><span class="sizes">S M L XL XXL XXXL</span></b><small>$38.00 USD</small></a>
+<a href="team-tee"><span class="fr"><img class="one tee" src="assets/team/tee-thumb-big-57eb5e.webp" alt="" width="1440" height="1326"><img class="two full" src="assets/team/tee-close-tall.webp" alt="" width="1200" height="1500"></span><b><span class="name">Decent Hockey tee</span><span class="sizes">S M L XL XXL XXXL</span></b><small>$38.00 USD</small></a>
 <a href="team-puck"><span class="fr"><img class="one hat" src="assets/team/puck-logo-e2a85e.webp" alt="" width="1080" height="994"><img class="two side" src="assets/team/puck-angle-9c9e42.webp" alt="" width="1080" height="994"></span><b><span class="name">Foam puck</span></b><small>$5.00 USD</small></a>
 </div>
 </main>
