@@ -123,7 +123,7 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .wall a:hover .pic img,.wall a:active .pic img{transform:translate(1.5%,1%)!important}
 .wall a:hover .pic.tee img,.wall a:active .pic.tee img{transform:none!important}
 @media (max-width:909px){.wall a:hover .pic img,.wall a:active .pic img{transform:none!important}}
-.wall a .pic .alt.side,.wall a:hover .pic .alt.side,.wall a:active .pic .alt.side{top:50%;left:50%;width:71%!important;transform:translate(-50%,-50%)!important}
+.wall a .pic .alt.side,.wall a:hover .pic .alt.side,.wall a:active .pic .alt.side{top:50%;left:50%;width:85.2%!important;transform:translate(-50%,-50%)!important}
 .pic .alt.close{inset:0;width:100%!important;height:100%!important;object-fit:cover;transform:none!important}
 .wall a:hover .pic .alt,.wall a:focus-visible .pic .alt{opacity:1}
 }
@@ -149,6 +149,8 @@ header a:focus-visible,header button:focus-visible{outline-color:#FFFFFF}
 .shop h1,.wall{width:calc(3*var(--t) + 48px)!important}
 .wall{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 .pic.puck img{width:68%}
+/* hover photo of the puck, 20% bigger */
+@media (hover:hover){.wall a .pic.puck .alt,.wall a:hover .pic.puck .alt,.wall a:active .pic.puck .alt{top:50%;left:50%;width:81.6%!important;height:auto;transform:translate(-50%,-50%)!important}}
 .wall b{font-size:clamp(20px,calc(var(--t)*.0725),29px)}
 }
 /* end three */
@@ -382,7 +384,7 @@ main .go{font-size:14px!important}
 <h1>Team Store</h1>
 <div class="wall">
 <a href="team-hat"><span class="pic"><img src="assets/team/official-thumb-blue-d544c9.webp" alt="" width="1080" height="994"><img class="alt side" loading="lazy" src="assets/team/official-side-clean-blue-ab3158.webp" alt="" width="1080" height="994"></span><b><span class="name">Official Decent team hat</span><span class="sizes">Snapback - OSFA</span></b><small>$40.00 USD</small></a>
-<a href="team-tee"><span class="pic tee"><img src="assets/team/tee-thumb-big-57eb5e.webp" alt="" width="1440" height="1326"><img class="alt close" loading="lazy" src="assets/team/tee-close-blue-0fb1e3.webp" alt="" width="1800" height="1657"></span><b><span class="name">Decent Hockey tee</span><span class="sizes">S M L XL XXL XXXL</span></b><small>$38.00 USD</small></a>
+<a href="team-tee"><span class="pic tee"><img src="assets/team/tee-thumb-big-57eb5e.webp" alt="" width="1440" height="1326"><img class="alt close" loading="lazy" src="assets/team/tee-close-center-559570.webp" alt="" width="1468" height="1468"></span><b><span class="name">Decent Hockey tee</span><span class="sizes">S M L XL XXL XXXL</span></b><small>$38.00 USD</small></a>
 <a href="team-puck"><span class="pic puck"><img src="assets/team/puck-logo-e2a85e.webp" alt="" width="1080" height="994"><img class="alt logo" loading="lazy" src="assets/team/puck-angle-9c9e42.webp" alt="" width="1080" height="994"></span><b><span class="name">Foam puck</span></b><small>$5.00 USD</small></a>
 </div>
 </main>
