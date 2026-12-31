@@ -268,6 +268,14 @@ body:has(.menu>div) .item .pic{border-top-width:104px}body:has(.menu>div) .stage
 @media(min-width:1120px){:is(body:has(.pic img[src*="tee-close"]) .top :is(.mark,.across a),#_#_#_#_#_#_#_){color:#F5F5F5!important}}
 @media(min-width:910px) and (max-width:1119px){.item:has(.pic img[src*="tee-close"]) .pic{border-top:84px solid #E8E8E8}}
 </style>
+<style id="small">/* smaller size buttons and a tighter size chart */
+.views{gap:5px}:is(.views button,#_#_#_#_#_#_){min-width:36px!important;min-height:32px!important;height:32px;padding:0 9px!important;font-size:12px!important;border-radius:6px!important}
+:is(.size th,.size td,#_#_#_#_#_#_){height:27px!important;font-size:13px!important}
+:is(.unit button,#_#_#_#_#_#_){min-height:32px!important;font-size:11.5px!important;padding:0 8px!important}.unit button+button::before{top:10px;bottom:10px}.drop .unit{margin-left:-8px}
+:is(.size p,#_#_#_#_#_#_){font-size:12.5px!important;line-height:18px!important}
+:is(.drop,#_#_#_#_#_#_){max-width:360px}.guide .size{max-width:440px}.guide .size-top{min-height:38px}.guide .size-top svg{height:22px}:is(.guide .size-top b,#_#_#_#_#_#_){font-size:15px!important}.guide .size p{padding:10px 14px 11px}
+@media(max-width:909px){:is(.views button,#_#_#_#_#_#_){min-width:40px!important;min-height:36px!important;height:36px;padding:0 10px!important}:is(.unit button,#_#_#_#_#_#_){min-height:36px!important}.unit button+button::before{top:12px;bottom:12px}.guide .size{max-width:none}:is(.drop,#_#_#_#_#_#_){max-width:none}:is(.size th,.size td,#_#_#_#_#_#_){height:29px!important}}
+</style>
 </head>
 <body>
 <div id="app"></div>
