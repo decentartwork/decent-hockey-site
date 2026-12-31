@@ -213,6 +213,9 @@ body:has(.menu>div) .item .pic{border-top-width:104px}body:has(.menu>div) .stage
 @media(min-width:1120px){:is(body:has(.pic img[src*="tee-close"]) .top :is(.mark,.across a),#_#_#_#_#_#_#_){color:#F5F5F5!important}}
 @media(min-width:910px) and (max-width:1119px){.item:has(.pic img[src*="tee-close"]) .pic{border-top:84px solid #E8E8E8}}
 </style>
+<style id="lead">/* titles are one weight heavier than the light text under them */
+@font-face{font-family:PadaukMid;src:url(assets/fonts/decent-text-mid.woff2) format('woff2');font-weight:400;font-display:swap}
+:is(main div>h1,.info>h1,#_#_#_#_#_#_){font-family:PadaukMid,Padauk,'Helvetica Neue',Arial,sans-serif!important}main h1 span{font-family:Padauk,'Helvetica Neue',Arial,sans-serif}</style>
 </head>
 <body>
 <div id="app"></div>
