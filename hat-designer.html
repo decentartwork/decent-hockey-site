@@ -299,6 +299,27 @@ nav.menu{display:none!important}
 .logos button{padding-inline:12px!important}
 @media(max-width:909px){:is(.cta,.buy,.put,.wip-go,.promo-go,#_#_#_#_#_){font-size:13px!important}.logos button{padding-inline:6px!important}}
 </style>
+<style id="centered">
+/* computers: two equal halves, each with its group sitting dead center on the same line. Colors are plain circles, and the name shows above them. */
+@media (min-width:910px) and (min-height:501px){
+:is(.stage,.opts,#_#_#_#_){flex:0 0 50%!important;width:50%;min-width:0!important}
+:is(.stage,#_#_#_#_){justify-content:center;gap:0}
+:is(.room,#_#_#_#_){flex:0 1 min(480px,48vh)!important;padding:0!important;margin-bottom:clamp(20px,4vh,44px)}
+:is(.cap,#_#_#_#_){width:min(86cqw,122cqh)!important}
+:is(.tools,#_#_#_#_){justify-content:center!important;flex-wrap:nowrap!important;gap:8px!important}
+:is(.tools,#_#_#_#_)>*{flex:none!important;margin:0!important}:is(.tools>button:last-child,#_#_#_#_){margin-left:12px!important;padding:0!important}
+:is(.opts,#_#_#_#_){justify-content:safe center;align-items:center;gap:26px!important}
+.opts>*{width:100%;max-width:440px!important;box-sizing:border-box}
+:is(.put,#_#_#_#_){align-self:center!important;max-width:440px!important}
+:is(.opts h2:not(.now),#_#_#_#_){position:absolute!important;display:block!important;width:1px;height:1px;margin:0!important;overflow:hidden;clip-path:inset(50%)}
+:is(.types,.logos,#_#_#_#_){display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}:is(.logos,#_#_#_#_){margin-top:-16px}:is(.types button,#_#_#_#_){flex-direction:column!important;padding:14px 4px 12px!important;gap:8px!important;white-space:nowrap}:is(.any,.any input,#_#_#_#_){height:26px!important;min-height:26px!important}.any input{width:26px!important}
+:is(.logos button,#_#_#_#_){justify-content:center;min-height:40px!important}
+:is(.sw,#_#_#_#_){grid-template-columns:repeat(8,38px)!important;justify-content:space-between;gap:14px 0!important;margin-top:14px!important}
+.sw:has(>:nth-child(17)){--n:9}:is(.sw:has(>:nth-child(17)),#_#_#_#_#_){grid-template-columns:repeat(9,38px)!important}
+:is(.sw>div>span,#_#_#_#_){display:none!important}:is(.sw button,#_#_#_#_){width:38px!important;height:38px!important}
+}
+@media (min-width:910px) and (min-height:501px) and (max-height:719px){.types canvas{width:88px!important}:is(.types button,#_#_#_#_){padding:8px 4px!important;gap:4px!important}:is(.opts,#_#_#_#_){gap:20px!important}:is(.logos,#_#_#_#_){margin-top:-10px}:is(.sw,#_#_#_#_){gap:10px 0!important}}
+</style>
 </head>
 <body>
 <div id="app"></div>
