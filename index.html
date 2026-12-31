@@ -57,22 +57,6 @@ main .go{font-size:14px!important}
 <style id="likefoot">
 /* the words and button match the sign up in the footer */
 </style>
-<style id="landbar">
-/* Email sign up bar: desktop only. It slides up from the bottom and the page makes room, so nothing is covered. */
-.lbar{display:none}
-@media(min-width:910px) and (min-aspect-ratio:1301/1000){
-.lbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:40px;height:101px;box-sizing:border-box;padding:0 28px;background:#111111;color:#F5F5F5;border-top:8px solid #71C1FE;font:400 11.5px/1.577 Padauk,'Helvetica Neue',Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;transform:translateY(100%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
-.lbar p{margin:0}.lbar span{display:block}
-.lbar a{display:flex;align-items:center;height:40px;box-sizing:border-box;padding:0 32px;border:1px solid #71C1FE;border-radius:7px;color:#F5F5F5!important;font-size:12px;text-decoration:none;white-space:nowrap;transition:background-color .15s ease,color .15s ease}
-.lbar a:active{background:#71C1FE;color:#111111!important}
-.lbar button{margin-left:auto;margin-right:-14px;width:44px;height:44px;padding:14px;border:0;background:none;color:#F5F5F5;cursor:pointer}
-.lbar svg{display:block;width:16px;height:16px}
-.lbar :is(a,button):focus-visible{outline:3px solid #F5F5F5;outline-offset:3px}
-.bar-up .lbar{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-@media(hover:hover){.lbar a:hover{background:#71C1FE;color:#111111!important}.lbar button:hover{color:#71C1FE}}
-}
-@media(prefers-reduced-motion:reduce){.wip,.lbar,.bar-up .lbar{transition:none!important}}
-</style>
 <style id="middle">
 /* menu and country picker match the footer links */
 :is(.across a,.menu a,.region>button,.region>div button,#_#_#_#_#_){text-transform:uppercase!important;letter-spacing:.04em!important;font-size:11.5px!important;font-weight:500!important}
@@ -90,25 +74,28 @@ main .go{font-size:14px!important}
 @media(max-width:909px){:is(.cta,.buy,.put,.wip-go,.promo-go,#_#_#_#_#_){font-size:13px!important}.logos button{padding-inline:6px!important}}
 </style>
 <style id="splash">
-/* Computers: one photo fills the whole screen, words in the open ice between the skate and the stick. Phones: photo on top, a black box with the words in the bottom quarter. */
-.wip{position:relative;height:100vh;height:100svh;overflow:hidden;background:#E8E8E8;color:#111111;font-family:Padauk,'Helvetica Neue',Arial,sans-serif}
-.wip picture{position:absolute;inset:0;overflow:hidden}.wip-bg{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+/* The photo on top, one black box along the bottom with the way in. Computers also get the email sign up on the right side of the box. */
+.wip{position:relative;display:grid;grid-template-rows:minmax(0,1fr) 160px;height:100vh;height:100svh;overflow:hidden;background:#111111;color:#111111;font-family:Padauk,'Helvetica Neue',Arial,sans-serif}
+.wip picture{display:block;min-height:0;overflow:hidden;background:#E8E8E8}.wip-bg{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 97%}
 .wip-home{position:absolute;z-index:1;top:28px;left:50%;transform:translateX(-50%);color:#111111}.wip-home:focus-visible{outline:3px solid #71C1FE;outline-offset:8px;border-radius:7px}
 .wip-logo{display:block;width:126px;height:auto}.wip-d{display:none}
-.wip-main{position:absolute;left:50%;bottom:max(200px + 10vw,50svh - 92px);transform:translateX(-50%);text-align:center;white-space:nowrap}
+.wip-main{display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding:0 28px;color:#F5F5F5;text-align:left;white-space:nowrap}
 :is(.wip-main h1,.wip-main p,#_#_#_#_#_#_){margin:0!important;font-size:17px!important;line-height:24px!important;font-weight:700}:is(.wip-main p,#_#_#_#_#_#_){font-weight:400}
-.wip-btns{display:grid;gap:8px;width:180px;margin:20px auto 0}
-:is(.wip-btns .wip-go,#_#_#_#_#_#_){display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px!important;margin:0!important;padding:0 14px!important;border:1px solid #111111;border-radius:7px;background:#111111!important;color:#F5F5F5!important;font-weight:500;font-size:12px!important;text-decoration:none;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
-:is(.wip-btns .wip-go+.wip-go,#_#_#_#_#_#_){background:transparent!important;color:#111111!important}
-@media(hover:hover){:is(.wip-btns .wip-go:hover,#_#_#_#_#_#_){background:#71C1FE!important;border-color:#71C1FE!important;color:#111111!important}}
-.wip-go:focus-visible{outline:3px solid #71C1FE;outline-offset:3px}
+.wip-btns{display:flex;gap:8px;margin:16px 0 0}
+:is(.wip-btns .wip-go,#_#_#_#_#_#_){display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:40px!important;margin:0!important;padding:0 32px!important;border:1px solid #71C1FE;border-radius:7px;background:#71C1FE!important;color:#111111!important;font-weight:500;font-size:12px!important;text-decoration:none;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+:is(.wip-btns .wip-go+.wip-go,#_#_#_#_#_#_){background:transparent!important;color:#F5F5F5!important}
+@media(hover:hover){:is(.wip-btns .wip-go:hover,#_#_#_#_#_#_){background:#F5F5F5!important;border-color:#F5F5F5!important;color:#111111!important}}
+.wip-go:focus-visible,.lbar a:focus-visible{outline:3px solid #F5F5F5;outline-offset:3px}
+.lbar{display:none}
+@media(min-width:910px) and (min-aspect-ratio:1301/1000){.lbar{position:fixed;right:28px;bottom:0;height:160px;box-sizing:border-box;padding-top:64px;display:flex;align-items:center;gap:40px;color:#F5F5F5;font:400 11.5px/1.577 Padauk,'Helvetica Neue',Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase}.lbar p{margin:0}.lbar span{display:block}
+.lbar a{display:flex;align-items:center;height:40px;box-sizing:border-box;padding:0 32px;border:1px solid #71C1FE;border-radius:7px;color:#F5F5F5;font-size:12px;text-decoration:none;white-space:nowrap;transition:background-color .15s ease,color .15s ease}}
+@media(hover:hover){.lbar a:hover{background:#71C1FE;color:#111111}}
 @media(max-aspect-ratio:13/10){
-.wip{display:grid;grid-template-rows:minmax(0,1fr) max(25svh,152px);background:#111111;box-shadow:0 140px 0 #111111}
-.wip picture{position:relative;inset:auto;min-height:0}.wip-bg{object-position:57% 100%}
+.wip{grid-template-rows:minmax(0,1fr) max(25svh,152px);box-shadow:0 140px 0 #111111}
+.wip-bg{object-position:57% 100%}
 .wip-home{top:15.6px;left:20px;transform:none}.wip-logo{display:none}.wip-d{display:block;height:2rem;width:auto}
-.wip-main{position:static;transform:none;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding:0 20px;background:#111111;color:#F5F5F5;text-align:left}
-.wip-btns{display:flex;width:auto;margin:16px 0 0}
-:is(.wip-btns .wip-go,#_#_#_#_#_#_){min-height:44px!important;padding:0 26px!important;border-color:#71C1FE;background:#71C1FE!important;color:#111111!important}:is(.wip-btns .wip-go+.wip-go,#_#_#_#_#_#_){background:transparent!important;color:#F5F5F5!important}
+.wip-main{padding:0 20px}
+:is(.wip-btns .wip-go,#_#_#_#_#_#_){min-height:44px!important;padding:0 26px!important}
 }
 @media(max-width:400px){:is(.wip-btns .wip-go,#_#_#_#_#_#_){padding:0 16px!important}}
 </style>
@@ -123,15 +110,6 @@ main .go{font-size:14px!important}
 <div class="wip-btns"><a class="wip-go" href="home">Enter site</a><a class="wip-go" href="hat-designer">Start designing</a></div>
 </main>
 </div>
-<section class="lbar" aria-label="Email sign up"><p><span>Subscribe for news</span> <span>and exclusive offers.</span></p><a href="subscribe">Sign Up</a><button type="button" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.5 1.5l13 13M14.5 1.5l-13 13"/></svg></button></section>
-<script>
-(() => {
-  // Slides up a moment after the page opens. Closing it keeps it closed for the rest of the visit.
-  const root = document.documentElement, key = 'decent-landing-bar';
-  let shut = false; try { shut = sessionStorage.getItem(key) === 'closed'; } catch (e) {}
-  if (!shut) setTimeout(() => root.classList.add('bar-up'), 1200);
-  document.querySelector('.lbar button').addEventListener('click', () => { root.classList.remove('bar-up'); try { sessionStorage.setItem(key, 'closed'); } catch (e) {} });
-})();
-</script>
+<section class="lbar" aria-label="Email sign up"><p><span>Subscribe for news</span> <span>and exclusive offers.</span></p><a href="subscribe">Sign Up</a></section>
 </body>
 </html>
