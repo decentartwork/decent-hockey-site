@@ -368,6 +368,8 @@ body:has(.menu>div) .item .pic{border-top-width:104px}body:has(.menu>div) .stage
 @media(min-width:1120px){:is(body:has(.pic img[src*="tee-close"]) .top :is(.mark,.across a),#_#_#_#_#_#_#_){color:#F5F5F5!important}}
 @media(min-width:910px) and (max-width:1119px){.item:has(.pic img[src*="tee-close"]) .pic{border-top:84px solid #E8E8E8}}
 </style>
+<style id="notwice">/* tapping fast never zooms in; pinching still can */
+:where(html,body,body *){touch-action:manipulation}</style>
 </head>
 <body>
 <div id="app"></div>
