@@ -698,16 +698,8 @@ function paintHat(c, p, art, look) {
   if (p.brim) dye(x, p.brim, brim);
   dye(x, p.btn, brim);
   if (p.strap) dye(x, p.strap, look[4]);
-  // White cloth bounces light into its own folds, so it takes half the shading. A darker brim keeps all of it.
-  const ease = airy(crown), brimEase = airy(brim);
-  x.globalAlpha = 1 - ease; put(x, p.shade, 'multiply'); x.globalAlpha = 1;
-  if (ease !== brimEase) {
-    const m = sheet('brimmask', W, H), b = sheet('brim', W, H);
-    if (p.brim) put(m, p.brim); put(m, p.btn);
-    b.fillStyle = css(brim); b.fillRect(0, 0, W, H);
-    b.globalAlpha = 1 - brimEase; put(b, p.shade, 'multiply'); b.globalAlpha = 1;
-    put(b, m.canvas, 'destination-in'); put(x, b.canvas);
-  }
+  // The solid white hat bounces light into its own folds, so it takes half the shading. Two tones keep all of it.
+  x.globalAlpha = 1 - Math.min(airy(crown), airy(brim)); put(x, p.shade, 'multiply'); x.globalAlpha = 1;
   put(x, p.shine);
   if (look[5][0] > 0) { x.globalAlpha = look[5][0]; put(x, p.cord); x.globalAlpha = 1; }
   if (v.at && !c.dataset.plain) {
@@ -777,8 +769,8 @@ const HEX = Object.fromEntries(COLORS.concat([['light blue', '#71C1FE']]));
 // 'flat' marks the eight sold only as the Field Trip, which has a flat brim; the rest are the curved-brim Workhorse.
 const COTTON = [['black','#111111','#070707'],['navy','#262636','#151528'],['slate blue','#6F7A9A','#6F7CA3'],['heavy seas','#4A6E77','#416D78','flat'],['hunter','#45573D','#3B5232'],['cactus','#725E37','#725A2A'],['dune','#C18F72','#C79076'],['canyon','#C08E44','#D2953A','flat'],['sun','#EDB514','#FFC500','flat'],['java','#5E3923','#5A2C11','flat'],['rust','#913623','#982811'],['pompeii','#A31E16','#AE0B01','flat'],['jam','#8E272B','#95161B','flat'],['moonstone','#A89BD9','#B5A5F1','flat'],['wolf','#898A84','#8E9088','flat'],['eggshell','#F0ECE1','#FCF7EC']];
 const CORD = [['black','#111111','#0A0A0A'],['navy','#253362'],['slate blue','#507493'],['surf','#0E373E'],['cactus','#6D7062'],['camel','#C27640'],['sun','#E39C29'],['eggshell','#E9C69C']].map((c) => [c[0], c[1], c[2] || c[1]]);
-// Eggshell and cream are the same white cloth, measured from Weld's studio photo on a neutral white backdrop.
-const CREAM = '#F0ECE1', CREAM_DYE = '#FCF7EC';
+// The solid eggshell hat is a cleaner white than the off-white crown on the two tones.
+const CREAM = '#F6EAD7', CREAM_DYE = '#FBF0DC';
 const TWO = [['java','#4E3324','#442412'],['black','#111111','#070707'],['navy','#232025','#110E14'],['slate blue','#606A8C','#59648C'],['hunter','#37462D','#293A1D'],['cactus','#68542C','#624B1C'],['canyon','#BA8D43','#C28D37'],['sun','#E7B323','#F7BA11'],['rust','#893C1E','#892F0B'],['pompeii','#A72F20','#AC1F0E'],['jam','#862C2B','#851C1B'],['moonstone','#AEA1D3','#B4A5DF']].map((b) => ['cream', b[0], CREAM, b[1], CREAM_DYE, b[2]]).concat([['cactus','dune','#7D683A','#A96C4F','#80662D','#AE6745'],['dune','black','#B77C5A','#111111','#C77F55','#070707'],['hunter','navy','#3A4D35','#27242F','#2D4527','#16121F']]);
 // Corduroy is hidden for now. Change false to true to bring it back everywhere.
 const SHOW_CORDUROY = false;
