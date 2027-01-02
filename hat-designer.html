@@ -370,6 +370,13 @@ body:has(.menu>div) .item .pic{border-top-width:104px}body:has(.menu>div) .stage
 </style>
 <style id="notwice">/* tapping fast never zooms in; pinching still can */
 :where(html,body,body *){touch-action:manipulation}</style>
+<style id="looks">@media(max-width:909px),(max-height:500px){:is(.looks,.again,#_#_#_#_#_#_#_){display:none!important}}
+@media(min-width:910px) and (min-height:501px){:is(.tools,#_#_#_#_#_#_){display:none!important}:is(.room,#_#_#_#_#_#_){margin-bottom:0!important}:is(.stage,#_#_#_#_#_#_){padding-block:0!important}
+.looks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}:is(.looks button,#_#_#_#_#_#_){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;height:84px;padding:0;border:1px solid #11111133;border-radius:7px;background:#E8E8E8;font-size:13px;font-weight:500;line-height:1;overflow:hidden}
+.looks button[aria-pressed="true"]{border-color:#71C1FE;box-shadow:0 0 0 1px #71C1FE}.looks canvas{display:block;height:100%;width:auto;max-width:100%;object-fit:contain}:is(.looks .mix,#_#_#_#_#_#_){background:#F5F5F5}.mix svg{width:24px;height:24px}
+.looks+div{margin-top:-16px}:is(.again,#_#_#_#_#_#_){display:block;width:auto!important;align-self:center;margin-top:-14px;padding:6px 0;border:0;background:none;font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:4px}}
+@media(min-width:910px) and (min-height:501px) and (hover:hover){.looks .mix:hover{background:#71C1FE!important}}
+@media(min-width:910px) and (min-height:501px) and (max-height:719px){:is(.opts,#_#_#_#_#_#_){padding-top:78px!important;padding-bottom:6px!important;gap:16px!important}:is(.looks button,#_#_#_#_#_#_){height:50px;font-size:12px;gap:2px}.looks+div{margin-top:-8px}:is(.types canvas,#_#_#_#_#_#_){width:72px!important}:is(.again,#_#_#_#_#_#_){margin-top:-10px;padding:0}.mix svg{width:17px;height:17px}:is(.sw button,#_#_#_#_#_#_){width:34px!important;height:34px!important}:is(.sw,#_#_#_#_#_#_){margin-top:10px!important}}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -590,6 +597,12 @@ try{localStorage.removeItem('decent-region')}catch(e){}</script>
 
 <section class="opts" aria-label="Hat options" style="flex: 1 1 570px; min-width: min(100%, 340px); max-width: 100%; box-sizing: border-box; padding: 36px clamp(20px, 3vw, 44px); display: flex; flex-direction: column; gap: 30px">
 
+<div class="looks" role="group" aria-label="View">
+<sc-for list="{{views}}" as="o" hint-placeholder-count="3"><button type="button" aria-label="{{o.label}}" aria-pressed="{{o.on}}" onClick="{{o.pick}}"><canvas class="mini" aria-hidden="true" width="240" height="180" data-view="{{o.v}}" data-colors="{{dyes}}"></canvas></button></sc-for>
+<button type="button" class="mix" onClick="{{shuffle}}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.500c5 0 6 10 11 10H21M3 17h3.500c1.700 0 2.900-1.100 3.900-2.600M13.200 9.700C14.200 8.100 15.500 7 17.500 7H21M18 4l3 3-3 3M18 14l3 3-3 3"></path></svg>Shuffle</button>
+</div>
+
+
 <div>
 <h2 style="margin: 0 0 12px; font-family: Padauk,'Helvetica Neue',Arial,sans-serif; font-weight: 700; font-size: 17px; letter-spacing:0; line-height: 1.4">Hat</h2>
 <div class="types" role="group" aria-label="Hat type" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(86px, 1fr)); gap: 8px">
@@ -624,6 +637,7 @@ try{localStorage.removeItem('decent-region')}catch(e){}</script>
 <sc-if value="{{clash}}" hint-placeholder-val="{{ false }}"><p class="clash" role="status" style="margin: 14px 0 0; padding: 12px 14px; border-radius: 0; background: #FFC500; font-weight: 500">{{clashText}}</p></sc-if>
 </div>
 <button type="button" class="put" data-told="{{told}}" aria-live="polite" onClick="{{addToCart}}">{{buy}}</button>
+<button type="button" class="again" onClick="{{reset}}">Start over</button>
 </section>
 </main>
 
@@ -770,13 +784,29 @@ function tinies(force) {
     }).catch(() => { if (c._want === want) c._want = null; });
   });
 }
-window.addEventListener('pageshow', () => { hats(true); tinies(true); });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { hats(true); tinies(true); } });
+// The view buttons: the hat being designed, seen from each side. Computers only, phones keep their word buttons.
+function minis(force) {
+  document.querySelectorAll('canvas.mini').forEach((c) => {
+    const want = c.dataset.colors, v = c.dataset.view;
+    if (!c.offsetParent || (c._want === want && !force)) return;
+    c._want = want;
+    Promise.all([viewPics(v), shot(v, keyOf(want))]).then(([[p, q], pic]) => {
+      if (c._want !== want) return;
+      const big = document.createElement('canvas'), z = VIEWS[v].size; big.width = z[0] / 2; big.height = z[1] / 2; big.dataset.view = v;
+      paintHat(big, p, q, lookOf(want), pic);
+      const x = c.getContext('2d'), k = Math.min(c.width / big.width, c.height / big.height) * 0.86, w = big.width * k, h = big.height * k;
+      x.clearRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(big, (c.width - w) / 2, (c.height - h) / 2, w, h);
+    }).catch(() => { if (c._want === want) c._want = null; });
+  });
+}
+matchMedia('(min-width:910px) and (min-height:501px)').addEventListener('change', () => minis());
+window.addEventListener('pageshow', () => { hats(true); tinies(true); minis(true); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { hats(true); tinies(true); minis(true); } });
 function draw() {
   const next = document.createElement('div');
   document.getElementById('page').content.childNodes.forEach((c) => build(c, app.renderVals(), next));
   patch(document.getElementById('app'), next);
-  hats(); tinies();
+  hats(); tinies(); minis();
 }
 
 const COLORS = [['navy','#14275A'],['royal','#1F4FC4'],['sky','#7DB7E8'],['teal','#0F7C80'],['forest','#14603D'],['olive','#7A683F'],['black','#111111'],['charcoal','#4A4E55'],['gray','#A3ABB5'],['white','#FFFFFF'],['cream','#EFE3C6'],['tan','#C4A376'],['red','#C51D2C'],['maroon','#6E1526'],['orange','#F26A1B'],['gold','#F7C325'],['purple','#54308F'],['pink','#F08DB2']];
@@ -883,7 +913,7 @@ class Component extends DCLogic {
       cartHas: count > 0, pucks: Array(Math.min(count, 120)).fill(0), cartCount: count, cartLabel: count === 0 ? 'empty' : count === 1 ? '1 item' : count + ' items', told: told ? 1 : 0, buy: told ? 'Added to Your Net' : 'Add to Net',
       dyes: [crown, brim, hexOf(s.word), hexOf(s.mark), strap, type === 'cord' ? 1 : 0, isD ? 1 : 0, shotKey(type, hat)].join(' '),
       frontOp: s.view === 'front' ? 1 : 0, sideOp: s.view === 'side' ? 1 : 0, frontEv: s.view === 'front' ? 'auto' : 'none', sideEv: s.view === 'side' ? 'auto' : 'none', backOp: s.view === 'back' ? 1 : 0, backEv: s.view === 'back' ? 'auto' : 'none',
-      views: [['front', 'Front'], ['side', 'Side'], ['back', 'Back']].map((v) => ({ label: v[1], ...look(s.view === v[0]), pick: () => set({ view: v[0] }) })),
+      views: [['front', 'Front'], ['side', 'Side'], ['back', 'Back']].map((v) => ({ label: v[1], v: v[0][0], ...look(s.view === v[0]), pick: () => set({ view: v[0] }) })),
       showPicker: !isHat, pickerValue: isHat ? '#888888' : hexOf(s[part]).toLowerCase(), setCustom: (e) => { if (!isHat) set({ [part]: e.target.value }); },
       pickA: pickHat, pickB: pickHat, pickC: pickHat, pickD: pickHat,
       hatParts, partHint: HINTS[s.type], partShort: type === 'cord' ? 'Ribbed corduroy.' : 'Brushed cotton. ' + (type === 'cotton' && hat[3] === 'flat' ? 'Flat brim, as shown.' : 'Curved brim.'),
