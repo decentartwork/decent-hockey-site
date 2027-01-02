@@ -240,11 +240,11 @@ nav.menu{display:none!important}
 .reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px .25rem;width:min(1016px,calc(80% - 104px));margin:0 auto}
 .reel a{display:grid;grid-template-columns:1fr auto;align-content:start;gap:0 12px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .fr{grid-column:1/-1;display:grid;place-items:center;aspect-ratio:4/5;overflow:hidden;background:#E8E8E8}
-.fr img{grid-area:1/1;display:block;width:68%;height:auto;max-width:none;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .2s ease}
+.fr img{grid-area:1/1;display:block;width:68%;height:auto;max-width:none;transition:opacity .2s ease}
 .fr img.tee{width:82%}.fr img.side{width:74%}.fr img.full{width:100%;height:100%;object-fit:cover}.fr .two{opacity:0}
 .reel b,.reel small{order:2;margin-top:18px;font:700 17px/20px Padauk,'Helvetica Neue',Arial,sans-serif}.reel small{grid-column:2;justify-self:end;font-weight:400}.reel b{grid-column:1}
 .reel b{display:grid;justify-items:start}.reel b span{grid-area:1/1;transition:opacity .15s ease}.reel .sizes{opacity:0;word-spacing:.18em}
-@media(hover:hover){.fr:hover img{transform:scale(1.05)}.reel a:hover .one{opacity:0}.reel a:hover .two{opacity:1}.reel a:has(.sizes):hover .name{opacity:0}.reel a:hover .sizes{opacity:1}}
+@media(hover:hover){.reel a:hover .one{opacity:0}.reel a:hover .two{opacity:1}.reel a:has(.sizes):hover .name{opacity:0}.reel a:hover .sizes{opacity:1}}
 .reel a:has(.sizes):focus-visible .name{opacity:0}.reel a:focus-visible .sizes{opacity:1}
 .reel a:focus-visible{outline:3px solid #71C1FE;outline-offset:8px}
 :is(.reel b,.reel small,#_#_#_#_){grid-column:1/-1!important;justify-self:start!important;line-height:20px!important}:is(.reel b span,#_#_#_#_){line-height:20px!important}:is(.reel small,#_#_#_#_){margin-top:0!important}
