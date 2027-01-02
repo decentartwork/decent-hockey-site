@@ -530,6 +530,7 @@ try{localStorage.removeItem('decent-region')}catch(e){}</script>
 @media(hover:hover){:is(.top .across a:hover,.top .goal:hover,#_#_#_#_#_#_#_#_#_){color:#266DAB!important}:is(html[data-al="w"] .top .across a:hover,html[data-gl="w"] .top .goal:hover,#_#_#_#_#_#_#_#_#_#_){color:#71C1FE!important}}
 </style>
 <!-- /footer -->
+<style id="stard">:is(.arts,#_#_#_#_)+.logos{margin-top:10px!important}@media(max-width:909px){:is(.arts,#_#_#_#_)+.logos{margin-top:0!important}}</style>
 <template id="page">
 <div style="min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: #F5F5F5; color: #111111; font-family: Padauk, 'Helvetica Neue', Arial, sans-serif; font-weight: 500; font-size: 16px">
 
@@ -600,6 +601,11 @@ try{localStorage.removeItem('decent-region')}catch(e){}</script>
 
 <div>
 <h2 style="margin: 0 0 12px; font-family: Padauk,'Helvetica Neue',Arial,sans-serif; font-weight: 700; font-size: 17px; letter-spacing:0; line-height: 1.4">Logo</h2>
+<div class="logos arts" role="group" aria-label="Logo" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{arts}}" as="p" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 15px; border: 1px solid {{p.line}}; border-radius: 0; background: {{p.bg}}; font-size: 15px; font-weight: 500">{{p.label}}</button>
+</sc-for>
+</div>
 <div class="logos" role="group" aria-label="Logo part to color" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{logoParts}}" as="p" hint-placeholder-count="2">
 <button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 0 15px 0 11px; border: 1px solid {{p.line}}; border-radius: 0; background: {{p.bg}}; font-size: 15px; font-weight: 500"><span aria-hidden="true" style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 1px solid #111111; background: {{p.color}}"></span>{{p.label}}</button>
@@ -672,10 +678,10 @@ function patch(live, next) {
 }
 let app;
 // Each view of the hat is painted onto one canvas. Layered pictures let Safari repaint just the logo's patch and leave a gap line at its edge.
-const VIEWS = {"s": {"size": [1640, 1077], "pics": {"mask": "assets/hat-efb8c474.webp", "shade": "assets/hat-a41f593c.webp", "shine": "assets/hat-6757f6b3.webp", "cord": "assets/hat-53fd30ae.webp", "front": "assets/hat-ce337fe1.webp", "brim": "assets/hat-5dfbf44e.webp", "btn": "assets/hat-44618ea0.webp"}, "at": [20.488, 30.488, 40.244, 42.182], "logo": {"shadow": "assets/hat-15df244b.webp", "shade": "assets/hat-ec658204.webp", "shine": "assets/hat-2433b309.webp", "emb": "assets/hat-f56f4afa.webp", "word": "assets/hat-72cb0293.webp", "sub": "assets/hat-92a2027c.webp", "mark": "assets/hat-3aab7452.webp"}, "logoSize": [1020, 702]}, "f": {"size": [1400, 1201], "pics": {"mask": "assets/hat-6b4363b4.webp", "shade": "assets/hat-2ddb5a5d.webp", "shine": "assets/hat-3c285e8a.webp", "cord": "assets/hat-c632f739.webp", "front": "assets/hat-2a2c8ef3.webp", "brim": "assets/hat-a2d345a8.webp", "btn": "assets/hat-99645031.webp"}, "at": [17.571, 32.127, 55.0, 36.911], "logo": {"shadow": "assets/hat-3bcd783d.webp", "shade": "assets/hat-e4a7b183.webp", "shine": "assets/hat-2d25e66f.webp", "emb": "assets/hat-882a9b33.webp", "word": "assets/hat-9421dc21.webp", "sub": "assets/hat-ba1606e2.webp", "mark": "assets/hat-e859c7f0.webp"}, "logoSize": [1190, 685]}, "b": {"size": [1400, 1201], "pics": {"mask": "assets/hat-7a9ca61a.webp", "shade": "assets/hat-e8f4392c.webp", "shine": "assets/hat-887ceeec.webp", "cord": "assets/hat-f3337e51.webp", "btn": "assets/hat-0ef0262b.webp", "strap": "assets/hat-c585c115.webp"}}};
+const VIEWS = {"s": {"size": [1640, 1077], "pics": {"mask": "assets/hat-efb8c474.webp", "shade": "assets/hat-a41f593c.webp", "shine": "assets/hat-6757f6b3.webp", "cord": "assets/hat-53fd30ae.webp", "front": "assets/hat-ce337fe1.webp", "brim": "assets/hat-5dfbf44e.webp", "btn": "assets/hat-44618ea0.webp"}, "at": [20.488, 30.488, 40.244, 42.182], "logo": {"shadow": "assets/hat-15df244b.webp", "shade": "assets/hat-ec658204.webp", "shine": "assets/hat-2433b309.webp", "emb": "assets/hat-f56f4afa.webp", "word": "assets/hat-72cb0293.webp", "sub": "assets/hat-92a2027c.webp", "mark": "assets/hat-3aab7452.webp"}, "logoSize": [1020, 702], "stard": {"shadow": "assets/hat-stard-s-shadow.webp", "shade": "assets/hat-stard-s-shade.webp", "shine": "assets/hat-stard-s-shine.webp", "emb": "assets/hat-stard-s-emb.webp", "word": "assets/hat-stard-s-word.webp", "mark": "assets/hat-stard-s-mark.webp"}}, "f": {"size": [1400, 1201], "pics": {"mask": "assets/hat-6b4363b4.webp", "shade": "assets/hat-2ddb5a5d.webp", "shine": "assets/hat-3c285e8a.webp", "cord": "assets/hat-c632f739.webp", "front": "assets/hat-2a2c8ef3.webp", "brim": "assets/hat-a2d345a8.webp", "btn": "assets/hat-99645031.webp"}, "at": [17.571, 32.127, 55.0, 36.911], "logo": {"shadow": "assets/hat-3bcd783d.webp", "shade": "assets/hat-e4a7b183.webp", "shine": "assets/hat-2d25e66f.webp", "emb": "assets/hat-882a9b33.webp", "word": "assets/hat-9421dc21.webp", "sub": "assets/hat-ba1606e2.webp", "mark": "assets/hat-e859c7f0.webp"}, "logoSize": [1190, 685], "stard": {"shadow": "assets/hat-stard-f-shadow.webp", "shade": "assets/hat-stard-f-shade.webp", "shine": "assets/hat-stard-f-shine.webp", "emb": "assets/hat-stard-f-emb.webp", "word": "assets/hat-stard-f-word.webp", "mark": "assets/hat-stard-f-mark.webp"}}, "b": {"size": [1400, 1201], "pics": {"mask": "assets/hat-7a9ca61a.webp", "shade": "assets/hat-e8f4392c.webp", "shine": "assets/hat-887ceeec.webp", "cord": "assets/hat-f3337e51.webp", "btn": "assets/hat-0ef0262b.webp", "strap": "assets/hat-c585c115.webp"}}};
 const pics = {};
 const load = (o) => Promise.all(Object.keys(o).map((k) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok([k, i]); i.onerror = no; i.src = o[k]; }))).then(Object.fromEntries);
-const viewPics = (v) => pics[v] || (pics[v] = Promise.all([load(VIEWS[v].pics), load(VIEWS[v].logo || {})]).catch((e) => { pics[v] = null; throw e; }));
+const viewPics = (v) => pics[v] || (pics[v] = Promise.all([load(VIEWS[v].pics), load(VIEWS[v].logo || {}), load(VIEWS[v].stard || {})]).then(([p, q, d]) => [p, { full: q, d: d }]).catch((e) => { pics[v] = null; throw e; }));
 const parts = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
 const css = (c) => 'rgb(' + c.map(Math.round).join(',') + ')';
 const sheets = {};
@@ -683,7 +689,7 @@ const sheet = (name, W, H) => { const c = sheets[name] || (sheets[name] = docume
 const put = (x, i, mode) => { x.globalCompositeOperation = mode || 'source-over'; x.drawImage(i, 0, 0, x.canvas.width, x.canvas.height); };
 // A mask filled with one color, laid onto x.
 const dye = (x, mask, color) => { const y = sheet('dye' + x.canvas.width, x.canvas.width, x.canvas.height); put(y, mask); y.globalCompositeOperation = 'source-in'; y.fillStyle = css(color); y.fillRect(0, 0, y.canvas.width, y.canvas.height); put(x, y.canvas); };
-function paintHat(c, p, q, look) {
+function paintHat(c, p, art, look) {
   const v = VIEWS[c.dataset.view], W = c.width, H = c.height, crown = look[0], brim = look[1], x = sheet('hat', W, H);
   x.fillStyle = css(crown); x.fillRect(0, 0, W, H);
   if (p.front) dye(x, p.front, crown);
@@ -693,8 +699,10 @@ function paintHat(c, p, q, look) {
   put(x, p.shade, 'multiply'); put(x, p.shine);
   if (look[5][0] > 0) { x.globalAlpha = look[5][0]; put(x, p.cord); x.globalAlpha = 1; }
   if (v.at && !c.dataset.plain) {
+    // The last number in the look picks the logo: 0 is the full logo, 1 is the star d.
+    const q = art[look[6] && look[6][0] > 0.5 ? 'd' : 'full'];
     const l = sheet('logo', v.logoSize[0], v.logoSize[1]);
-    dye(l, q.word, look[2]); dye(l, q.sub, look[2]); dye(l, q.mark, look[3]);
+    dye(l, q.word, look[2]); if (q.sub) dye(l, q.sub, look[2]); dye(l, q.mark, look[3]);
     put(l, q.shade, 'multiply'); put(l, q.shine); put(l, q.emb, 'destination-in'); put(l, q.shadow, 'destination-over');
     x.globalCompositeOperation = 'source-over'; x.drawImage(l.canvas, v.at[0] * W / 100, v.at[1] * H / 100, v.at[2] * W / 100, v.at[3] * H / 100);
   }
@@ -762,7 +770,7 @@ const TWO = [['java','#4E3324','#442412'],['black','#111111','#070707'],['navy',
 // Corduroy is hidden for now. Change false to true to bring it back everywhere.
 const SHOW_CORDUROY = false;
 const LISTS = { cotton: COTTON, two: TWO, cord: CORD };
-const START = { view: 'front', part: 'cotton', type: 'cotton', cotton: 0, two: 0, cord: 0, word: 'auto', mark: 'auto', qty: 1 };
+const START = { view: 'front', part: 'cotton', type: 'cotton', cotton: 0, two: 0, cord: 0, word: 'auto', mark: 'auto', art: 'full', qty: 1 };
 const hexOf = (c) => HEX[c] || c;
 const nameOf = (c) => HEX[c] ? c : 'custom ' + c;
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -809,7 +817,7 @@ class Component extends DCLogic {
     const top = isTwo ? hat[2] : hat[1];
     // Until someone picks a lettering color, it stays readable: black on light hats, white on dark ones.
     const s = { ...raw, word: raw.word === 'auto' ? (lum(top) > 170 ? 'black' : 'white') : raw.word, mark: raw.mark === 'auto' ? (near(HEX['light blue'], top) ? 'navy' : 'light blue') : raw.mark };
-    const part = s.part, isHat = !!LISTS[part];
+    const part = s.part, isHat = !!LISTS[part], isD = s.art === 'd';
     const crown = isTwo ? hat[4] : hat[2], brim = isTwo ? hat[5] : hat[2];
     // The plastic snap comes in a slightly grayer shade of the crown color.
     const lift = lum(crown) < 45 ? 0.24 : 0.1;
@@ -825,17 +833,17 @@ class Component extends DCLogic {
       return [c, two ? h[5] : c, hexOf(w), hexOf(m), strapOf(c), k === 'cord' ? 1 : 0].join(' '); };
     const hatTile = (k, label) => ({ label: label, color: paint(k, LISTS[k][s[k]]), ...look(part === k), dyes: tileDyes(k, LISTS[k][s[k]]), pick: () => set({ part: k, type: k }) });
     const hatParts = [hatTile('cotton', 'One color'), hatTile('two', 'Two tone'), ...(SHOW_CORDUROY ? [hatTile('cord', 'Corduroy')] : [])];
-    const logoParts = [['word', 'Lettering'], ['mark', 'Star & stick']];
+    const logoParts = [['word', isD ? 'Letter d' : 'Lettering'], ['mark', isD ? 'Star' : 'Star & stick']];
     const HINTS = { cotton: 'One color all over, in smooth brushed cotton. ' + (hat[3] === 'flat' ? 'This color has a flat brim, as shown.' : 'This color has a curved brim, shown flat here.'), two: 'The brim and top button are a second color, in brushed cotton. The brim is curved, shown flat here.', cord: 'One color all over, in ribbed corduroy.' };
     const swatches = isHat ? LISTS[part].map((h, i) => ({ name: part === 'two' ? cap1(h[0]) + ' with ' + h[1] + ' brim' : cap1(h[0]), short: part !== 'two' ? cap1(h[0]) : h[0] === 'cream' ? cap1(h[1]) : cap1(h[0]) + ' / ' + h[1], hex: paint(part, h), on: s[part] === i, tick: s[part] === i ? 1 : 0, ink: inkOn(part === 'two' ? h[2] : h[1]), pick: () => set({ type: part, [part]: i }) }))
       : COLORS.map((c) => ({ name: cap1(c[0]), short: cap1(c[0]), hex: c[1], on: s[part] === c[0], tick: s[part] === c[0] ? 1 : 0, ink: inkOn(c[1]), pick: () => set({ [part]: c[0] }) }));
     const partLabel = isHat ? { cotton: 'One color', two: 'Two tone', cord: 'Corduroy' }[part] : logoParts.find((p) => p[0] === part)[1];
-    const summary = (isTwo ? 'Two tone brushed cotton cap, ' + hat[0] + ' with a curved ' + hat[1] + ' brim and ' + hat[1] + ' button' : cap1(hat[0]) + (type === 'cord' ? ' corduroy cap' : ' brushed cotton cap with a ' + (hat[3] === 'flat' ? 'flat' : 'curved') + ' brim')) + '. Raised embroidered Decent Hockey logo on the front in ' + nameOf(s.word) + ', with the star and stick in ' + nameOf(s.mark) + '.';
+    const summary = (isTwo ? 'Two tone brushed cotton cap, ' + hat[0] + ' with a curved ' + hat[1] + ' brim and ' + hat[1] + ' button' : cap1(hat[0]) + (type === 'cord' ? ' corduroy cap' : ' brushed cotton cap with a ' + (hat[3] === 'flat' ? 'flat' : 'curved') + ' brim')) + (isD ? '. Raised embroidered star d logo on the front in ' : '. Raised embroidered Decent Hockey logo on the front in ') + nameOf(s.word) + (isD ? ', with the star in ' : ', with the star and stick in ') + nameOf(s.mark) + '.';
     const lost = [];
-    if (near(hexOf(s.word), top)) lost.push('the lettering');
-    if (near(hexOf(s.mark), top)) lost.push('the star & stick');
+    if (near(hexOf(s.word), top)) lost.push(isD ? 'the letter' : 'the lettering');
+    if (near(hexOf(s.mark), top)) lost.push(isD ? 'the star' : 'the star & stick');
     const count = raw.items.reduce((n, h) => n + h.qty, 0);
-    const title = 'Custom hat. ' + ({ cotton: 'One color', two: 'Two tone', cord: 'Corduroy' })[type] + ' in ' + hatName + ', ' + nameOf(s.word) + ' lettering, ' + nameOf(s.mark) + ' star & stick';
+    const title = 'Custom hat. ' + ({ cotton: 'One color', two: 'Two tone', cord: 'Corduroy' })[type] + ' in ' + hatName + ', ' + (isD ? 'star d logo, ' + nameOf(s.word) + ' letter, ' + nameOf(s.mark) + ' star' : nameOf(s.word) + ' lettering, ' + nameOf(s.mark) + ' star & stick');
     const told = raw.told === title;
     const pickHat = () => set({ part: s.type });
     return {
@@ -849,12 +857,13 @@ class Component extends DCLogic {
       pickUS: () => { saveRegion('USA'); set({ region: 'USA', regOpen: false }); }, pickCA: () => { saveRegion('CAN'); set({ region: 'CAN', regOpen: false }); },
       menuKey: (e) => { if (e.key === 'Escape') set({ menu: false }); },
       cartHas: count > 0, pucks: Array(Math.min(count, 120)).fill(0), cartCount: count, cartLabel: count === 0 ? 'empty' : count === 1 ? '1 item' : count + ' items', told: told ? 1 : 0, buy: told ? 'Added to Your Net' : 'Add to Net',
-      dyes: [crown, brim, hexOf(s.word), hexOf(s.mark), strap, type === 'cord' ? 1 : 0].join(' '),
+      dyes: [crown, brim, hexOf(s.word), hexOf(s.mark), strap, type === 'cord' ? 1 : 0, isD ? 1 : 0].join(' '),
       frontOp: s.view === 'front' ? 1 : 0, sideOp: s.view === 'side' ? 1 : 0, frontEv: s.view === 'front' ? 'auto' : 'none', sideEv: s.view === 'side' ? 'auto' : 'none', backOp: s.view === 'back' ? 1 : 0, backEv: s.view === 'back' ? 'auto' : 'none',
       views: [['front', 'Front'], ['side', 'Side'], ['back', 'Back']].map((v) => ({ label: v[1], ...look(s.view === v[0]), pick: () => set({ view: v[0] }) })),
       showPicker: !isHat, pickerValue: isHat ? '#888888' : hexOf(s[part]).toLowerCase(), setCustom: (e) => { if (!isHat) set({ [part]: e.target.value }); },
       pickA: pickHat, pickB: pickHat, pickC: pickHat, pickD: pickHat,
       hatParts, partHint: HINTS[s.type], partShort: type === 'cord' ? 'Ribbed corduroy.' : 'Brushed cotton. ' + (type === 'cotton' && hat[3] === 'flat' ? 'Flat brim, as shown.' : 'Curved brim, shown flat here.'),
+      arts: [['full', 'Full logo'], ['d', 'Star d']].map((a) => ({ label: a[1], ...look(s.art === a[0]), pick: () => set({ art: a[0] }) })),
       logoParts: logoParts.map((p) => ({ label: p[1], color: hexOf(s[p[0]]), ...look(part === p[0]), pick: () => set({ part: p[0] }) })),
       swatchLabel: 'Color for ' + partLabel, swatches,
       colorLine: (partLabel + ': ' + (isHat ? hatName : nameOf(s[part]))).replace(/(^|[ \/])(?!and\b)([a-z])/g, (m, gap, c) => gap + c.toUpperCase()),
