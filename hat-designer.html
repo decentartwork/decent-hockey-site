@@ -689,6 +689,8 @@ const sheet = (name, W, H) => { const c = sheets[name] || (sheets[name] = docume
 const put = (x, i, mode) => { x.globalCompositeOperation = mode || 'source-over'; x.drawImage(i, 0, 0, x.canvas.width, x.canvas.height); };
 // A mask filled with one color, laid onto x.
 const dye = (x, mask, color) => { const y = sheet('dye' + x.canvas.width, x.canvas.width, x.canvas.height); put(y, mask); y.globalCompositeOperation = 'source-in'; y.fillStyle = css(color); y.fillRect(0, 0, y.canvas.width, y.canvas.height); put(x, y.canvas); };
+// 0 for most cloth, up to 0.5 for white.
+const airy = (c) => 0.5 * Math.min(1, Math.max(0, (0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2] - 205) / 30));
 function paintHat(c, p, art, look) {
   const v = VIEWS[c.dataset.view], W = c.width, H = c.height, crown = look[0], brim = look[1], x = sheet('hat', W, H);
   x.fillStyle = css(crown); x.fillRect(0, 0, W, H);
@@ -696,7 +698,17 @@ function paintHat(c, p, art, look) {
   if (p.brim) dye(x, p.brim, brim);
   dye(x, p.btn, brim);
   if (p.strap) dye(x, p.strap, look[4]);
-  put(x, p.shade, 'multiply'); put(x, p.shine);
+  // White cloth bounces light into its own folds, so it takes half the shading. A darker brim keeps all of it.
+  const ease = airy(crown), brimEase = airy(brim);
+  x.globalAlpha = 1 - ease; put(x, p.shade, 'multiply'); x.globalAlpha = 1;
+  if (ease !== brimEase) {
+    const m = sheet('brimmask', W, H), b = sheet('brim', W, H);
+    if (p.brim) put(m, p.brim); put(m, p.btn);
+    b.fillStyle = css(brim); b.fillRect(0, 0, W, H);
+    b.globalAlpha = 1 - brimEase; put(b, p.shade, 'multiply'); b.globalAlpha = 1;
+    put(b, m.canvas, 'destination-in'); put(x, b.canvas);
+  }
+  put(x, p.shine);
   if (look[5][0] > 0) { x.globalAlpha = look[5][0]; put(x, p.cord); x.globalAlpha = 1; }
   if (v.at && !c.dataset.plain) {
     // The last number in the look picks the logo: 0 is the full logo, 1 is the star d.
@@ -763,9 +775,10 @@ const HEX = Object.fromEntries(COLORS.concat([['light blue', '#71C1FE']]));
 // The dye is the photo color adjusted for this cap photo's own shading.
 // COTTON is every color of Weld's Brushed Cotton Workhorse Hat (8) and Field Trip Snapback (14), 16 in all.
 // 'flat' marks the eight sold only as the Field Trip, which has a flat brim; the rest are the curved-brim Workhorse.
-const COTTON = [['black','#111111','#070707'],['navy','#262636','#151528'],['slate blue','#6F7A9A','#6F7CA3'],['heavy seas','#4A6E77','#416D78','flat'],['hunter','#45573D','#3B5232'],['cactus','#725E37','#725A2A'],['dune','#C18F72','#C79076'],['canyon','#C08E44','#D2953A','flat'],['sun','#EDB514','#FFC500','flat'],['java','#5E3923','#5A2C11','flat'],['rust','#913623','#982811'],['pompeii','#A31E16','#AE0B01','flat'],['jam','#8E272B','#95161B','flat'],['moonstone','#A89BD9','#B5A5F1','flat'],['wolf','#898A84','#8E9088','flat'],['eggshell','#EDE6D6','#F8F1E1']];
+const COTTON = [['black','#111111','#070707'],['navy','#262636','#151528'],['slate blue','#6F7A9A','#6F7CA3'],['heavy seas','#4A6E77','#416D78','flat'],['hunter','#45573D','#3B5232'],['cactus','#725E37','#725A2A'],['dune','#C18F72','#C79076'],['canyon','#C08E44','#D2953A','flat'],['sun','#EDB514','#FFC500','flat'],['java','#5E3923','#5A2C11','flat'],['rust','#913623','#982811'],['pompeii','#A31E16','#AE0B01','flat'],['jam','#8E272B','#95161B','flat'],['moonstone','#A89BD9','#B5A5F1','flat'],['wolf','#898A84','#8E9088','flat'],['eggshell','#F0ECE1','#FCF7EC']];
 const CORD = [['black','#111111','#0A0A0A'],['navy','#253362'],['slate blue','#507493'],['surf','#0E373E'],['cactus','#6D7062'],['camel','#C27640'],['sun','#E39C29'],['eggshell','#E9C69C']].map((c) => [c[0], c[1], c[2] || c[1]]);
-const CREAM = '#F6EAD7', CREAM_DYE = '#FBF0DC';
+// Eggshell and cream are the same white cloth, measured from Weld's studio photo on a neutral white backdrop.
+const CREAM = '#F0ECE1', CREAM_DYE = '#FCF7EC';
 const TWO = [['java','#4E3324','#442412'],['black','#111111','#070707'],['navy','#232025','#110E14'],['slate blue','#606A8C','#59648C'],['hunter','#37462D','#293A1D'],['cactus','#68542C','#624B1C'],['canyon','#BA8D43','#C28D37'],['sun','#E7B323','#F7BA11'],['rust','#893C1E','#892F0B'],['pompeii','#A72F20','#AC1F0E'],['jam','#862C2B','#851C1B'],['moonstone','#AEA1D3','#B4A5DF']].map((b) => ['cream', b[0], CREAM, b[1], CREAM_DYE, b[2]]).concat([['cactus','dune','#7D683A','#A96C4F','#80662D','#AE6745'],['dune','black','#B77C5A','#111111','#C77F55','#070707'],['hunter','navy','#3A4D35','#27242F','#2D4527','#16121F']]);
 // Corduroy is hidden for now. Change false to true to bring it back everywhere.
 const SHOW_CORDUROY = false;
