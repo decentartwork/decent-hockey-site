@@ -279,6 +279,11 @@ body:has(.menu>div) .item .pic{border-top-width:104px}body:has(.menu>div) .stage
 <style id="lead">/* titles are one weight heavier than the light text under them */
 @font-face{font-family:PadaukMid;src:url(assets/fonts/decent-text-mid.woff2) format('woff2');font-weight:400;font-display:swap}
 :is(main div>h1,.info>h1,#_#_#_#_#_#_){font-family:PadaukMid,Padauk,'Helvetica Neue',Arial,sans-serif!important}main h1 span{font-family:Padauk,'Helvetica Neue',Arial,sans-serif}</style>
+<style>/* computers: the big photo fills its side down to the ticker. The small photos sit with the other choices, above Add to Net.
+   The words start at the same height on every item, however much is under them. */
+@media(min-width:910px) and (min-height:501px){.item .info{align-self:flex-start!important;padding-top:max(112px,calc(44svh - 140px))!important}.item .info .shots{padding:0;margin:0 0 14px;gap:6px}.item .info .shots button{flex:0 0 60px}}
+/* phones: still right under the big photo */
+@media(max-width:909px),(max-height:500px){.item .info{display:flex;flex-direction:column;align-items:flex-start;padding-top:0}.item .info>*{max-width:100%}.item .info .shots{order:-1;align-self:stretch;margin:0 -20px 16px}.item .info>:is(.buy,.drop,.views){align-self:stretch}}</style>
 </head>
 <body>
 <div id="app"></div>
@@ -520,12 +525,12 @@ try{localStorage.removeItem('decent-region')}catch(e){}</script>
 <main class="item">
 <div class="show" style="{{showHold}}">
 <div class="pic"><img class="{{shape}}" src="{{img}}" alt="{{alt}}" width="1080" height="994"></div>
-<div class="shots" role="group" aria-label="Photos"><sc-for list="{{shots}}" as="v" hint-placeholder-count="3"><button type="button" aria-label="{{v.label}}" aria-pressed="{{v.on}}" onClick="{{v.pick}}"><img src="{{v.small}}" alt="" width="56" height="56"></button></sc-for></div>
 </div>
 <div class="info" style="{{sizeHold}}">
 <a class="see back" href="team-store">Team Store</a>
 <h1>Foam puck</h1>
 <p>Black foam, with the d star on one side and the full logo on the other.</p>
+<div class="shots" role="group" aria-label="Photos"><sc-for list="{{shots}}" as="v" hint-placeholder-count="3"><button type="button" aria-label="{{v.label}}" aria-pressed="{{v.on}}" onClick="{{v.pick}}"><img src="{{v.small}}" alt="" width="56" height="56"></button></sc-for></div>
 <button type="button" class="buy" data-told="{{told}}" aria-live="polite" onClick="{{add}}">{{buy}}</button>
 <sc-if value="{{cartHas}}" hint-placeholder-val="{{ false }}"><a class="see" href="cart">See Your Net</a></sc-if>
 </div>

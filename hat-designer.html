@@ -681,7 +681,21 @@ let app;
 const VIEWS = {"s": {"size": [1640, 1077], "pics": {"mask": "assets/hat-efb8c474.webp", "shade": "assets/hat-a41f593c.webp", "shine": "assets/hat-6757f6b3.webp", "cord": "assets/hat-53fd30ae.webp", "front": "assets/hat-ce337fe1.webp", "brim": "assets/hat-5dfbf44e.webp", "btn": "assets/hat-44618ea0.webp"}, "at": [20.488, 30.488, 40.244, 42.182], "logo": {"shadow": "assets/hat-15df244b.webp", "shade": "assets/hat-ec658204.webp", "shine": "assets/hat-2433b309.webp", "emb": "assets/hat-f56f4afa.webp", "word": "assets/hat-72cb0293.webp", "sub": "assets/hat-92a2027c.webp", "mark": "assets/hat-3aab7452.webp"}, "logoSize": [1020, 702], "stard": {"shadow": "assets/hat-stard-s-shadow.webp", "shade": "assets/hat-stard-s-shade.webp", "shine": "assets/hat-stard-s-shine.webp", "emb": "assets/hat-stard-s-emb.webp", "word": "assets/hat-stard-s-word.webp", "mark": "assets/hat-stard-s-mark.webp"}}, "f": {"size": [1400, 1201], "pics": {"mask": "assets/hat-6b4363b4.webp", "shade": "assets/hat-2ddb5a5d.webp", "shine": "assets/hat-3c285e8a.webp", "cord": "assets/hat-c632f739.webp", "front": "assets/hat-2a2c8ef3.webp", "brim": "assets/hat-a2d345a8.webp", "btn": "assets/hat-99645031.webp"}, "at": [17.571, 32.127, 55.0, 36.911], "logo": {"shadow": "assets/hat-3bcd783d.webp", "shade": "assets/hat-e4a7b183.webp", "shine": "assets/hat-2d25e66f.webp", "emb": "assets/hat-882a9b33.webp", "word": "assets/hat-9421dc21.webp", "sub": "assets/hat-ba1606e2.webp", "mark": "assets/hat-e859c7f0.webp"}, "logoSize": [1190, 685], "stard": {"shadow": "assets/hat-stard-f-shadow.webp", "shade": "assets/hat-stard-f-shade.webp", "shine": "assets/hat-stard-f-shine.webp", "emb": "assets/hat-stard-f-emb.webp", "word": "assets/hat-stard-f-word.webp", "mark": "assets/hat-stard-f-mark.webp"}}, "b": {"size": [1400, 1201], "pics": {"mask": "assets/hat-7a9ca61a.webp", "shade": "assets/hat-e8f4392c.webp", "shine": "assets/hat-887ceeec.webp", "cord": "assets/hat-f3337e51.webp", "btn": "assets/hat-0ef0262b.webp", "strap": "assets/hat-c585c115.webp"}}};
 const pics = {};
 const load = (o) => Promise.all(Object.keys(o).map((k) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok([k, i]); i.onerror = no; i.src = o[k]; }))).then(Object.fromEntries);
-const viewPics = (v) => pics[v] || (pics[v] = Promise.all([load(VIEWS[v].pics), load(VIEWS[v].logo || {}), load(VIEWS[v].stard || {})]).then(([p, q, d]) => [p, { full: q, d: d }]).catch((e) => { pics[v] = null; throw e; }));
+const viewPics = (v) => pics[v] || (pics[v] = Promise.all([load(VIEWS[v].pics), load(VIEWS[v].logo || {}), load(VIEWS[v].stard || {}), ...(v === 's' ? [load(SHOT_ART.art.full), load(SHOT_ART.art.d)] : [])]).then(([p, q, d, own, ownD]) => [p, { full: q, d: d, own: { full: own, d: ownD } }]).catch((e) => { pics[v] = null; throw e; }));
+// Weld's own photos of the Workhorse hat, cut out and lined up. One per color and view, and only the ones on show are fetched.
+const SHOTS = {"black":{"b":"1c2cef","f":"0897ab","s":"d2b4af"},"cactus":{"b":"ce33ec","f":"762a2a","s":"9cc147"},"cactus-dune":{"b":"c8e103","f":"ae5210","s":"22f3c5"},"cream-black":{"b":"e85652","f":"42efd9","s":"ba68bb"},"cream-cactus":{"b":"687d49","f":"064465","s":"ec02a6"},"cream-canyon":{"b":"4e8587","f":"403e09","s":"705d7c"},"cream-hunter":{"b":"497a0f","f":"8d9e7c","s":"5f352a"},"cream-jam":{"b":"501453","f":"99b70b","s":"246920"},"cream-java":{"b":"c0da33","f":"5a1207","s":"145e50"},"cream-moonstone":{"b":"65f90c","f":"c384e3","s":"7fad26"},"cream-navy":{"b":"194048","f":"a735a9","s":"f58802"},"cream-pompeii":{"b":"a9016b","f":"6df957","s":"a2ba30"},"cream-rust":{"b":"8600f0","f":"b0b3ca","s":"d895ab"},"cream-slate":{"b":"809841","f":"816adb","s":"524aa3"},"cream-sun":{"b":"4d7a3b","f":"22a732","s":"51376b"},"dune":{"b":"27b737","f":"b571ec","s":"1f763b"},"dune-black":{"b":"7979fb","f":"8353d5","s":"e8727c"},"eggshell":{"b":"ecc032","f":"7cb441","s":"e28aae"},"hunter":{"b":"7f32b4","f":"e7da22","s":"866799"},"hunter-navy":{"b":"77fe18","f":"34b204","s":"09cec3"},"navy":{"b":"3a4310","f":"57f865","s":"890941"},"rust":{"b":"54cb62","f":"b7557c","s":"35ace3"},"slate":{"b":"d3c74f","f":"3ce342","s":"a4a8c3"}};
+// The side logo for the photos: the front one with a slight turn, so its lines stay straight.
+const SHOT_ART = {"size": [1020, 800], "art": {"full": {"shadow": "assets/weld/side-full-shadow-dee89b.webp", "shade": "assets/weld/side-full-shade-4fc673.webp", "shine": "assets/weld/side-full-shine-13d265.webp", "emb": "assets/weld/side-full-emb-a3d94d.webp", "word": "assets/weld/side-full-word-274a03.webp", "sub": "assets/weld/side-full-sub-9ba70e.webp", "mark": "assets/weld/side-full-mark-18fd9b.webp"}, "d": {"shadow": "assets/weld/side-d-shadow-df0e25.webp", "shade": "assets/weld/side-d-shade-da208a.webp", "shine": "assets/weld/side-d-shine-3b426e.webp", "emb": "assets/weld/side-d-emb-ea044c.webp", "word": "assets/weld/side-d-word-8a69af.webp", "mark": "assets/weld/side-d-mark-afb766.webp"}}, "at": [25.54, 26.33, 35.12, 41.94]};
+const SHOT_AT = {"f": [20.0, 29.0, 50.3, 33.75], "s": [23.5, 26.5, 40.244, 42.182]};
+// Where the crease down the middle of each front sits, in percent. The logo hangs centered under it.
+const SHOT_MID = {"black":{"f":49.21,"s":40.98},"cactus":{"f":46.43,"s":39.02},"cactus-dune":{"f":46.43,"s":39.02},"cream-black":{"f":45.71,"s":39.33},"cream-cactus":{"f":45.71,"s":39.33},"cream-canyon":{"f":45.71,"s":39.33},"cream-hunter":{"f":45.71,"s":39.33},"cream-jam":{"f":45.71,"s":39.33},"cream-java":{"f":45.71,"s":39.33},"cream-moonstone":{"f":45.71,"s":39.33},"cream-navy":{"f":45.71,"s":39.33},"cream-pompeii":{"f":45.71,"s":39.33},"cream-rust":{"f":45.71,"s":39.33},"cream-slate":{"f":45.71,"s":39.33},"cream-sun":{"f":45.71,"s":39.33},"dune":{"f":47.36,"s":38.11},"dune-black":{"f":47.36,"s":38.11},"eggshell":{"f":45.71,"s":39.33},"hunter":{"f":49.0,"s":39.21},"hunter-navy":{"f":49.0,"s":39.21},"navy":{"f":47.36,"s":39.51},"rust":{"f":47.5,"s":39.51},"slate":{"f":46.29,"s":40.0}};
+const ART_MID = {"f": {"full": 0.5008, "d": 0.4966}, "s": {"full": 0.501, "d": 0.4966}};
+const shots = {};
+const shot = (v, key) => { const id = SHOTS[key] && key + '-' + v; return !id ? Promise.resolve(null) : shots[id] || (shots[id] = load({ i: 'assets/weld/' + id + '-' + SHOTS[key][v] + '.webp' }).then((o) => { o.i.key = key; return o.i; }).catch((e) => { shots[id] = null; throw e; })); };
+const shotKey = (type, h) => { const k = type === 'two' ? h[0] + '-' + h[1] : type === 'cotton' && h[3] !== 'flat' ? h[0] : ''; return SHOTS[k.replace('slate blue', 'slate')] ? k.replace('slate blue', 'slate') : '-'; };
+// A look is the seven values paintHat reads, then the name of the photo to use, or a dash for none.
+const lookOf = (want) => want.split(' ').slice(0, 7).map((w) => w[0] === '#' ? parts(w) : [+w]);
+const keyOf = (want) => want.split(' ')[7] || '-';
 const parts = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
 const css = (c) => 'rgb(' + c.map(Math.round).join(',') + ')';
 const sheets = {};
@@ -691,8 +705,9 @@ const put = (x, i, mode) => { x.globalCompositeOperation = mode || 'source-over'
 const dye = (x, mask, color) => { const y = sheet('dye' + x.canvas.width, x.canvas.width, x.canvas.height); put(y, mask); y.globalCompositeOperation = 'source-in'; y.fillStyle = css(color); y.fillRect(0, 0, y.canvas.width, y.canvas.height); put(x, y.canvas); };
 // 0 for most cloth, up to 0.5 for white.
 const airy = (c) => 0.5 * Math.min(1, Math.max(0, (0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2] - 205) / 30));
-function paintHat(c, p, art, look) {
+function paintHat(c, p, art, look, pic) {
   const v = VIEWS[c.dataset.view], W = c.width, H = c.height, crown = look[0], brim = look[1], x = sheet('hat', W, H);
+  if (pic) put(x, pic); else {
   x.fillStyle = css(crown); x.fillRect(0, 0, W, H);
   if (p.front) dye(x, p.front, crown);
   if (p.brim) dye(x, p.brim, brim);
@@ -702,35 +717,39 @@ function paintHat(c, p, art, look) {
   x.globalAlpha = 1 - Math.min(airy(crown), airy(brim)); put(x, p.shade, 'multiply'); x.globalAlpha = 1;
   put(x, p.shine);
   if (look[5][0] > 0) { x.globalAlpha = look[5][0]; put(x, p.cord); x.globalAlpha = 1; }
+  }
   if (v.at && !c.dataset.plain) {
     // The last number in the look picks the logo: 0 is the full logo, 1 is the star d.
-    const q = art[look[6] && look[6][0] > 0.5 ? 'd' : 'full'];
-    const l = sheet('logo', v.logoSize[0], v.logoSize[1]);
+    const own = pic && c.dataset.view === 's', size = own ? SHOT_ART.size : v.logoSize, q = (own ? art.own : art)[look[6] && look[6][0] > 0.5 ? 'd' : 'full'];
+    const l = sheet('logo', size[0], size[1]);
     dye(l, q.word, look[2]); if (q.sub) dye(l, q.sub, look[2]); dye(l, q.mark, look[3]);
     put(l, q.shade, 'multiply'); put(l, q.shine); put(l, q.emb, 'destination-in'); put(l, q.shadow, 'destination-over');
-    x.globalCompositeOperation = 'source-over'; x.drawImage(l.canvas, v.at[0] * W / 100, v.at[1] * H / 100, v.at[2] * W / 100, v.at[3] * H / 100);
+    x.globalCompositeOperation = 'source-over'; const at = own ? SHOT_ART.at : pic ? SHOT_AT[c.dataset.view] : v.at; const mid = pic && SHOT_MID[pic.key], left = mid ? mid[c.dataset.view] - at[2] * ART_MID[c.dataset.view][look[6] && look[6][0] > 0.5 ? 'd' : 'full'] : at[0]; x.drawImage(l.canvas, left * W / 100, at[1] * H / 100, at[2] * W / 100, at[3] * H / 100);
   }
-  put(x, p.mask, 'destination-in');
+  if (!pic) put(x, p.mask, 'destination-in');
   const out = c.getContext('2d'); out.globalCompositeOperation = 'source-over'; out.clearRect(0, 0, W, H); put(out, x.canvas);
 }
 function hats(force) {
   document.querySelectorAll('canvas.hat').forEach((c) => {
     const want = c.dataset.colors;
     // Views out of sight only fetch their pictures. They are painted when picked.
-    if (c.dataset.on !== '1') { viewPics(c.dataset.view).catch(() => {}); if (c._want !== want) c._want = null; return; }
+    if (c.dataset.on !== '1') { viewPics(c.dataset.view).catch(() => {}); shot(c.dataset.view, keyOf(want)).catch(() => {}); if (c._want !== want) c._want = null; return; }
     if (c._want === want && !force) return;
     const turned = c._want == null; c._want = want;
-    viewPics(c.dataset.view).then(([p, q]) => {
+    Promise.all([viewPics(c.dataset.view), shot(c.dataset.view, keyOf(want))]).then(([[p, q], pic]) => {
       if (c._want !== want) return;
-      const to = want.split(' ').map((w) => w[0] === '#' ? parts(w) : [+w]), from = c._now || to, t0 = performance.now(); let last = 0;
+      const to = lookOf(want), swap = c._pic !== undefined && c._pic !== pic, from = c._now || to, t0 = performance.now(); let last = 0;
       const still = !c._now || force || turned || matchMedia('(prefers-reduced-motion:reduce)').matches;
+      // A new photo fades in over the last one. The same photo, or none, only blends its colors.
+      let old = null; if (swap && !still) { old = document.createElement('canvas'); old.width = c.width; old.height = c.height; old.getContext('2d').drawImage(c, 0, 0); }
       const step = (t) => {
         if (c._want !== want) return;
         // A slow phone skips the fade instead of stuttering through it.
         const slow = last && t - last > 40; last = t;
         const k = still || slow ? 1 : Math.min(1, Math.max(0, (t - t0) / 300)), e = k * (2 - k);
-        c._now = to.map((z, i) => z.map((n, j) => from[i][j] + (n - from[i][j]) * e));
-        paintHat(c, p, q, c._now);
+        c._now = old ? to : to.map((z, i) => z.map((n, j) => from[i][j] + (n - from[i][j]) * e)); c._pic = pic;
+        paintHat(c, p, q, c._now, pic);
+        if (old && k < 1) { const o = c.getContext('2d'); o.globalAlpha = 1 - e; o.drawImage(old, 0, 0); o.globalAlpha = 1; }
         if (k < 1) requestAnimationFrame(step);
       };
       step(t0);
@@ -743,10 +762,10 @@ function tinies(force) {
     const want = c.dataset.colors;
     if (c._want === want && !force) return;
     c._want = want;
-    viewPics('s').then(([p, q]) => {
+    Promise.all([viewPics('s'), shot('s', keyOf(want))]).then(([[p, q], pic]) => {
       if (c._want !== want) return;
       const big = document.createElement('canvas'); big.width = 820; big.height = 538; big.dataset.view = 's'; big.dataset.plain = '1';
-      paintHat(big, p, q, want.split(' ').map((w) => w[0] === '#' ? parts(w) : [+w]));
+      paintHat(big, p, q, lookOf(want), pic);
       const x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(big, 0, 0, c.width, c.height);
     }).catch(() => { if (c._want === want) c._want = null; });
   });
@@ -767,11 +786,11 @@ const HEX = Object.fromEntries(COLORS.concat([['light blue', '#71C1FE']]));
 // The dye is the photo color adjusted for this cap photo's own shading.
 // COTTON is every color of Weld's Brushed Cotton Workhorse Hat (8) and Field Trip Snapback (14), 16 in all.
 // 'flat' marks the eight sold only as the Field Trip, which has a flat brim; the rest are the curved-brim Workhorse.
-const COTTON = [['black','#111111','#070707'],['navy','#262636','#151528'],['slate blue','#6F7A9A','#6F7CA3'],['heavy seas','#4A6E77','#416D78','flat'],['hunter','#45573D','#3B5232'],['cactus','#725E37','#725A2A'],['dune','#C18F72','#C79076'],['canyon','#C08E44','#D2953A','flat'],['sun','#EDB514','#FFC500','flat'],['java','#5E3923','#5A2C11','flat'],['rust','#913623','#982811'],['pompeii','#A31E16','#AE0B01','flat'],['jam','#8E272B','#95161B','flat'],['moonstone','#A89BD9','#B5A5F1','flat'],['wolf','#898A84','#8E9088','flat'],['eggshell','#F0ECE1','#FCF7EC']];
+const COTTON = [['black','#111111','#070707'],['navy','#2B2831','#151528'],['slate blue','#8893B6','#6F7CA3'],['heavy seas','#4A6E77','#416D78','flat'],['hunter','#43553C','#3B5232'],['cactus','#846F3E','#725A2A'],['dune','#C08E70','#C79076'],['canyon','#C08E44','#D2953A','flat'],['sun','#EDB514','#FFC500','flat'],['java','#5E3923','#5A2C11','flat'],['rust','#A04C27','#982811'],['pompeii','#A31E16','#AE0B01','flat'],['jam','#8E272B','#95161B','flat'],['moonstone','#A89BD9','#B5A5F1','flat'],['wolf','#898A84','#8E9088','flat'],['eggshell','#F2EAD8','#FCF7EC']];
 const CORD = [['black','#111111','#0A0A0A'],['navy','#253362'],['slate blue','#507493'],['surf','#0E373E'],['cactus','#6D7062'],['camel','#C27640'],['sun','#E39C29'],['eggshell','#E9C69C']].map((c) => [c[0], c[1], c[2] || c[1]]);
 // The solid eggshell hat is a cleaner white than the off-white crown on the two tones.
-const CREAM = '#F6EAD7', CREAM_DYE = '#FBF0DC';
-const TWO = [['java','#4E3324','#442412'],['black','#111111','#070707'],['navy','#232025','#110E14'],['slate blue','#606A8C','#59648C'],['hunter','#37462D','#293A1D'],['cactus','#68542C','#624B1C'],['canyon','#BA8D43','#C28D37'],['sun','#E7B323','#F7BA11'],['rust','#893C1E','#892F0B'],['pompeii','#A72F20','#AC1F0E'],['jam','#862C2B','#851C1B'],['moonstone','#AEA1D3','#B4A5DF']].map((b) => ['cream', b[0], CREAM, b[1], CREAM_DYE, b[2]]).concat([['cactus','dune','#7D683A','#A96C4F','#80662D','#AE6745'],['dune','black','#B77C5A','#111111','#C77F55','#070707'],['hunter','navy','#3A4D35','#27242F','#2D4527','#16121F']]);
+const CREAM = '#F2EAD8', CREAM_DYE = '#FBF0DC';
+const TWO = [['java','#4E3324','#442412'],['black','#111111','#070707'],['navy','#232025','#110E14'],['slate blue','#7A83A4','#59648C'],['hunter','#37462D','#293A1D'],['cactus','#68542C','#624B1C'],['canyon','#BA8D43','#C28D37'],['sun','#E7B323','#F7BA11'],['rust','#893C1E','#892F0B'],['pompeii','#A72F20','#AC1F0E'],['jam','#862C2B','#851C1B'],['moonstone','#AEA1D3','#B4A5DF']].map((b) => ['cream', b[0], CREAM, b[1], CREAM_DYE, b[2]]).concat([['cactus','dune','#846F3E','#AA785C','#80662D','#AE6745'],['dune','black','#C08E70','#111111','#C77F55','#070707'],['hunter','navy','#43553C','#27242F','#2D4527','#16121F']]);
 // Corduroy is hidden for now. Change false to true to bring it back everywhere.
 const SHOW_CORDUROY = false;
 const LISTS = { cotton: COTTON, two: TWO, cord: CORD };
@@ -791,9 +810,9 @@ const saveCart = (items) => { try { localStorage.setItem('decent-cart', JSON.str
 // A small picture of the hat exactly as designed, for the net.
 async function photo(root, W) {
   const hat = root.querySelector('canvas.hat'), c = document.createElement('canvas'), x = c.getContext('2d');
-  const [p, q] = await viewPics('f');
+  const want = hat.dataset.colors, [[p, q], pic] = await Promise.all([viewPics('f'), shot('f', keyOf(want))]);
   const big = document.createElement('canvas'); big.width = hat.width; big.height = hat.height; big.dataset.view = 'f';
-  paintHat(big, p, q, hat.dataset.colors.split(' ').map((w) => w[0] === '#' ? parts(w) : [+w]));
+  paintHat(big, p, q, lookOf(want), pic);
   c.width = W; c.height = Math.round(W * hat.height / hat.width);
   x.fillStyle = '#E8E8E8'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; x.drawImage(big, 0, 0, c.width, c.height);
   return c.toDataURL('image/jpeg', 0.85);
@@ -835,11 +854,11 @@ class Component extends DCLogic {
     // The little hats wear the color picked for that kind of hat, with the logo colors picked too.
     const tileDyes = (k, h) => { const two = k === 'two', t = two ? h[2] : h[1], c = two ? h[4] : h[2];
       const w = raw.word === 'auto' ? (lum(t) > 170 ? 'black' : 'white') : raw.word, m = raw.mark === 'auto' ? (near(HEX['light blue'], t) ? 'navy' : 'light blue') : raw.mark;
-      return [c, two ? h[5] : c, hexOf(w), hexOf(m), strapOf(c), k === 'cord' ? 1 : 0].join(' '); };
+      return [c, two ? h[5] : c, hexOf(w), hexOf(m), strapOf(c), k === 'cord' ? 1 : 0, 0, shotKey(k, h)].join(' '); };
     const hatTile = (k, label) => ({ label: label, color: paint(k, LISTS[k][s[k]]), ...look(part === k), dyes: tileDyes(k, LISTS[k][s[k]]), pick: () => set({ part: k, type: k }) });
     const hatParts = [hatTile('cotton', 'One color'), hatTile('two', 'Two tone'), ...(SHOW_CORDUROY ? [hatTile('cord', 'Corduroy')] : [])];
     const logoParts = [['word', isD ? 'Letter d' : 'Lettering'], ['mark', isD ? 'Star' : 'Star & stick']];
-    const HINTS = { cotton: 'One color all over, in smooth brushed cotton. ' + (hat[3] === 'flat' ? 'This color has a flat brim, as shown.' : 'This color has a curved brim, shown flat here.'), two: 'The brim and top button are a second color, in brushed cotton. The brim is curved, shown flat here.', cord: 'One color all over, in ribbed corduroy.' };
+    const HINTS = { cotton: 'One color all over, in smooth brushed cotton. ' + (hat[3] === 'flat' ? 'This color has a flat brim, as shown.' : 'This color has a curved brim.'), two: 'The brim and top button are a second color, in brushed cotton. The brim is curved.', cord: 'One color all over, in ribbed corduroy.' };
     const swatches = isHat ? LISTS[part].map((h, i) => ({ name: part === 'two' ? cap1(h[0]) + ' with ' + h[1] + ' brim' : cap1(h[0]), short: part !== 'two' ? cap1(h[0]) : h[0] === 'cream' ? cap1(h[1]) : cap1(h[0]) + ' / ' + h[1], hex: paint(part, h), on: s[part] === i, tick: s[part] === i ? 1 : 0, ink: inkOn(part === 'two' ? h[2] : h[1]), pick: () => set({ type: part, [part]: i }) }))
       : COLORS.map((c) => ({ name: cap1(c[0]), short: cap1(c[0]), hex: c[1], on: s[part] === c[0], tick: s[part] === c[0] ? 1 : 0, ink: inkOn(c[1]), pick: () => set({ [part]: c[0] }) }));
     const partLabel = isHat ? { cotton: 'One color', two: 'Two tone', cord: 'Corduroy' }[part] : logoParts.find((p) => p[0] === part)[1];
@@ -862,12 +881,12 @@ class Component extends DCLogic {
       pickUS: () => { saveRegion('USA'); set({ region: 'USA', regOpen: false }); }, pickCA: () => { saveRegion('CAN'); set({ region: 'CAN', regOpen: false }); },
       menuKey: (e) => { if (e.key === 'Escape') set({ menu: false }); },
       cartHas: count > 0, pucks: Array(Math.min(count, 120)).fill(0), cartCount: count, cartLabel: count === 0 ? 'empty' : count === 1 ? '1 item' : count + ' items', told: told ? 1 : 0, buy: told ? 'Added to Your Net' : 'Add to Net',
-      dyes: [crown, brim, hexOf(s.word), hexOf(s.mark), strap, type === 'cord' ? 1 : 0, isD ? 1 : 0].join(' '),
+      dyes: [crown, brim, hexOf(s.word), hexOf(s.mark), strap, type === 'cord' ? 1 : 0, isD ? 1 : 0, shotKey(type, hat)].join(' '),
       frontOp: s.view === 'front' ? 1 : 0, sideOp: s.view === 'side' ? 1 : 0, frontEv: s.view === 'front' ? 'auto' : 'none', sideEv: s.view === 'side' ? 'auto' : 'none', backOp: s.view === 'back' ? 1 : 0, backEv: s.view === 'back' ? 'auto' : 'none',
       views: [['front', 'Front'], ['side', 'Side'], ['back', 'Back']].map((v) => ({ label: v[1], ...look(s.view === v[0]), pick: () => set({ view: v[0] }) })),
       showPicker: !isHat, pickerValue: isHat ? '#888888' : hexOf(s[part]).toLowerCase(), setCustom: (e) => { if (!isHat) set({ [part]: e.target.value }); },
       pickA: pickHat, pickB: pickHat, pickC: pickHat, pickD: pickHat,
-      hatParts, partHint: HINTS[s.type], partShort: type === 'cord' ? 'Ribbed corduroy.' : 'Brushed cotton. ' + (type === 'cotton' && hat[3] === 'flat' ? 'Flat brim, as shown.' : 'Curved brim, shown flat here.'),
+      hatParts, partHint: HINTS[s.type], partShort: type === 'cord' ? 'Ribbed corduroy.' : 'Brushed cotton. ' + (type === 'cotton' && hat[3] === 'flat' ? 'Flat brim, as shown.' : 'Curved brim.'),
       arts: [['full', 'Full logo'], ['d', 'Star d']].map((a) => ({ label: a[1], ...look(s.art === a[0]), pick: () => set({ art: a[0] }) })),
       logoParts: logoParts.map((p) => ({ label: p[1], color: hexOf(s[p[0]]), ...look(part === p[0]), pick: () => set({ part: p[0] }) })),
       swatchLabel: 'Color for ' + partLabel, swatches,
