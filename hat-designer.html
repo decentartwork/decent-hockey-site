@@ -738,7 +738,7 @@ function paintHat(c, p, art, look, pic) {
     const l = sheet('logo', size[0], size[1]);
     dye(l, q.word, look[2]); if (q.sub) dye(l, q.sub, look[2]); dye(l, q.mark, look[3]);
     put(l, q.shade, 'multiply'); put(l, q.shine); put(l, q.emb, 'destination-in'); put(l, q.shadow, 'destination-over');
-    x.globalCompositeOperation = 'source-over'; const at = own ? SHOT_ART.at : pic ? SHOT_AT[c.dataset.view] : v.at; const mid = pic && SHOT_MID[pic.key], left = mid ? mid[c.dataset.view] - at[2] * ART_MID[c.dataset.view][look[6] && look[6][0] > 0.5 ? 'd' : 'full'] : at[0]; x.drawImage(l.canvas, left * W / 100, at[1] * H / 100, at[2] * W / 100, at[3] * H / 100);
+    x.globalCompositeOperation = 'source-over'; const at = own ? SHOT_ART.at : pic ? SHOT_AT[c.dataset.view] : v.at; const isD = look[6] && look[6][0] > 0.5, g = isD ? 1 : 1.07, lw = at[2] * g, lh = at[3] * g, mid = pic && SHOT_MID[pic.key], left = mid ? mid[c.dataset.view] - lw * ART_MID[c.dataset.view][isD ? 'd' : 'full'] : at[0] - (lw - at[2]) / 2, top = at[1] - (lh - at[3]) / 2; x.drawImage(l.canvas, left * W / 100, top * H / 100, lw * W / 100, lh * H / 100);
   }
   if (!pic) put(x, p.mask, 'destination-in');
   const out = c.getContext('2d'); out.globalCompositeOperation = 'source-over'; out.clearRect(0, 0, W, H); put(out, x.canvas);
