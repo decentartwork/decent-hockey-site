@@ -370,6 +370,8 @@ body:has(.menu>div) .item .pic{border-top-width:104px}body:has(.menu>div) .stage
 </style>
 <style id="notwice">/* tapping fast never zooms in; pinching still can */
 :where(html,body,body *){touch-action:manipulation}</style>
+<style>/* the *d is always lowercase */
+:is(.arts button:last-of-type,#_#_#_#_#_#_#_){text-transform:none!important;font-size:16px!important}</style>
 <style id="looks">@media(max-width:909px),(max-height:500px){:is(.looks,.again,#_#_#_#_#_#_#_){display:none!important}}
 @media(min-width:910px) and (min-height:501px){:is(.tools,#_#_#_#_#_#_){display:none!important}:is(.room,#_#_#_#_#_#_){margin-bottom:0!important}:is(.stage,#_#_#_#_#_#_){padding-block:0!important}
 .looks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}:is(.looks button,#_#_#_#_#_#_){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;height:84px;padding:0;border:1px solid #11111133;border-radius:7px;background:#E8E8E8;font-size:13px;font-weight:500;line-height:1;overflow:hidden}
@@ -897,7 +899,7 @@ class Component extends DCLogic {
     if (near(hexOf(s.word), top)) lost.push(isD ? 'the letter' : 'the lettering');
     if (near(hexOf(s.mark), top)) lost.push(isD ? 'the star' : 'the star & stick');
     const count = raw.items.reduce((n, h) => n + h.qty, 0);
-    const title = 'Custom hat. ' + ({ cotton: 'One color', two: 'Two tone', cord: 'Corduroy' })[type] + ' in ' + hatName + ', ' + (isD ? 'star d logo, ' + nameOf(s.word) + ' letter, ' + nameOf(s.mark) + ' star' : nameOf(s.word) + ' lettering, ' + nameOf(s.mark) + ' star & stick');
+    const title = 'Custom hat. ' + ({ cotton: 'One color', two: 'Two tone', cord: 'Corduroy' })[type] + ' in ' + hatName + ', ' + (isD ? '*d logo, ' + nameOf(s.word) + ' letter, ' + nameOf(s.mark) + ' star' : nameOf(s.word) + ' lettering, ' + nameOf(s.mark) + ' star & stick');
     const told = raw.told === title;
     const pickHat = () => set({ part: s.type });
     return {
@@ -917,7 +919,7 @@ class Component extends DCLogic {
       showPicker: !isHat, pickerValue: isHat ? '#888888' : hexOf(s[part]).toLowerCase(), setCustom: (e) => { if (!isHat) set({ [part]: e.target.value }); },
       pickA: pickHat, pickB: pickHat, pickC: pickHat, pickD: pickHat,
       hatParts, partHint: HINTS[s.type], partShort: type === 'cord' ? 'Ribbed corduroy.' : 'Brushed cotton. ' + (type === 'cotton' && hat[3] === 'flat' ? 'Flat brim, as shown.' : 'Curved brim.'),
-      arts: [['full', 'Full logo'], ['d', 'Star d']].map((a) => ({ label: a[1], ...look(s.art === a[0]), pick: () => set({ art: a[0] }) })),
+      arts: [['full', 'Full logo'], ['d', '*d']].map((a) => ({ label: a[1], ...look(s.art === a[0]), pick: () => set({ art: a[0] }) })),
       logoParts: logoParts.map((p) => ({ label: p[1], color: hexOf(s[p[0]]), ...look(part === p[0]), pick: () => set({ part: p[0] }) })),
       swatchLabel: 'Color for ' + partLabel, swatches,
       colorLine: (partLabel + ': ' + (isHat ? hatName : nameOf(s[part]))).replace(/(^|[ \/])(?!and\b)([a-z])/g, (m, gap, c) => gap + c.toUpperCase()),
